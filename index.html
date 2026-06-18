@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ومضات ذكية مع منى مصطفى | المنصة الذكية لبناء أدوات التقييم</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1a4f8a;
+    --blue-light: #2d6fc4;
+    --blue-pale: #e8f0fb;
+    --blue-mid: #b8d0f0;
+    --gold: #c8930a;
+    --gold-light: #f5c842;
+    --gold-pale: #fdf6e0;
+    --text: #1c2333;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    --bg: #f7f9fc;
+    --bg-card: #ffffff;
+    --border: #d8e2f0;
+    --success: #276749;
+    --success-bg: #e6f4ee;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(26,79,138,0.08);
+    --shadow-hover: 0 6px 28px rgba(26,79,138,0.14);
+    --font-main: 'Cairo', 'Heebo', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* LANG SWITCHER */
+  .lang-bar {
+    background: #0f3460;
+    padding: 8px 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-bar span {
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-main);
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.22); color: white; }
+  .lang-btn.active { background: var(--gold); color: #1a1a1a; border-color: var(--gold); }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--blue) 0%, #0f3460 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 36px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .header-logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 18px;
+    border: 4px solid var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(245,200,66,0.25), 0 6px 24px rgba(0,0,0,0.35);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background: #0a0a1a;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(200,147,10,0.25);
+    color: var(--gold-light);
+    border: 1px solid rgba(245,200,66,0.4);
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 18px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .header h1 {
+    font-family: var(--font-main);
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: white;
+  }
+  .header h1 .brand { color: var(--gold-light); }
+  .header-subtitle {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+  }
+  .counselor-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 60px;
+    padding: 10px 22px 10px 14px;
+  }
+  .counselor-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold-light);
+    box-shadow: 0 0 0 2px rgba(245,200,66,0.2);
+    background: #0a0a1a;
+    flex-shrink: 0;
+  }
+  .counselor-info .name {
+    font-weight: 700; font-size: 15px; color: white;
+  }
+  .counselor-info .role {
+    font-size: 12px; color: rgba(255,255,255,0.7);
+  }
+
+  /* QUOTE */
+  .quote-section {
+    background: var(--gold-pale);
+    border-bottom: 2px solid var(--gold-light);
+  }
+  .quote-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .quote-mark {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 60px;
+    line-height: 0.7;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .quote-text {
+    font-size: 0.97rem;
+    color: #6b4c00;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+  }
+
+  #step-welcome { display: block; }
+  #step-main { display: none; }
+
+  .welcome-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .welcome-box h2 {
+    font-family: var(--font-main);
+    font-size: 1.8rem;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .welcome-box p { color: var(--text-secondary); margin-bottom: 32px; font-size: 1rem; }
+  .name-input-row {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 13px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+  input[type="text"]:focus { border-color: var(--blue-light); background: white; }
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* GREETING */
+  .greeting-bar {
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-mid);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    font-size: 15px;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .greeting-bar span { font-weight: 700; }
+
+  /* LANG & SUBJECT SELECTION ROW */
+  .config-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .config-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .config-card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .config-card.active { border-color: var(--blue); background: var(--blue-pale); }
+  .config-card .icon { font-size: 26px; margin-bottom: 6px; display: block; }
+  .config-card h4 { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 3px; }
+  .config-card p { font-size: 12px; color: var(--text-muted); }
+  .config-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .config-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TOOL TYPE SELECTION */
+  .tool-type-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .tool-type-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .tool-type-card:hover { border-color: var(--gold); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .tool-type-card.active { border-color: var(--gold); background: var(--gold-pale); }
+  .tool-type-card .icon { font-size: 24px; margin-bottom: 6px; display: block; }
+  .tool-type-card h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .tool-type-card p { font-size: 11px; color: var(--text-muted); }
+
+  /* MODE CARDS */
+  .mode-section h2 { font-size: 1.05rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 14px; }
+  .mode-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .mode-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .mode-card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .mode-card.active { border-color: var(--blue); background: var(--blue-pale); }
+  .mode-icon { font-size: 34px; margin-bottom: 10px; display: block; }
+  .mode-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+  .mode-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* PANELS */
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .panel-header {
+    background: var(--blue);
+    color: white;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-body { padding: 28px 24px; }
+
+  /* FORM */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 8px; }
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    cursor: pointer;
+    direction: rtl;
+    transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--blue-light); background: white; }
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    direction: rtl;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--blue-light); background: white; }
+
+  /* CHECKBOXES */
+  .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px;
+  }
+  .check-item:hover { border-color: var(--blue-light); background: var(--blue-pale); }
+  .check-item input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--blue); }
+
+  /* SECTIONS */
+  .sections-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .btn-add {
+    background: var(--blue-pale);
+    color: var(--blue);
+    border: 1.5px solid var(--blue-mid);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-add:hover { background: var(--blue); color: white; }
+  .section-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .section-row input[type="text"],
+  .section-row input[type="number"] {
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 13px;
+    background: white;
+    outline: none;
+    width: 100%;
+    direction: rtl;
+  }
+  .section-row input:focus { border-color: var(--blue-light); }
+  .btn-remove {
+    background: none;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius-sm);
+    color: #dc2626;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-remove:hover { background: #fee2e2; }
+  .totals-row {
+    display: flex;
+    gap: 16px;
+    padding: 12px 14px;
+    background: var(--blue-pale);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* GENERATE */
+  .generate-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-main);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(26,79,138,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .generate-btn:hover { box-shadow: 0 6px 28px rgba(26,79,138,0.35); transform: translateY(-1px); }
+  .generate-btn:active { transform: scale(0.99); }
+
+  /* RESULT */
+  .result-box {
+    display: none;
+    background: var(--bg-card);
+    border: 2px solid var(--success);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 28px;
+  }
+  .result-header {
+    background: var(--success);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .result-header span { font-size: 1rem; font-weight: 700; }
+  .copy-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: var(--radius-sm);
+    padding: 7px 18px;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.3); }
+  .result-prompt {
+    padding: 24px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text);
+    white-space: pre-wrap;
+    font-family: var(--font-main);
+    direction: rtl;
+    text-align: right;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  /* IMPROVE PANEL */
+  #panel-improve { display: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .mode-cards { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .section-row { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 1.45rem; }
+    .name-input-row { flex-direction: column; }
+    .main { padding: 28px 16px 48px; }
+    .config-selection { grid-template-columns: 1fr; }
+    .tool-type-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* LTR overrides for English mode */
+  body.ltr { direction: ltr; }
+  body.ltr input[type="text"],
+  body.ltr select,
+  body.ltr textarea { direction: ltr; text-align: left; }
+  body.ltr .result-prompt { direction: ltr; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <span data-t="ui_lang">لغة الواجهة:</span>
+  <button class="lang-btn active" onclick="setUILang('ar', this)">العربية</button>
+  <button class="lang-btn" onclick="setUILang('he', this)">עברית</button>
+  <button class="lang-btn" onclick="setUILang('en', this)">English</button>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <img src="https://i.postimg.cc/SNgVgv8L/my-new-icon.png" alt="ومضات ذكية" class="header-logo" onerror="this.style.display='none'">
+    <div class="header-badge" data-t="badge">✨ لغات · المنصة الذكية لبناء أدوات التقييم</div>
+    <h1><span class="brand" data-t="brand">ومضات ذكية</span><br><span data-t="tagline">مع منى مصطفى</span></h1>
+    <p class="header-subtitle" data-t="subtitle">المنصة الذكية لبناء أدوات التقييم</p>
+    <div class="counselor-card">
+      <img src="https://i.postimg.cc/SNgVgv8L/my-new-icon.png" alt="منى مصطفى" class="counselor-avatar" onerror="this.style.background='linear-gradient(135deg,#c8930a,#e8a200)'; this.src=''; this.alt='مم';">
+      <div class="counselor-info">
+        <div class="name" data-t="counselor_name">منى مصطفى</div>
+        <div class="role" data-t="counselor_role">منسّقة القياس والتقويم</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-inner">
+    <div class="quote-mark">"</div>
+    <div class="quote-text" data-t="quote">زميلي المعلم، زميلتي المعلمة.. يسعدني مرافقتكم معاً لنرفع جودة التقييم لدى طلابنا وندعم مسار تعلمهم باحترافية ومحبة.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- STEP 1: WELCOME -->
+  <div id="step-welcome">
+    <div class="welcome-box">
+      <h2 data-t="welcome_title">🎉 أهلاً وسهلاً بالمنصة</h2>
+      <p data-t="welcome_desc">أدخل اسمك لنتمكن من تخصيص تجربتك</p>
+      <div class="name-input-row">
+        <input type="text" id="teacher-name-input" data-placeholder-t="teacher_placeholder" placeholder="اسم المعلم / المعلمة..." />
+        <button class="btn-primary" onclick="startPlatform()" data-t="start_btn">ابدأ ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: MAIN -->
+  <div id="step-main">
+
+    <div class="greeting-bar" id="greeting-bar"></div>
+
+    <!-- SUBJECT LANGUAGE SELECTION -->
+    <div class="config-section-title" data-t="exam_lang_title">📚 لغة الاختبار</div>
+    <div class="config-selection" id="subject-lang-cards" style="margin-bottom:20px;">
+      <div class="config-card active" id="slang-he" onclick="setSubjectLang('he')">
+        <span class="icon">🇮🇱</span>
+        <h4 data-t="he_lang">اللغة العبرية</h4>
+        <p data-t="he_lang_sub">עברית</p>
+      </div>
+      <div class="config-card" id="slang-ar" onclick="setSubjectLang('ar')">
+        <span class="icon">🌙</span>
+        <h4 data-t="ar_lang">اللغة العربية</h4>
+        <p data-t="ar_lang_sub">عربي</p>
+      </div>
+      <div class="config-card" id="slang-en" onclick="setSubjectLang('en')">
+        <span class="icon">🌐</span>
+        <h4 data-t="en_lang">اللغة الإنجليزية</h4>
+        <p data-t="en_lang_sub">English</p>
+      </div>
+    </div>
+
+    <!-- TOOL TYPE SELECTION -->
+    <div class="config-section-title" data-t="tool_type_title">🛠️ نوع الأداة</div>
+    <div class="tool-type-cards" style="margin-bottom:28px;">
+      <div class="tool-type-card active" id="tool-quiz" onclick="setToolType('quiz')">
+        <span class="icon">⚡</span>
+        <h4 data-t="tool_quiz">اختبار قصير</h4>
+        <p data-t="tool_quiz_sub">Quiz</p>
+      </div>
+      <div class="tool-type-card" id="tool-task" onclick="setToolType('task')">
+        <span class="icon">📌</span>
+        <h4 data-t="tool_task">مهمة</h4>
+        <p data-t="tool_task_sub">Task</p>
+      </div>
+      <div class="tool-type-card" id="tool-worksheet" onclick="setToolType('worksheet')">
+        <span class="icon">📄</span>
+        <h4 data-t="tool_worksheet">ورقة عمل</h4>
+        <p data-t="tool_worksheet_sub">Worksheet</p>
+      </div>
+      <div class="tool-type-card" id="tool-exam" onclick="setToolType('exam')">
+        <span class="icon">🏆</span>
+        <h4 data-t="tool_exam">امتحان</h4>
+        <p data-t="tool_exam_sub">Exam</p>
+      </div>
+    </div>
+
+    <!-- MODE SELECTION -->
+    <div class="mode-section">
+      <h2 data-t="mode_title">اختر ما تريد القيام به:</h2>
+      <div class="mode-cards">
+        <div class="mode-card active" id="card-build" onclick="switchMode('build')">
+          <span class="mode-icon">📝</span>
+          <h3 data-t="mode_build">بناء أداة جديدة</h3>
+          <p data-t="mode_build_desc">إنشاء أداة تقييم منظمة من الصفر وفق إعدادات مخصصة</p>
+        </div>
+        <div class="mode-card" id="card-improve" onclick="switchMode('improve')">
+          <span class="mode-icon">🔍</span>
+          <h3 data-t="mode_improve">تحسين أداة موجودة</h3>
+          <p data-t="mode_improve_desc">تقييم وتطوير أداة جاهزة وفق المعايير المطلوبة</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD PANEL -->
+    <div id="panel-build">
+
+      <div class="panel">
+        <div class="panel-header" id="panel-details-header">📋 تفاصيل الأداة</div>
+        <div class="panel-body">
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label data-t="grade_label">الصف</label>
+              <select id="grade"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label data-t="level_label">المستوى / المسار</label>
+              <select id="level"></select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:16px; margin-bottom:0">
+            <label data-t="exam_title_label">عنوان الأداة <span style="font-weight:400; color:var(--text-muted)" data-t="optional">(اختياري – إذا تركته سيختار الذكاء الاصطناعي)</span></label>
+            <input type="text" id="exam-title" data-placeholder-t="exam_title_placeholder" placeholder="مثال: اختبار في اللغة - الفهم القرائي والتعبير الكتابي" style="width:100%; margin-top:0;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- STRUCTURE -->
+      <div class="panel">
+        <div class="panel-header" id="panel-structure-header">📊 هيكل الأداة وتوزيع الدرجات</div>
+        <div class="panel-body">
+
+          <div class="sections-header">
+            <label style="font-weight:600; font-size:14px; color:var(--text)" data-t="sections_label">أقسام الأداة – الموضوع والأسئلة والدرجات</label>
+            <button class="btn-add" id="add-section-btn" onclick="addSection()" data-t="add_section">+ إضافة قسم</button>
+          </div>
+          <div id="sections-container"></div>
+          <div class="totals-row" id="totals-row">
+            <span data-t="total_q">إجمالي الأسئلة: <span id="total-q">0</span></span>
+            <span>·</span>
+            <span data-t="total_pts">إجمالي الدرجات: <span id="total-pts">0</span></span>
+          </div>
+
+          <!-- READING TEXTS -->
+          <div style="margin-top:24px; border-top:1px solid var(--border); padding-top:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <label style="font-weight:700; font-size:14px; color:var(--blue);" data-t="reading_label">📄 نصوص الفهم القرائي</label>
+              <button class="btn-add" onclick="addReadText()" data-t="add_reading">+ إضافة نص قرائي</button>
+            </div>
+            <div id="read-texts-container"></div>
+          </div>
+
+          <!-- LISTENING TEXTS -->
+          <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="font-weight:700; font-size:14px; color:var(--blue);" data-t="listening_label">🎧 نصوص الفهم الاستماعي</label>
+              <button class="btn-add" onclick="addListenText()" data-t="add_listening">+ إضافة نص استماعي</button>
+            </div>
+            <div style="background:var(--gold-pale); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:12px; font-size:13px; color:#6b4c00;">
+              💡 <strong data-t="tip">نصيحة:</strong> <span data-t="tts_tip">لتحويل النص إلى ملف MP3 مجاني – استخدم موقع <a href="https://ttsmaker.com" target="_blank" style="color:var(--gold); font-weight:700;">TTSMaker.com</a>. ملاحظة: النسخة المجانية تسمح بحد أقصى <strong>3,000 حرف</strong> لكل تحويل. يُنصح بتقسيم النصوص الطويلة.</span>
+            </div>
+            <div id="listen-texts-container"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- QUESTION TYPES -->
+      <div class="panel">
+        <div class="panel-header" data-t="qtypes_header">✏️ أنواع الأسئلة المفضلة</div>
+        <div class="panel-body">
+          <div class="checkbox-grid" id="qtypes-grid"></div>
+        </div>
+      </div>
+
+      <!-- LANG OPTIONS -->
+      <div class="panel">
+        <div class="panel-header" data-t="lang_opts_header">📖 التوجيهات اللغوية ومكونات الأداة</div>
+        <div class="panel-body">
+          <div class="checkbox-grid" id="lang-opts-grid"></div>
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="panel">
+        <div class="panel-header" data-t="notes_header">📝 ملاحظات إضافية</div>
+        <div class="panel-body">
+          <textarea id="notes" style="margin-bottom:0" data-placeholder-t="notes_placeholder" placeholder="مثال: ركز على أسئلة التفكير الناقد، أضف اقتباسات من الكتاب، مستوى صعوبة عالٍ..."></textarea>
+        </div>
+      </div>
+
+      <button class="generate-btn" onclick="generateBuild()" data-t="generate_btn">✨ أنشئ الأمر الذكي ←</button>
+    </div>
+
+    <!-- IMPROVE PANEL -->
+    <div id="panel-improve">
+      <div class="panel">
+        <div class="panel-header" data-t="improve_header">🔍 تحسين أداة موجودة</div>
+        <div class="panel-body">
+          <p style="color:var(--text-secondary); font-size:14px; margin-bottom:20px;" data-t="improve_desc">سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة.</p>
+          <div class="form-group">
+            <label data-t="improve_subject_label">مادة الأداة المرفقة</label>
+            <select id="improve-subject">
+              <option value="عبري" data-t-opt="he_subject">اللغة العبرية</option>
+              <option value="عربي" data-t-opt="ar_subject">اللغة العربية</option>
+              <option value="إنجليزي" data-t-opt="en_subject">اللغة الإنجليزية</option>
+              <option value="أدب" data-t-opt="lit_subject">الأدب</option>
+              <option value="عام" data-t-opt="gen_subject">عام / آخر</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-t="improve_grade_label">الصف والمستوى</label>
+            <div style="display:flex; gap:10px;">
+              <select id="improve-grade" style="flex:1"></select>
+              <select id="improve-level" style="flex:1"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-t="improve_notes_label">طلبات تحسين محددة</label>
+            <textarea id="improve-notes" data-placeholder-t="improve_notes_placeholder" placeholder="مثال: أضف 3 أسئلة إضافية، حسّن صياغة الأسئلة، أضف أسئلة تفكير ناقد..."></textarea>
+          </div>
+          <button class="generate-btn" onclick="generateImprove()" data-t="improve_btn">✨ أنشئ أمر التحسين ←</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-box" id="result-box">
+      <div class="result-header">
+        <span data-t="result_ready">✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT</span>
+        <button class="copy-btn" onclick="copyPrompt()" data-t="copy_btn">📋 انسخ الأمر</button>
+      </div>
+      <div class="result-prompt" id="result-prompt"></div>
+    </div>
+
+  </div><!-- /step-main -->
+</div><!-- /main -->
+
+<script>
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let teacherName = '';
+let currentMode = 'build';
+let uiLang = 'ar';         // interface language
+let subjectLang = 'he';    // language being tested
+let toolType = 'quiz';     // quiz | task | worksheet | exam
+let sections = [], readTexts = [], listenTexts = [];
+
+// ══════════════════════════════════════════
+//  TRANSLATIONS
+// ══════════════════════════════════════════
+const T = {
+  ar: {
+    ui_lang: 'لغة الواجهة:',
+    badge: '✨ لغات · المنصة الذكية لبناء أدوات التقييم',
+    brand: 'ومضات ذكية',
+    tagline: 'مع منى مصطفى',
+    subtitle: 'المنصة الذكية لبناء أدوات التقييم',
+    counselor_name: 'منى مصطفى',
+    counselor_role: 'منسّقة القياس والتقويم',
+    quote: 'زميلي المعلم، زميلتي المعلمة.. يسعدني مرافقتكم معاً لنرفع جودة التقييم لدى طلابنا وندعم مسار تعلمهم باحترافية ومحبة.',
+    welcome_title: '🎉 أهلاً وسهلاً بالمنصة',
+    welcome_desc: 'أدخل اسمك لنتمكن من تخصيص تجربتك',
+    teacher_placeholder: 'اسم المعلم / المعلمة...',
+    start_btn: 'ابدأ ←',
+    exam_lang_title: '📚 لغة الاختبار',
+    he_lang: 'اللغة العبرية', he_lang_sub: 'עברית',
+    ar_lang: 'اللغة العربية', ar_lang_sub: 'عربي',
+    en_lang: 'اللغة الإنجليزية', en_lang_sub: 'English',
+    tool_type_title: '🛠️ نوع الأداة',
+    tool_quiz: 'اختبار قصير', tool_quiz_sub: 'Quiz',
+    tool_task: 'مهمة', tool_task_sub: 'Task',
+    tool_worksheet: 'ورقة عمل', tool_worksheet_sub: 'Worksheet',
+    tool_exam: 'امتحان', tool_exam_sub: 'Exam',
+    mode_title: 'اختر ما تريد القيام به:',
+    mode_build: 'بناء أداة جديدة',
+    mode_build_desc: 'إنشاء أداة تقييم منظمة من الصفر وفق إعدادات مخصصة',
+    mode_improve: 'تحسين أداة موجودة',
+    mode_improve_desc: 'تقييم وتطوير أداة جاهزة وفق المعايير المطلوبة',
+    grade_label: 'الصف',
+    level_label: 'المستوى / المسار',
+    exam_title_label: 'عنوان الأداة',
+    optional: '(اختياري – إذا تركته سيختار الذكاء الاصطناعي)',
+    exam_title_placeholder: 'مثال: اختبار في اللغة - الفهم القرائي والتعبير الكتابي',
+    sections_label: 'أقسام الأداة – الموضوع والأسئلة والدرجات',
+    add_section: '+ إضافة قسم',
+    total_q: 'إجمالي الأسئلة: ',
+    total_pts: 'إجمالي الدرجات: ',
+    reading_label: '📄 نصوص الفهم القرائي',
+    add_reading: '+ إضافة نص قرائي',
+    listening_label: '🎧 نصوص الفهم الاستماعي',
+    add_listening: '+ إضافة نص استماعي',
+    tip: 'نصيحة:',
+    tts_tip: 'لتحويل النص إلى ملف MP3 مجاني – استخدم موقع TTSMaker.com. ملاحظة: النسخة المجانية تسمح بحد أقصى 3,000 حرف لكل تحويل.',
+    qtypes_header: '✏️ أنواع الأسئلة المفضلة',
+    lang_opts_header: '📖 التوجيهات اللغوية ومكونات الأداة',
+    notes_header: '📝 ملاحظات إضافية',
+    notes_placeholder: 'مثال: ركز على أسئلة التفكير الناقد، أضف اقتباسات من الكتاب، مستوى صعوبة عالٍ...',
+    generate_btn: '✨ أنشئ الأمر الذكي ←',
+    improve_header: '🔍 تحسين أداة موجودة',
+    improve_desc: 'سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة.',
+    improve_subject_label: 'مادة الأداة المرفقة',
+    improve_grade_label: 'الصف والمستوى',
+    improve_notes_label: 'طلبات تحسين محددة',
+    improve_notes_placeholder: 'مثال: أضف 3 أسئلة إضافية، حسّن صياغة الأسئلة، أضف أسئلة تفكير ناقد...',
+    improve_btn: '✨ أنشئ أمر التحسين ←',
+    result_ready: '✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT',
+    copy_btn: '📋 انسخ الأمر',
+    copy_success: '✅ تم النسخ!',
+    greeting: (name) => `مرحباً، <span>${name}</span>! 👋 ماذا تريد أن تفعل اليوم؟`,
+    panel_details: '📋 تفاصيل الأداة',
+    panel_structure: '📊 هيكل الأداة وتوزيع الدرجات',
+  },
+  he: {
+    ui_lang: 'שפת ממשק:',
+    badge: '✨ פלטפורמה חכמה לבניית כלי הערכה',
+    brand: 'הבזקים חכמים',
+    tagline: 'עם מונא מוסטפא',
+    subtitle: 'הפלטפורמה החכמה לבניית כלי הערכה',
+    counselor_name: 'מונא מוסטפא',
+    counselor_role: 'רכזת הערכה ומדידה',
+    quote: 'עמיתי המורה, עמיתתי המורה.. אני שמחה מאוד ללוות אתכם יחד כדי שנרים את איכות ההערכה של תלמידינו ונתמוך במסלול הלמידה שלהם במקצועיות ובאהבה.',
+    welcome_title: '🎉 ברוכים הבאים לפלטפורמה',
+    welcome_desc: 'הכניסו את שמכם כדי שנוכל להתאים אישית את החוויה שלכם',
+    teacher_placeholder: 'שם המורה...',
+    start_btn: 'התחילו ←',
+    exam_lang_title: '📚 שפת הבחינה',
+    he_lang: 'שפה עברית', he_lang_sub: 'עברית',
+    ar_lang: 'שפה ערבית', ar_lang_sub: 'عربي',
+    en_lang: 'שפה אנגלית', en_lang_sub: 'English',
+    tool_type_title: '🛠️ סוג הכלי',
+    tool_quiz: 'בוחן', tool_quiz_sub: 'Quiz',
+    tool_task: 'משימה', tool_task_sub: 'Task',
+    tool_worksheet: 'דף עבודה', tool_worksheet_sub: 'Worksheet',
+    tool_exam: 'מבחן', tool_exam_sub: 'Exam',
+    mode_title: 'בחרי מה ברצונך לעשות:',
+    mode_build: 'בניית כלי חדש',
+    mode_build_desc: 'יצירת כלי הערכה מובנה מאפס לפי הגדרות מותאמות',
+    mode_improve: 'שיפור כלי קיים',
+    mode_improve_desc: 'הערכה ושיפור כלי מוכן לפי הקריטריונים הנדרשים',
+    grade_label: 'כיתה',
+    level_label: 'רמה / מסלול',
+    exam_title_label: 'כותרת הכלי',
+    optional: '(אופציונלי)',
+    exam_title_placeholder: 'לדוגמה: מבחן בעברית – הבנת הנקרא',
+    sections_label: 'חלקי הכלי – נושא, שאלות וניקוד',
+    add_section: '+ הוספת חלק',
+    total_q: 'סה"כ שאלות: ',
+    total_pts: 'סה"כ ניקוד: ',
+    reading_label: '📄 קטעי הבנת הנקרא',
+    add_reading: '+ הוספת קטע קריאה',
+    listening_label: '🎧 קטעי הבנת הנשמע',
+    add_listening: '+ הוספת קטע שמיעה',
+    tip: 'טיפ:',
+    tts_tip: 'להמרת הטקסט לקובץ MP3 חינמי – השתמשי באתר TTSMaker.com. עד 3,000 תווים להמרה.',
+    qtypes_header: '✏️ סוגי שאלות מועדפים',
+    lang_opts_header: '📖 הנחיות לשוניות ומרכיבי הכלי',
+    notes_header: '📝 הערות נוספות',
+    notes_placeholder: 'לדוגמה: התמקדי בשאלות חשיבה ביקורתית...',
+    generate_btn: '✨ צרי פקודה חכמה ←',
+    improve_header: '🔍 שיפור כלי קיים',
+    improve_desc: 'פקודה זו תאפשר לבינה המלאכותית לשפר את הכלי המצורף.',
+    improve_subject_label: 'מקצוע הכלי המצורף',
+    improve_grade_label: 'כיתה ורמה',
+    improve_notes_label: 'בקשות שיפור ספציפיות',
+    improve_notes_placeholder: 'לדוגמה: הוסיפי 3 שאלות נוספות, שפרי ניסוח...',
+    improve_btn: '✨ צרי פקודה לשיפור ←',
+    result_ready: '✅ הפקודה מוכנה! העתיקי אותה ל-Claude או ChatGPT',
+    copy_btn: '📋 העתיקי את הפקודה',
+    copy_success: '✅ הועתק!',
+    greeting: (name) => `ברוכה הבאה, <span>${name}</span>! 👋 מה תרצי לעשות היום?`,
+    panel_details: '📋 פרטי הכלי',
+    panel_structure: '📊 מבנה הכלי וחלוקת ניקוד',
+  },
+  en: {
+    ui_lang: 'Interface language:',
+    badge: '✨ Smart Assessment Tool Builder',
+    brand: 'Smart Flashes',
+    tagline: 'with Mona Mustafa',
+    subtitle: 'Smart Platform for Building Assessment Tools',
+    counselor_name: 'Mona Mustafa',
+    counselor_role: 'Assessment & Evaluation Coordinator',
+    quote: 'Dear colleagues, I am delighted to accompany you in raising the quality of our students\' assessment and supporting their learning journey with professionalism and love.',
+    welcome_title: '🎉 Welcome to the Platform',
+    welcome_desc: 'Enter your name to personalize your experience',
+    teacher_placeholder: 'Teacher name...',
+    start_btn: 'Start →',
+    exam_lang_title: '📚 Assessment Language',
+    he_lang: 'Hebrew', he_lang_sub: 'עברית',
+    ar_lang: 'Arabic', ar_lang_sub: 'عربي',
+    en_lang: 'English', en_lang_sub: 'English',
+    tool_type_title: '🛠️ Tool Type',
+    tool_quiz: 'Short Quiz', tool_quiz_sub: 'Quiz',
+    tool_task: 'Task', tool_task_sub: 'Task',
+    tool_worksheet: 'Worksheet', tool_worksheet_sub: 'Worksheet',
+    tool_exam: 'Exam', tool_exam_sub: 'Exam',
+    mode_title: 'Choose what you want to do:',
+    mode_build: 'Build New Tool',
+    mode_build_desc: 'Create a structured assessment from scratch with custom settings',
+    mode_improve: 'Improve Existing Tool',
+    mode_improve_desc: 'Evaluate and improve a ready assessment to meet required standards',
+    grade_label: 'Grade',
+    level_label: 'Level / Track',
+    exam_title_label: 'Tool Title',
+    optional: '(Optional)',
+    exam_title_placeholder: 'e.g. Hebrew Language Test – Reading Comprehension',
+    sections_label: 'Sections – Topic, Questions & Points',
+    add_section: '+ Add Section',
+    total_q: 'Total Questions: ',
+    total_pts: 'Total Points: ',
+    reading_label: '📄 Reading Comprehension Texts',
+    add_reading: '+ Add Reading Text',
+    listening_label: '🎧 Listening Comprehension Texts',
+    add_listening: '+ Add Listening Text',
+    tip: 'Tip:',
+    tts_tip: 'To convert text to a free MP3 file, use TTSMaker.com (up to 3,000 characters per conversion).',
+    qtypes_header: '✏️ Preferred Question Types',
+    lang_opts_header: '📖 Language Guidelines & Tool Components',
+    notes_header: '📝 Additional Notes',
+    notes_placeholder: 'e.g. Focus on critical thinking questions, add quotes from the book...',
+    generate_btn: '✨ Generate Smart Prompt →',
+    improve_header: '🔍 Improve Existing Tool',
+    improve_desc: 'This prompt will allow the AI to improve, expand, and adapt the attached tool to meet the required standards.',
+    improve_subject_label: 'Subject of Attached Tool',
+    improve_grade_label: 'Grade & Level',
+    improve_notes_label: 'Specific Improvement Requests',
+    improve_notes_placeholder: 'e.g. Add 3 more questions, improve phrasing, add critical thinking questions...',
+    improve_btn: '✨ Generate Improvement Prompt →',
+    result_ready: '✅ Prompt ready! Copy and paste it into Claude or ChatGPT',
+    copy_btn: '📋 Copy Prompt',
+    copy_success: '✅ Copied!',
+    greeting: (name) => `Welcome, <span>${name}</span>! 👋 What would you like to do today?`,
+    panel_details: '📋 Tool Details',
+    panel_structure: '📊 Tool Structure & Point Distribution',
+  }
+};
+
+// ══════════════════════════════════════════
+//  SUBJECT-SPECIFIC DATA
+// ══════════════════════════════════════════
+const SUBJECT_DATA = {
+  he: {
+    grades: ['כיתה ז\'','כיתה ח\'','כיתה ט\'','כיתה י\'','כיתה י"א','כיתה י"ב'],
+    levels: {
+      'יחידות לימוד (בגרות)': ['3 יחידות לימוד','4 יחידות לימוד','5 יחידות לימוד'],
+      'מסלולים': ['מסלול בסיסי','מסלול מורחב'],
+      'חטיבת ביניים – מגזר ערבי': ['חטב – רמה א\'','חטב – רמה ב\'','חטב – רמה מתקדמת','חטב – כיתה ז\' מגזר ערבי','חטב – כיתה ח\' מגזר ערבי','חטב – כיתה ט\' מגזר ערבי'],
+    },
+    sectionTopics: {
+      'הבנת הנקרא': ['הבנת הנקרא – טקסט ספרותי','הבנת הנקרא – טקסט עיוני','הבנת הנקרא – שירה','השוואת טקסטים'],
+      'לשון': ['תחביר ודקדוק','פועל – בניינים וזמנים','שמות עצם ותארים','מבנה הפסוק','כינויי גוף','מוצא המילה ואטימולוגיה'],
+      'ביטוי כתוב': ['כתיבה יצירתית – סיפור','כתיבה עיונית – מאמר','כתיבת תגובה','כתיבה אישית'],
+      'שמיעה': ['הבנת הנשמע'],
+    },
+    questionTypes: ['בחירה מרובה','נכון / לא נכון','שאלות פתוחות קצרות','התאמה','מילוי חסר','רצף אירועים','תרשים להפקת נתונים','מילות קישור','מילות יחס'],
+    langOptions: ['שאלות דקדוק ולשון','משימת כתיבה יצירתית','הבנת הנשמע','שאלות אוצר מילים'],
+    promptLang: 'עברית',
+  },
+  ar: {
+    grades: ['صف سابع','صف ثامن','صف تاسع','صف عاشر','صف حادي عشر','صف ثاني عشر'],
+    levels: {
+      'وحدات دراسية (بجروت)': ['3 وحدات دراسية','4 وحدات دراسية','5 وحدات دراسية'],
+      'مسارات': ['مسار أساسي','مسار موسع'],
+      'المرحلة المتوسطة': ['متوسطة – مستوى أ','متوسطة – مستوى ب','متوسطة – مستوى متقدم'],
+    },
+    sectionTopics: {
+      'الفهم القرائي': ['فهم قرائي – نص أدبي','فهم قرائي – نص وظيفي','فهم قرائي – شعر','مقارنة نصوص'],
+      'القواعد': ['النحو والصرف','الفعل وأزمنته','الأسماء والصفات','تركيب الجملة','الضمائر','المعجم والاشتقاق'],
+      'التعبير الكتابي': ['كتابة إبداعية – قصة','كتابة وظيفية – مقال','كتابة رأي','تعبير شخصي'],
+      'الاستماع': ['فهم المسموع'],
+    },
+    questionTypes: ['اختيار من متعدد','صح / خطأ','أسئلة مفتوحة قصيرة','مطابقة','ملء الفراغات','تسلسل أحداث','استخراج بيانات من جدول','أدوات ربط','حروف جر'],
+    langOptions: ['أسئلة قواعد اللغة','مهمة كتابة إبداعية','فهم المسموع','أسئلة مفردات'],
+    promptLang: 'العربية',
+  },
+  en: {
+    grades: ['Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'],
+    levels: {
+      'Study Units (Bagrut)': ['3 study units','4 study units','5 study units'],
+      'Tracks': ['Basic track','Extended track'],
+      'Middle School': ['MS – Level A','MS – Level B','MS – Advanced level'],
+    },
+    sectionTopics: {
+      'Reading Comprehension': ['Reading – Literary text','Reading – Expository text','Reading – Poetry','Text comparison'],
+      'Grammar': ['Grammar & Syntax','Verb tenses','Nouns & Adjectives','Sentence structure','Pronouns','Vocabulary & Etymology'],
+      'Written Expression': ['Creative writing – Story','Expository writing – Essay','Opinion writing','Personal expression'],
+      'Listening': ['Listening Comprehension'],
+    },
+    questionTypes: ['Multiple choice','True / False','Short open questions','Matching','Fill in the blank','Sequencing','Data extraction','Connectors','Prepositions'],
+    langOptions: ['Grammar questions','Creative writing task','Listening comprehension','Vocabulary questions'],
+    promptLang: 'English',
+  }
+};
+
+const TOOL_TYPE_NAMES = {
+  ar: { quiz: 'اختبار قصير', task: 'مهمة', worksheet: 'ورقة عمل', exam: 'امتحان' },
+  he: { quiz: 'בוחן', task: 'משימה', worksheet: 'דף עבודה', exam: 'מבחן' },
+  en: { quiz: 'Short Quiz', task: 'Task', worksheet: 'Worksheet', exam: 'Exam' },
+};
+
+// ══════════════════════════════════════════
+//  UI LANGUAGE
+// ══════════════════════════════════════════
+function setUILang(lang, btn) {
+  uiLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + lang + "'")) b.classList.add('active');
+    });
+  }
+
+  // RTL/LTR
+  if (lang === 'en') {
+    document.body.classList.add('ltr');
+    document.documentElement.setAttribute('dir','ltr');
+    document.documentElement.setAttribute('lang','en');
+    document.body.style.direction = 'ltr';
+  } else {
+    document.body.classList.remove('ltr');
+    document.documentElement.setAttribute('dir','rtl');
+    document.documentElement.setAttribute('lang', lang === 'he' ? 'he' : 'ar');
+    document.body.style.direction = 'rtl';
+  }
+
+  const t = T[lang];
+
+  // Update all [data-t] elements safely
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (!t[key] || typeof t[key] !== 'string') return;
+    const val = t[key];
+
+    // Skip elements whose sole job is to hold a dynamic number span
+    const skipKeys = ['total_q', 'total_pts'];
+    if (skipKeys.includes(key)) return;
+
+    // Elements with no child elements: safe to set textContent
+    if (el.children.length === 0) {
+      el.textContent = val;
+    } else {
+      // Has child elements (e.g. <span> inside label): update first text node only
+      let updated = false;
+      for (const node of el.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+          node.textContent = val + ' ';
+          updated = true;
+          break;
+        }
+      }
+      if (!updated) el.textContent = val;
+    }
+  });
+
+  // Safely update total_q and total_pts (they contain <span id="total-q/pts">)
+  const totalQEl = document.querySelector('[data-t="total_q"]');
+  const totalPtsEl = document.querySelector('[data-t="total_pts"]');
+  if (totalQEl) {
+    const qSpan = document.getElementById('total-q');
+    const qVal = qSpan ? qSpan.textContent : '0';
+    totalQEl.innerHTML = t.total_q + '<span id="total-q">' + qVal + '</span>';
+  }
+  if (totalPtsEl) {
+    const ptsSpan = document.getElementById('total-pts');
+    const ptsVal = ptsSpan ? ptsSpan.textContent : '0';
+    totalPtsEl.innerHTML = t.total_pts + '<span id="total-pts">' + ptsVal + '</span>';
+  }
+
+  // Update placeholders
+  document.querySelectorAll('[data-placeholder-t]').forEach(el => {
+    const key = el.getAttribute('data-placeholder-t');
+    if (t[key]) el.placeholder = t[key];
+  });
+
+  // update greeting if visible
+  if (teacherName) {
+    document.getElementById('greeting-bar').innerHTML = t.greeting(teacherName);
+  }
+
+  // rebuild dynamic content
+  rebuildGradeSelects();
+  rebuildQTypes();
+  rebuildLangOpts();
+  updatePanelHeaders();
+}
+
+function updatePanelHeaders() {
+  const t = T[uiLang];
+  const ph = document.getElementById('panel-details-header');
+  const ps = document.getElementById('panel-structure-header');
+  if (ph) ph.textContent = t.panel_details;
+  if (ps) ps.textContent = t.panel_structure;
+}
+
+// ══════════════════════════════════════════
+//  SUBJECT LANGUAGE
+// ══════════════════════════════════════════
+function setSubjectLang(lang) {
+  subjectLang = lang;
+  ['he','ar','en'].forEach(l => {
+    document.getElementById('slang-' + l).classList.toggle('active', l === lang);
+  });
+  rebuildGradeSelects();
+  rebuildQTypes();
+  rebuildLangOpts();
+  // clear sections
+  document.getElementById('sections-container').innerHTML = '';
+  sections = [];
+  updateTotals();
+  addSection();
+}
+
+function rebuildGradeSelects() {
+  const d = SUBJECT_DATA[subjectLang];
+  ['grade','improve-grade'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const ph = id === 'grade' ? T[uiLang].grade_label : T[uiLang].grade_label;
+    sel.innerHTML = `<option value="">${T[uiLang].grade_label}...</option>` +
+      d.grades.map(g => `<option>${g}</option>`).join('');
+  });
+  ['level','improve-level'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    let html = `<option value="">${T[uiLang].level_label}...</option>`;
+    for (const [group, opts] of Object.entries(d.levels)) {
+      html += `<optgroup label="${group}">` + opts.map(o => `<option>${o}</option>`).join('') + '</optgroup>';
+    }
+    sel.innerHTML = html;
+  });
+}
+
+function rebuildQTypes() {
+  const d = SUBJECT_DATA[subjectLang];
+  const grid = document.getElementById('qtypes-grid');
+  if (!grid) return;
+  grid.innerHTML = d.questionTypes.map((qt, i) =>
+    `<label class="check-item"><input type="checkbox" class="qt-check" value="${qt}" ${i < 3 ? 'checked' : ''}> ${qt}</label>`
+  ).join('');
+}
+
+function rebuildLangOpts() {
+  const d = SUBJECT_DATA[subjectLang];
+  const grid = document.getElementById('lang-opts-grid');
+  if (!grid) return;
+  grid.innerHTML = d.langOptions.map(o =>
+    `<label class="check-item"><input type="checkbox" class="lo-check" value="${o}"> ${o}</label>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════
+//  TOOL TYPE
+// ══════════════════════════════════════════
+function setToolType(type) {
+  toolType = type;
+  ['quiz','task','worksheet','exam'].forEach(t => {
+    document.getElementById('tool-' + t).classList.toggle('active', t === type);
+  });
+}
+
+// ══════════════════════════════════════════
+//  SECTIONS
+// ══════════════════════════════════════════
+function addSection() {
+  const id = Date.now();
+  sections.push(id);
+  const c = document.getElementById('sections-container');
+  const d = SUBJECT_DATA[subjectLang];
+  const row = document.createElement('div');
+  row.className = 'section-row';
+  row.id = 'sec-' + id;
+
+  let topicOptions = `<option value="">${T[uiLang].sections_label}...</option>`;
+  for (const [group, opts] of Object.entries(d.sectionTopics)) {
+    topicOptions += `<optgroup label="${group}">` + opts.map(o => `<option>${o}</option>`).join('') + '</optgroup>';
+  }
+  topicOptions += `<option value="אחר">אחר / آخر / Other</option>`;
+
+  row.innerHTML = `
+    <select class="sec-topic" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-main); font-size:13px; background:white; outline:none; width:100%; direction:rtl; cursor:pointer;">${topicOptions}</select>
+    <input type="number" placeholder="أسئلة" min="1" class="sec-q" oninput="updateTotals()" />
+    <input type="number" placeholder="درجات" min="1" class="sec-pts" oninput="updateTotals()" />
+    <button class="btn-remove" onclick="removeSection(${id})">×</button>
+  `;
+  c.appendChild(row);
+  updateTotals();
+}
+
+function removeSection(id) {
+  const el = document.getElementById('sec-' + id);
+  if (el) el.remove();
+  sections = sections.filter(s => s !== id);
+  updateTotals();
+}
+
+function updateTotals() {
+  let totalQ = 0, totalPts = 0;
+  document.querySelectorAll('.sec-q').forEach(el => totalQ += parseInt(el.value) || 0);
+  document.querySelectorAll('.sec-pts').forEach(el => totalPts += parseInt(el.value) || 0);
+  document.getElementById('total-q').textContent = totalQ;
+  document.getElementById('total-pts').textContent = totalPts;
+}
+
+// ══════════════════════════════════════════
+//  READ / LISTEN TEXTS
+// ══════════════════════════════════════════
+function addReadText() {
+  const id = 'rt-' + Date.now();
+  readTexts.push(id);
+  const c = document.getElementById('read-texts-container');
+  const box = document.createElement('div');
+  box.id = id;
+  box.style.cssText = 'background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:14px;';
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-weight:700; font-size:13px; color:var(--blue);">📄 نص قرائي / Reading Text</span>
+      <button class="btn-remove" onclick="removeText('${id}', 'read')" style="width:auto; padding:4px 10px; font-size:13px;">✕</button>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">موضوع / נושא</label>
+        <input type="text" class="rt-topic" placeholder="..." style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl;" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">سطور / שורות</label>
+        <input type="number" class="rt-lines" placeholder="30" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">أسئلة / שאלות</label>
+        <input type="number" class="rt-q" placeholder="8" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">درجات / ניקוד</label>
+        <input type="number" class="rt-pts" placeholder="30" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+    </div>
+    <label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">النص (اختياري)</label>
+    <textarea class="rt-text" placeholder="الصق النص هنا..." style="width:100%; min-height:70px; padding:9px 12px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl; resize:vertical;"></textarea>
+  `;
+  c.appendChild(box);
+}
+
+function addListenText() {
+  const id = 'lt-' + Date.now();
+  listenTexts.push(id);
+  const c = document.getElementById('listen-texts-container');
+  const box = document.createElement('div');
+  box.id = id;
+  box.style.cssText = 'background:var(--gold-pale); border:1.5px solid var(--gold-light); border-radius:var(--radius-sm); padding:16px; margin-bottom:14px;';
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-weight:700; font-size:13px; color:var(--gold);">🎧 نص استماعي / Listening Text</span>
+      <button class="btn-remove" onclick="removeText('${id}', 'listen')" style="width:auto; padding:4px 10px; font-size:13px;">✕</button>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">موضوع / נושא</label>
+        <input type="text" class="lt-topic" placeholder="..." style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl;" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">سطور / שורות</label>
+        <input type="number" class="lt-lines" placeholder="20" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">أسئلة / שאלות</label>
+        <input type="number" class="lt-q" placeholder="6" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">درجات / ניקוד</label>
+        <input type="number" class="lt-pts" placeholder="20" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+    </div>
+  `;
+  c.appendChild(box);
+}
+
+function removeText(id, type) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+  if (type === 'read') readTexts = readTexts.filter(x => x !== id);
+  else listenTexts = listenTexts.filter(x => x !== id);
+}
+
+// ══════════════════════════════════════════
+//  START PLATFORM
+// ══════════════════════════════════════════
+function startPlatform() {
+  const val = document.getElementById('teacher-name-input').value.trim();
+  teacherName = val || T[uiLang].teacher_placeholder.replace('...','');
+  document.getElementById('step-welcome').style.display = 'none';
+  document.getElementById('step-main').style.display = 'block';
+  document.getElementById('greeting-bar').innerHTML = T[uiLang].greeting(teacherName);
+  rebuildGradeSelects();
+  rebuildQTypes();
+  rebuildLangOpts();
+  updatePanelHeaders();
+  addSection();
+}
+
+document.getElementById('teacher-name-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') startPlatform();
+});
+
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('card-build').classList.toggle('active', mode === 'build');
+  document.getElementById('card-improve').classList.toggle('active', mode === 'improve');
+  document.getElementById('panel-build').style.display = mode === 'build' ? 'block' : 'none';
+  document.getElementById('panel-improve').style.display = mode === 'improve' ? 'block' : 'none';
+  document.getElementById('result-box').style.display = 'none';
+}
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+function gv(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; }
+
+function getSections() {
+  const rows = document.querySelectorAll('.section-row');
+  let parts = [];
+  rows.forEach(row => {
+    const topic = row.querySelector('.sec-topic').value.trim();
+    const q = row.querySelector('.sec-q').value;
+    const pts = row.querySelector('.sec-pts').value;
+    if (topic || q || pts) {
+      parts.push(`• ${topic || '(—)'} – ${q || 0} questions/أسئلة, ${pts || 0} pts/درجة`);
+    }
+  });
+  return parts;
+}
+
+function getReadTextsData() {
+  const boxes = document.querySelectorAll('#read-texts-container > div');
+  let arr = [];
+  boxes.forEach((box, i) => {
+    const topic = box.querySelector('.rt-topic').value.trim();
+    const lines = box.querySelector('.rt-lines').value;
+    const q = box.querySelector('.rt-q').value;
+    const pts = box.querySelector('.rt-pts').value;
+    const text = box.querySelector('.rt-text').value.trim();
+    arr.push({ num: i + 1, topic, lines, q, pts, text });
+  });
+  return arr;
+}
+
+function getListenTextsData() {
+  const boxes = document.querySelectorAll('#listen-texts-container > div');
+  let arr = [];
+  boxes.forEach((box, i) => {
+    const topic = box.querySelector('.lt-topic').value.trim();
+    const lines = box.querySelector('.lt-lines').value;
+    const q = box.querySelector('.lt-q').value;
+    const pts = box.querySelector('.lt-pts').value;
+    arr.push({ num: i + 1, topic, lines, q, pts });
+  });
+  return arr;
+}
+
+function getQuestionTypes() {
+  return [...document.querySelectorAll('.qt-check:checked')].map(el => el.value);
+}
+
+function getLangOptions() {
+  return [...document.querySelectorAll('.lo-check:checked')].map(el => el.value);
+}
+
+// ══════════════════════════════════════════
+//  GENERATE BUILD PROMPT
+// ══════════════════════════════════════════
+function generateBuild() {
+  const grade = gv('grade');
+  const level = gv('level');
+  const examTitle = gv('exam-title').trim();
+  const notes = gv('notes');
+  const sectionsData = getSections();
+  const qTypes = getQuestionTypes();
+  const extras = getLangOptions();
+  const readData = getReadTextsData();
+  const listenData = getListenTextsData();
+
+  const sd = SUBJECT_DATA[subjectLang];
+  const toolName = TOOL_TYPE_NAMES[uiLang === 'he' ? 'he' : uiLang === 'en' ? 'en' : 'ar'][toolType];
+
+  // Prompt language follows subject language
+  const promptLang = sd.promptLang;
+  const isHe = subjectLang === 'he';
+  const isEn = subjectLang === 'en';
+
+  let prompt = isHe
+    ? `אתה מומחה בבניית כלי הערכה בשפה העברית.\n\n⚡ משימה: בנה ${toolName} מובנה ומלא לפי הפרמטרים הבאים, ולאחר מכן הפק שני קבצי Word (.docx) נפרדים כמפורט בסוף.\n\n👩‍🏫 המורה: ${teacherName}\n🎓 כיתה: ${grade || 'לא צוין'}\n📚 רמה: ${level || 'לא צוין'}`
+    : isEn
+    ? `You are an expert in building language assessment tools.\n\n⚡ Task: Build a complete structured ${toolName} based on the following parameters, then produce two separate Word files (.docx) as detailed at the end.\n\n👩‍🏫 Teacher: ${teacherName}\n🎓 Grade: ${grade || 'Not specified'}\n📚 Level: ${level || 'Not specified'}`
+    : `أنت خبير في بناء أدوات التقييم في مادة اللغة العربية.\n\n⚡ المهمة: ابنِ ${toolName} منظماً وكاملاً وفق المعاملات التالية، ثم أنتج ملفَّي Word (.docx) منفصلَين كما هو مفصّل في النهاية.\n\n👩‍🏫 المعلم/ة: ${teacherName}\n🎓 الصف: ${grade || 'غير محدد'}\n📚 المستوى: ${level || 'غير محدد'}`;
+
+  if (examTitle) {
+    prompt += isHe ? `\n📌 כותרת: ${examTitle}` : isEn ? `\n📌 Title: ${examTitle}` : `\n📌 العنوان: ${examTitle}`;
+  }
+
+  if (sectionsData.length > 0) {
+    prompt += (isHe ? `\n\n📋 מבנה הכלי:\n` : isEn ? `\n\n📋 Tool Structure:\n` : `\n\n📋 هيكل الأداة:\n`) + sectionsData.join('\n');
+  }
+
+  if (qTypes.length > 0) {
+    prompt += (isHe ? `\n\n✏️ סוגי שאלות: ` : isEn ? `\n\n✏️ Question types: ` : `\n\n✏️ أنواع الأسئلة: `) + qTypes.join(', ');
+  }
+
+  if (extras.length > 0) {
+    prompt += (isHe ? `\n\n🔠 מרכיבים נוספים: ` : isEn ? `\n\n🔠 Additional components: ` : `\n\n🔠 مكونات إضافية: `) + extras.join(', ');
+  }
+
+  if (readData.length > 0) {
+    const lbl = isHe ? 'קטעי הבנת הנקרא' : isEn ? 'Reading Comprehension Texts' : 'نصوص الفهم القرائي';
+    prompt += `\n\n📄 ${lbl} (${readData.length}):`;
+    readData.forEach(r => {
+      prompt += `\n\n  #${r.num}:`;
+      if (r.topic) prompt += `\n  • ${isHe ? 'נושא' : isEn ? 'Topic' : 'الموضوع'}: ${r.topic}`;
+      if (r.lines) prompt += `\n  • ${isHe ? 'אורך' : isEn ? 'Length' : 'الطول'}: ~${r.lines} ${isHe ? 'שורות' : isEn ? 'lines' : 'سطراً'}`;
+      if (r.q) prompt += `\n  • ${isHe ? 'שאלות' : isEn ? 'Questions' : 'الأسئلة'}: ${r.q}`;
+      if (r.pts) prompt += `\n  • ${isHe ? 'ניקוד' : isEn ? 'Points' : 'الدرجات'}: ${r.pts}`;
+      if (r.text) prompt += `\n  • ${isHe ? 'הטקסט' : isEn ? 'Text' : 'النص'}:\n---\n${r.text}\n---`;
+      else prompt += `\n  • ⚠️ ${isHe ? 'טקסט לא צורף – צרי קטע מתאים' : isEn ? 'No text attached – generate appropriate passage' : 'لم يُرفق نص – اكتب قطعة مناسبة'}`;
+    });
+  }
+
+  if (listenData.length > 0) {
+    const lbl = isHe ? 'קטעי הבנת הנשמע' : isEn ? 'Listening Comprehension Texts' : 'نصوص الفهم الاستماعي';
+    prompt += `\n\n🎧 ${lbl} (${listenData.length}):`;
+    listenData.forEach(l => {
+      prompt += `\n\n  #${l.num}:`;
+      if (l.topic) prompt += `\n  • ${isHe ? 'נושא' : isEn ? 'Topic' : 'الموضوع'}: ${l.topic}`;
+      if (l.lines) prompt += `\n  • ~${l.lines} ${isHe ? 'שורות' : isEn ? 'lines' : 'سطراً'}`;
+      if (l.q) prompt += `\n  • ${l.q} ${isHe ? 'שאלות' : isEn ? 'questions' : 'أسئلة'}`;
+      if (l.pts) prompt += `\n  • ${l.pts} ${isHe ? 'נקודות' : isEn ? 'points' : 'درجة'}`;
+      prompt += `\n  • 📢 TTSMaker.com (≤3000 ${isHe ? 'תווים' : isEn ? 'chars' : 'حرف'})`;
+    });
+  }
+
+  if (notes) {
+    prompt += (isHe ? `\n\n📝 הערות: ` : isEn ? `\n\n📝 Notes: ` : `\n\n📝 ملاحظات: `) + notes;
+  }
+
+  // Design instructions
+  if (isHe) {
+    prompt += `\n\n📌 הנחיות עיצוב חובה:\n• שפה: עברית תקנית ומדויקת\n• כיוון: RTL – מימין לשמאל בכל הדף\n• גופן: David בלבד, גודל 14\n• כותרת ראשית: David Bold גודל 16\n• יישור: ימין\n• כותרת, שם המורה, כיתה, תאריך בראש הדף\n• חלוקה לחלקים ברורים עם הוראות\n• ניקוד בצד כל שאלה\n• לוח ניקוד מסכם בסוף\n\n📁 הפק שני קבצים:\nקובץ 1 – ${toolName} לתלמיד (student.docx): ללא תשובות וללא טקסטי שמיעה\nקובץ 2 – מחוון למורה (teacher_guide.docx): עמוד 1: טקסטי שמיעה | עמוד 2: מחוון בטבלה: | חלק | מס' שאלה | תשובה נכונה | ניקוד | מיומנות |`;
+  } else if (isEn) {
+    prompt += `\n\n📌 Mandatory formatting instructions:\n• Language: Correct formal English\n• Font: Arial or Times New Roman, size 12\n• Title: Bold, size 14\n• Align: left\n• Header: title, teacher name, grade, date\n• Clear sections with instructions\n• Points beside each question\n• Summary score table at end\n\n📁 Produce two Word files:\nFile 1 – Student ${toolName} (student.docx): no answers, no listening texts\nFile 2 – Teacher Guide (teacher_guide.docx): p.1: listening texts | p.2: answer key table: | Section | Q# | Answer | Points | Skill |`;
+  } else {
+    prompt += `\n\n📌 تعليمات التنسيق الإلزامية:\n• اللغة: العربية الفصحى الصحيحة\n• الاتجاه: RTL – من اليمين إلى اليسار في كل الصفحة\n• الخط: Traditional Arabic أو Simplified Arabic، حجم 14\n• العنوان الرئيسي: Bold حجم 16\n• المحاذاة: يميناً\n• اكتب في رأس الصفحة: العنوان، اسم المعلم، الصف، التاريخ\n• قسّم الأداة إلى أقسام واضحة مع تعليمات\n• اذكر الدرجة بجانب كل سؤال\n• أضف جدول درجات ختامياً\n\n📁 أنتج ملفَّين:\nملف 1 – ${toolName} للطالب (student.docx): بدون إجابات وبدون نصوص الاستماع\nملف 2 – دليل المعلم (teacher_guide.docx): صفحة 1: نصوص الاستماع | صفحة 2: جدول إجابات: | القسم | رقم السؤال | الإجابة الصحيحة | الدرجة | المهارة |`;
+  }
+
+  showResult(prompt);
+}
+
+// ══════════════════════════════════════════
+//  GENERATE IMPROVE PROMPT
+// ══════════════════════════════════════════
+function generateImprove() {
+  const subject = gv('improve-subject');
+  const grade = gv('improve-grade');
+  const level = gv('improve-level');
+  const notes = gv('improve-notes');
+  const isHe = subjectLang === 'he';
+  const isEn = subjectLang === 'en';
+  const toolName = TOOL_TYPE_NAMES[uiLang === 'he' ? 'he' : uiLang === 'en' ? 'en' : 'ar'][toolType];
+
+  let prompt = isHe
+    ? `אתה מומחה בהערכה ומדידה בשפה העברית.\n\n⚡ משימה: שפר, הרחב והתאם את ה${toolName} המצורף.\n\n📝 פרטים:\n• מקצוע: ${subject}\n• כיתה: ${grade || 'לא צוין'}\n• רמה: ${level || 'לא צוין'}`
+    : isEn
+    ? `You are an expert in language assessment.\n\n⚡ Task: Improve, expand, and adapt the attached ${toolName}.\n\nDetails:\n• Subject: ${subject}\n• Grade: ${grade || 'Not specified'}\n• Level: ${level || 'Not specified'}`
+    : `أنت خبير في التقييم والقياس في مادة اللغة.\n\n⚡ المهمة: حسِّن ووسِّع وكيِّف ال${toolName} المرفق.\n\n📝 التفاصيل:\n• المادة: ${subject}\n• الصف: ${grade || 'غير محدد'}\n• المستوى: ${level || 'غير محدد'}`;
+
+  if (notes) {
+    prompt += (isHe ? `\n\n🔧 בקשות שיפור:\n${notes}` : isEn ? `\n\n🔧 Improvement requests:\n${notes}` : `\n\n🔧 طلبات التحسين:\n${notes}`);
+  }
+
+  prompt += isHe
+    ? `\n\n📌 קריטריונים לשיפור:\n• ניסוח שאלות ברור ומדויק בעברית תקנית\n• מגוון סוגי שאלות\n• חלוקת ניקוד מאוזנת\n• הוראות ברורות בכל חלק\n• שאלות חשיבה ביקורתית\n\n📌 הנחיות עיצוב:\n• שפה: עברית תקנית | RTL | גופן David 14 | יישור ימין\n\n📁 שני קבצי Word:\nקובץ 1 – student.docx | קובץ 2 – teacher_guide.docx עם מחוון בטבלה\n\n📎 צרף את הכלי הקיים:`
+    : isEn
+    ? `\n\n📌 Improvement criteria:\n• Clear and precise question phrasing\n• Variety of question types\n• Balanced point distribution\n• Clear instructions in each section\n• Critical thinking questions\n\n📁 Two Word files:\nFile 1 – student.docx | File 2 – teacher_guide.docx with answer table\n\n📎 Attach the existing tool:`
+    : `\n\n📌 معايير التحسين:\n• صياغة واضحة ودقيقة\n• تنوع في أنواع الأسئلة\n• توزيع درجات متوازن\n• تعليمات واضحة في كل قسم\n• أسئلة تفكير ناقد\n\n📌 تعليمات التنسيق:\n• اللغة: العربية الفصحى | RTL | Traditional Arabic 14 | محاذاة يمين\n\n📁 ملفَّان:\nملف 1 – student.docx | ملف 2 – teacher_guide.docx مع جدول إجابات\n\n📎 أرفق الأداة الموجودة:`;
+
+  showResult(prompt);
+}
+
+// ══════════════════════════════════════════
+//  RESULT / COPY
+// ══════════════════════════════════════════
+function showResult(prompt) {
+  const box = document.getElementById('result-box');
+  document.getElementById('result-prompt').textContent = prompt;
+  document.querySelector('.result-header span').textContent = T[uiLang].result_ready;
+  document.querySelector('.copy-btn').textContent = T[uiLang].copy_btn;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyPrompt() {
+  const text = document.getElementById('result-prompt').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showCopySuccess()).catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); showCopySuccess(); } catch(e) { alert('Please copy manually (Ctrl+C)'); }
+  document.body.removeChild(ta);
+}
+
+function showCopySuccess() {
+  const btn = document.querySelector('.copy-btn');
+  btn.textContent = T[uiLang].copy_success;
+  setTimeout(() => btn.textContent = T[uiLang].copy_btn, 2000);
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+(function init() {
+  setUILang('ar');
+})();
+</script>
+</body>
+</html>
