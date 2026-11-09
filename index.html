@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ومضات ذكية مع منى مصطفى | المنصة الذكية لبناء أدوات التقييم</title>
+<title>ومضات ذكية مع منى مصطفى | بناء أدوات التقييم في اللغات</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -332,7 +332,7 @@
   .mode-section h2 { font-size: 1.05rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 14px; }
   .mode-cards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 16px;
     margin-bottom: 28px;
   }
@@ -579,6 +579,102 @@
   body.ltr select,
   body.ltr textarea { direction: ltr; text-align: left; }
   body.ltr .result-prompt { direction: ltr; text-align: left; }
+
+  /* ===== additions for the science & math edition ===== */
+  .subject-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .subject-cards .config-card { padding: 16px 10px; }
+  .hint {
+    background: var(--gold-pale); border: 1px solid var(--gold-light); border-radius: var(--radius-sm);
+    padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: #6b4c00; line-height: 1.7;
+  }
+  .hint strong { color: #6b4c00; }
+  .radio-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .radio-card {
+    display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; cursor: pointer;
+    border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); transition: all 0.2s;
+  }
+  .radio-card:hover { border-color: var(--blue-light); }
+  .radio-card.active { border-color: var(--blue); background: var(--blue-pale); }
+  .radio-card input { margin-top: 5px; accent-color: var(--blue); }
+  .radio-card h4 { font-size: 14px; color: var(--blue); margin-bottom: 2px; }
+  .radio-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .std-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
+  .std-table th { background: var(--blue-pale); color: var(--blue); font-weight: 700; padding: 8px; border: 1px solid var(--border); }
+  .std-table td { padding: 7px 8px; border: 1px solid var(--border); text-align: center; }
+  .std-table td:nth-child(2) { text-align: right; }
+  .std-table tr.sec td { background: var(--gold-pale); font-weight: 700; color: #6b4c00; text-align: right; }
+  .field-note { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+  .req { color: #dc2626; }
+  .reminder {
+    margin: 0; padding: 14px 24px; background: var(--gold-pale); border-bottom: 1px solid var(--gold-light);
+    font-size: 13.5px; color: #6b4c00; line-height: 1.8;
+  }
+  .text-box { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 14px; }
+  .text-box .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .text-box label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px; }
+  .text-box input, .text-box select, .text-box textarea { font-size: 13px; }
+  .text-box input[type="number"], .section-row input[type="number"] {
+    width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-family: var(--font-main); background: white; outline: none;
+  }
+  input[type="number"] { font-family: var(--font-main); }
+  .section-row input[type="text"] { min-width: 0; }
+  .footer-note { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 28px; }
+  @media (max-width: 640px) {
+    .subject-cards { grid-template-columns: 1fr 1fr; }
+    .radio-row { grid-template-columns: 1fr; }
+    .text-box .grid4 { grid-template-columns: 1fr 1fr; }
+  }
+  /* ===== additions for the languages edition ===== */
+  .text-box.listen { background: var(--gold-pale); border-color: var(--gold-light); }
+  .text-box.write { background: var(--success-bg); border-color: #9ae6b4; }
+  .text-box .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .text-box .box-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .text-box .box-title { font-weight:700; font-size:13px; color:var(--blue); }
+  .text-box.listen .box-title { color: var(--gold); }
+  .text-box.write .box-title { color: var(--success); }
+  .text-box input[type="text"] { width:100%; padding:8px 10px; }
+  .block-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+  .block-head label { font-weight:700; font-size:14px; color:var(--blue); }
+  .block-sep { margin-top:24px; border-top:1px solid var(--border); padding-top:20px; }
+  .btn-x { width:auto !important; padding:4px 10px; font-size:13px; }
+  .hint a { color: var(--gold); font-weight: 700; }
+  .section-row input[list] { width:100%; }
+  .upload-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .upload-row .btn-add { padding:6px 12px; font-size:12px; }
+  .upload-status { font-size:12px; color:var(--text-muted); }
+  .upload-status.ok { color: var(--success); font-weight:600; }
+  .upload-status.err { color: #dc2626; font-weight:600; }
+  .upload-thumb { max-height:70px; max-width:110px; border-radius:6px; border:1px solid var(--border); display:none; }
+  .min-badge { display:inline-block; background:var(--gold); color:#1a1a1a; border-radius:20px; padding:2px 10px; font-size:11px; font-weight:700; margin-inline-start:6px; }
+  .std-table td.l { text-align: start; }
+  .min-dir-ltr { direction:ltr; }
+  #panel-audio { display: none; }
+  .clip { margin-top:10px; }
+  .clip-btns { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .clip-btns .btn-add { padding:6px 12px; font-size:12px; }
+  .clip-btns .recording { background:#dc2626; color:white; border-color:#dc2626; }
+  .clip-status { font-size:12px; color:var(--text-muted); }
+  .clip-status.ok { color:var(--success); font-weight:600; }
+  .clip audio { width:100%; height:34px; margin-top:6px; }
+  .ann-row { border:1px dashed var(--border); border-radius:var(--radius-sm); padding:10px; margin-bottom:8px; background:var(--bg); }
+  .ann-text { font-size:14px; font-weight:600; }
+  .au-settings { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:12px; }
+  .au-settings label { font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px; }
+  @media (max-width: 640px) { .au-settings { grid-template-columns: 1fr 1fr; } }
+  .img-modes { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:16px; }
+  .img-modes .radio-card { flex-direction:column; align-items:center; text-align:center; padding:12px 8px; }
+  .img-modes .radio-card input { display:none; }
+  .img-modes .ic { font-size:24px; }
+  .img-gallery { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin-top:10px; }
+  .img-card { border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:8px; background:var(--bg); position:relative; }
+  .img-card img { width:100%; height:90px; object-fit:contain; background:white; border-radius:6px; }
+  .img-card .nm { font-size:11px; color:var(--text-muted); margin:4px 0; word-break:break-all; }
+  .img-card input { width:100%; padding:5px 8px; font-size:12px; border:1.5px solid var(--border); border-radius:6px; font-family:var(--font-main); }
+  .img-card .btn-remove { position:absolute; top:4px; inset-inline-end:4px; width:24px; height:24px; background:white; font-size:13px; }
+  .sub-title { font-weight:700; font-size:13px; color:var(--text-secondary); margin:14px 0 8px; }
+  @media (max-width: 640px) { .img-modes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .text-box .grid3 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -597,7 +693,7 @@
     <img src="https://i.postimg.cc/SNgVgv8L/my-new-icon.png" alt="ومضات ذكية" class="header-logo" onerror="this.style.display='none'">
     <div class="header-badge" data-t="badge">✨ لغات · المنصة الذكية لبناء أدوات التقييم</div>
     <h1><span class="brand" data-t="brand">ومضات ذكية</span><br><span data-t="tagline">مع منى مصطفى</span></h1>
-    <p class="header-subtitle" data-t="subtitle">المنصة الذكية لبناء أدوات التقييم</p>
+    <p class="header-subtitle" data-t="subtitle">المنصة الذكية لبناء أدوات التقييم في اللغات</p>
     <div class="counselor-card">
       <img src="https://i.postimg.cc/SNgVgv8L/my-new-icon.png" alt="منى مصطفى" class="counselor-avatar" onerror="this.style.background='linear-gradient(135deg,#c8930a,#e8a200)'; this.src=''; this.alt='مم';">
       <div class="counselor-info">
@@ -636,52 +732,20 @@
 
     <div class="greeting-bar" id="greeting-bar"></div>
 
-    <!-- SUBJECT LANGUAGE SELECTION -->
-    <div class="config-section-title" data-t="exam_lang_title">📚 لغة الاختبار</div>
-    <div class="config-selection" id="subject-lang-cards" style="margin-bottom:20px;">
-      <div class="config-card active" id="slang-he" onclick="setSubjectLang('he')">
-        <span class="icon">🇮🇱</span>
-        <h4 data-t="he_lang">اللغة العبرية</h4>
-        <p data-t="he_lang_sub">עברית</p>
-      </div>
-      <div class="config-card" id="slang-ar" onclick="setSubjectLang('ar')">
-        <span class="icon">🌙</span>
-        <h4 data-t="ar_lang">اللغة العربية</h4>
-        <p data-t="ar_lang_sub">عربي</p>
-      </div>
-      <div class="config-card" id="slang-en" onclick="setSubjectLang('en')">
-        <span class="icon">🌐</span>
-        <h4 data-t="en_lang">اللغة الإنجليزية</h4>
-        <p data-t="en_lang_sub">English</p>
-      </div>
-    </div>
+    <!-- SUBJECT LANGUAGE -->
+    <div class="config-section-title" data-t="subject_title">📚 اللغة المُقيَّمة (المادة)</div>
+    <div class="config-selection" id="slang-cards" style="margin-bottom:20px;"></div>
 
-    <!-- TOOL TYPE SELECTION -->
+    <!-- TOOL TYPE -->
     <div class="config-section-title" data-t="tool_type_title">🛠️ نوع الأداة</div>
     <div class="tool-type-cards" style="margin-bottom:28px;">
-      <div class="tool-type-card active" id="tool-quiz" onclick="setToolType('quiz')">
-        <span class="icon">⚡</span>
-        <h4 data-t="tool_quiz">اختبار قصير</h4>
-        <p data-t="tool_quiz_sub">Quiz</p>
-      </div>
-      <div class="tool-type-card" id="tool-task" onclick="setToolType('task')">
-        <span class="icon">📌</span>
-        <h4 data-t="tool_task">مهمة</h4>
-        <p data-t="tool_task_sub">Task</p>
-      </div>
-      <div class="tool-type-card" id="tool-worksheet" onclick="setToolType('worksheet')">
-        <span class="icon">📄</span>
-        <h4 data-t="tool_worksheet">ورقة عمل</h4>
-        <p data-t="tool_worksheet_sub">Worksheet</p>
-      </div>
-      <div class="tool-type-card" id="tool-exam" onclick="setToolType('exam')">
-        <span class="icon">🏆</span>
-        <h4 data-t="tool_exam">امتحان</h4>
-        <p data-t="tool_exam_sub">Exam</p>
-      </div>
+      <div class="tool-type-card" id="tool-quiz" onclick="setToolType('quiz')"><span class="icon">⚡</span><h4 data-t="tool_quiz">اختبار قصير</h4><p>Quiz</p></div>
+      <div class="tool-type-card" id="tool-task" onclick="setToolType('task')"><span class="icon">📌</span><h4 data-t="tool_task">مهمة</h4><p>Task</p></div>
+      <div class="tool-type-card" id="tool-worksheet" onclick="setToolType('worksheet')"><span class="icon">📄</span><h4 data-t="tool_worksheet">ورقة عمل</h4><p>Worksheet</p></div>
+      <div class="tool-type-card active" id="tool-exam" onclick="setToolType('exam')"><span class="icon">🏆</span><h4 data-t="tool_exam">امتحان</h4><p>Exam</p></div>
     </div>
 
-    <!-- MODE SELECTION -->
+    <!-- MODE -->
     <div class="mode-section">
       <h2 data-t="mode_title">اختر ما تريد القيام به:</h2>
       <div class="mode-cards">
@@ -695,97 +759,216 @@
           <h3 data-t="mode_improve">تحسين أداة موجودة</h3>
           <p data-t="mode_improve_desc">تقييم وتطوير أداة جاهزة وفق المعايير المطلوبة</p>
         </div>
+        <div class="mode-card" id="card-audio" onclick="switchMode('audio')">
+          <span class="mode-icon">🎧</span>
+          <h3 data-t="mode_audio">استوديو الاستماع (MP3)</h3>
+          <p data-t="mode_audio_desc">ملف استماع بنمط امتحانات الوزارة: تعليمات، وقت للقراءة، سماع مرتين</p>
+        </div>
       </div>
     </div>
 
     <!-- BUILD PANEL -->
     <div id="panel-build">
 
+      <!-- DETAILS -->
       <div class="panel">
-        <div class="panel-header" id="panel-details-header">📋 تفاصيل الأداة</div>
+        <div class="panel-header" data-t="panel_details">📋 تفاصيل الأداة</div>
         <div class="panel-body">
           <div class="form-row">
-            <div class="form-group" style="margin-bottom:0">
-              <label data-t="grade_label">الصف</label>
-              <select id="grade"></select>
-            </div>
-            <div class="form-group" style="margin-bottom:0">
-              <label data-t="level_label">المستوى / المسار</label>
-              <select id="level"></select>
-            </div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="grade_label">الصف</label><select id="grade" onchange="renderMin()"></select></div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="level_label">المستوى / المسار</label><select id="level" onchange="renderMin()"></select></div>
+          </div>
+          <div class="form-row" style="margin-top:16px; margin-bottom:0">
+            <div class="form-group" style="margin-bottom:0"><label data-t="duration_label">مدة الأداة</label><select id="duration"></select></div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="total_label">العلامة الكلية</label><select id="total-mark"><option>100</option><option>50</option><option>40</option><option>30</option><option>20</option></select></div>
           </div>
           <div class="form-group" style="margin-top:16px; margin-bottom:0">
-            <label data-t="exam_title_label">عنوان الأداة <span style="font-weight:400; color:var(--text-muted)" data-t="optional">(اختياري – إذا تركته سيختار الذكاء الاصطناعي)</span></label>
-            <input type="text" id="exam-title" data-placeholder-t="exam_title_placeholder" placeholder="مثال: اختبار في اللغة - الفهم القرائي والتعبير الكتابي" style="width:100%; margin-top:0;" />
+            <label data-t="unit_label">الوحدة / الموضوع العام</label>
+            <input type="text" id="unit" data-placeholder-t="unit_placeholder" style="width:100%" />
           </div>
+          <div class="form-group" style="margin-top:16px; margin-bottom:0">
+            <label><span data-t="exam_title_label">عنوان الأداة</span> <span style="font-weight:400; color:var(--text-muted)" data-t="optional">(اختياري – إذا تركته سيختار الذكاء الاصطناعي)</span></label>
+            <input type="text" id="exam-title" data-placeholder-t="exam_title_placeholder" style="width:100%" />
+          </div>
+        </div>
+      </div>
+
+      <!-- TOPICS -->
+      <div class="panel">
+        <div class="panel-header" data-t="topics_header">📚 ما دُرِّس: المهارات والقواعد والمفردات</div>
+        <div class="panel-body">
+          <div class="hint" data-t="topics_hint">💡 هذه أهم معلومة: اكتب كل موضوع في سطر – نوع النص الذي دُرّس، القاعدة كما شُرحت في الصف، المفردات، ونوع الكتابة. المحرك لن يسأل عن شيء غير مذكور هنا.</div>
+          <div class="form-group">
+            <label><span data-t="topics_label">المهارات والمواضيع المطلوبة</span> <span class="req">*</span></label>
+            <textarea id="topics" style="min-height:130px"></textarea>
+          </div>
+          <div class="form-group">
+            <label><span data-t="vocab_label">قائمة المفردات المطلوبة</span> <span style="font-weight:400; color:var(--text-muted)" data-t="optional_short">(اختياري)</span></label>
+            <textarea id="vocab" style="min-height:70px" data-placeholder-t="vocab_placeholder"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label><span data-t="excluded_label">ما لم يُدرَّس أو غير مطلوب</span> <span style="font-weight:400; color:var(--text-muted)" data-t="optional_short">(اختياري)</span></label>
+            <textarea id="excluded" style="min-height:70px"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTACHMENTS -->
+      <div class="panel">
+        <div class="panel-header" data-t="attach_header">📎 المرفقات التي سترفقها مع الأمر</div>
+        <div class="panel-body">
+          <div class="hint" data-t="attach_hint">💡 صوّر اللوح وصفحات الكتاب بإضاءة جيدة ومن الأمام، وارفع فقط ما يخص هذه الأداة. صورة لدرس آخر قد تُدخل أسئلة لم تقصدها. المنصة تذكّرك في النهاية بما عليك إرفاقه.</div>
+          <div class="checkbox-grid" id="attach-grid"></div>
         </div>
       </div>
 
       <!-- STRUCTURE -->
       <div class="panel">
-        <div class="panel-header" id="panel-structure-header">📊 هيكل الأداة وتوزيع الدرجات</div>
+        <div class="panel-header" data-t="panel_structure">📊 هيكل الأداة وتوزيع الدرجات</div>
         <div class="panel-body">
-
-          <div class="sections-header">
-            <label style="font-weight:600; font-size:14px; color:var(--text)" data-t="sections_label">أقسام الأداة – الموضوع والأسئلة والدرجات</label>
-            <button class="btn-add" id="add-section-btn" onclick="addSection()" data-t="add_section">+ إضافة قسم</button>
+          <div class="radio-row">
+            <label class="radio-card active" id="struct-min-card">
+              <input type="radio" name="struct" value="min" checked onchange="setStructure('min')">
+              <div><h4><span data-t="struct_min">مبنى امتحانات الوزارة</span><span class="min-badge">תנופה</span></h4><p data-t="struct_min_desc">حسب مواصفات الوزارة وراما للغة والصف المختارين</p></div>
+            </label>
+            <label class="radio-card" id="struct-std-card">
+              <input type="radio" name="struct" value="std" onchange="setStructure('std')">
+              <div><h4 data-t="struct_std">مبنى المنصة (11 سؤالًا)</h4><p data-t="struct_std_desc">ثلاثة أقسام: فهم المقروء 40 + اللغة والمفردات 35 + الكتابة 25، متدرّج حسب سلّم بلوم</p></div>
+            </label>
+            <label class="radio-card" id="struct-custom-card">
+              <input type="radio" name="struct" value="custom" onchange="setStructure('custom')">
+              <div><h4 data-t="struct_custom">مبنى مخصص</h4><p data-t="struct_custom_desc">حدّد بنفسك الأقسام وعدد الأسئلة والدرجات</p></div>
+            </label>
           </div>
-          <div id="sections-container"></div>
-          <div class="totals-row" id="totals-row">
-            <span data-t="total_q">إجمالي الأسئلة: <span id="total-q">0</span></span>
-            <span>·</span>
-            <span data-t="total_pts">إجمالي الدرجات: <span id="total-pts">0</span></span>
+
+          <div id="min-structure"></div>
+          <div id="std-structure" style="display:none"></div>
+
+          <div id="custom-structure" style="display:none">
+            <div class="sections-header">
+              <label style="font-weight:600; font-size:14px; color:var(--text)" data-t="sections_label">أقسام الأداة – الموضوع والأسئلة والدرجات</label>
+              <button class="btn-add" onclick="addSection()" data-t="add_section">+ إضافة قسم</button>
+            </div>
+            <datalist id="sec-topics-list"></datalist>
+            <div id="sections-container"></div>
+            <div class="totals-row">
+              <span><span data-t="total_q">إجمالي الأسئلة:</span> <span id="total-q">0</span></span>
+              <span>·</span>
+              <span><span data-t="total_pts">إجمالي الدرجات:</span> <span id="total-pts">0</span></span>
+            </div>
           </div>
 
           <!-- READING TEXTS -->
-          <div style="margin-top:24px; border-top:1px solid var(--border); padding-top:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <label style="font-weight:700; font-size:14px; color:var(--blue);" data-t="reading_label">📄 نصوص الفهم القرائي</label>
+          <div class="block-sep">
+            <div class="block-head">
+              <label data-t="reading_label">📄 نصوص الفهم القرائي</label>
               <button class="btn-add" onclick="addReadText()" data-t="add_reading">+ إضافة نص قرائي</button>
             </div>
+            <div class="hint" data-t="reading_hint">💡 الصق نصًا من اختيارك، أو اختر «مرفق كصورة من الكتاب» وارفع صورة الصفحة، أو اترك الحقل فارغًا ليكتب المحرك نصًا جديدًا مبنيًا على ما دُرّس فقط. الأسطر تُرقَّم تلقائيًا.</div>
             <div id="read-texts-container"></div>
           </div>
 
           <!-- LISTENING TEXTS -->
-          <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <label style="font-weight:700; font-size:14px; color:var(--blue);" data-t="listening_label">🎧 نصوص الفهم الاستماعي</label>
+          <div class="block-sep">
+            <div class="block-head">
+              <label data-t="listening_label">🎧 نصوص الفهم الاستماعي</label>
               <button class="btn-add" onclick="addListenText()" data-t="add_listening">+ إضافة نص استماعي</button>
             </div>
-            <div style="background:var(--gold-pale); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:12px; font-size:13px; color:#6b4c00;">
-              💡 <strong data-t="tip">نصيحة:</strong> <span data-t="tts_tip">لتحويل النص إلى ملف MP3 مجاني – استخدم موقع <a href="https://ttsmaker.com" target="_blank" style="color:var(--gold); font-weight:700;">TTSMaker.com</a>. ملاحظة: النسخة المجانية تسمح بحد أقصى <strong>3,000 حرف</strong> لكل تحويل. يُنصح بتقسيم النصوص الطويلة.</span>
-            </div>
+            <div class="hint" id="tts-hint"></div>
             <div id="listen-texts-container"></div>
           </div>
 
+          <!-- WRITING TASKS -->
+          <div class="block-sep">
+            <div class="block-head">
+              <label data-t="writing_label">✍️ مهام الكتابة</label>
+              <button class="btn-add" onclick="addWriteTask()" data-t="add_writing">+ إضافة مهمة كتابة</button>
+            </div>
+            <div class="hint" data-t="writing_hint">💡 حدّد نوع النص المطلوب وعدد الكلمات. سيُرفق المحرك روبريك تصحيح واضح (المضمون، المبنى، اللغة). في مبنى المنصة هذه المهمة هي السؤال 11 (25 علامة).</div>
+            <div id="write-tasks-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUSTRATIONS -->
+      <div class="panel">
+        <div class="panel-header" data-t="img_header">🖼️ الصور التوضيحية</div>
+        <div class="panel-body">
+          <div class="hint" data-t="img_hint">💡 الصور تساعد متعلّمي اللغة على الفهم وتجعل الامتحان أقرب لامتحانات الوزارة (صورة كمثير للكتابة، نص غير متواصل، مطابقة كلمة بصورة). المحرك يرسم رسومات أصلية بسيطة؛ للصور الواقعية (من الكتاب أو صور التقطتها) ارفعيها بنفسك.</div>
+          <div class="img-modes" id="img-modes"></div>
+          <div id="img-options">
+            <div class="sub-title" data-t="img_uses_title">أين تُستعمل الصور؟</div>
+            <div class="checkbox-grid" id="img-uses-grid"></div>
+            <div class="sub-title" data-t="img_style_title">أسلوب الرسومات</div>
+            <div class="radio-row" style="grid-template-columns:1fr 1fr" id="img-style-row"></div>
+            <div id="img-upload-block">
+              <div class="sub-title" data-t="img_up_title">صوري المرفقة</div>
+              <label class="btn-add" style="cursor:pointer; display:inline-block"><span data-t="img_up_btn">📷 اختيار صور</span>
+                <input type="file" accept="image/*" multiple style="display:none" onchange="addImages(this)"></label>
+              <span class="field-note" data-t="img_up_note">اكتب تحت كل صورة أين تُستعمل (مثال: للسؤال 9، مع النص 1، مثير للكتابة). الصور تُرفع مع الأمر في المحادثة – المنصة تذكّرك بأسمائها.</span>
+              <div class="img-gallery" id="img-gallery"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVENTIONS -->
+      <div class="panel">
+        <div class="panel-header" data-t="conv_header">⚙️ التوجيهات اللغوية واصطلاحات الصف</div>
+        <div class="panel-body">
+          <div class="checkbox-grid" id="conv-grid" style="margin-bottom:14px"></div>
+          <textarea id="conv-notes" style="min-height:60px" data-placeholder-t="conv_placeholder"></textarea>
         </div>
       </div>
 
       <!-- QUESTION TYPES -->
       <div class="panel">
         <div class="panel-header" data-t="qtypes_header">✏️ أنواع الأسئلة المفضلة</div>
-        <div class="panel-body">
-          <div class="checkbox-grid" id="qtypes-grid"></div>
-        </div>
+        <div class="panel-body"><div class="checkbox-grid" id="qtypes-grid"></div></div>
       </div>
 
-      <!-- LANG OPTIONS -->
+      <!-- COMPONENTS -->
       <div class="panel">
-        <div class="panel-header" data-t="lang_opts_header">📖 التوجيهات اللغوية ومكونات الأداة</div>
-        <div class="panel-body">
-          <div class="checkbox-grid" id="lang-opts-grid"></div>
-        </div>
+        <div class="panel-header" data-t="comp_header">🧩 مكونات الأداة ومعايير الجودة</div>
+        <div class="panel-body"><div class="checkbox-grid" id="comp-grid"></div></div>
       </div>
 
       <!-- NOTES -->
       <div class="panel">
         <div class="panel-header" data-t="notes_header">📝 ملاحظات إضافية</div>
         <div class="panel-body">
-          <textarea id="notes" style="margin-bottom:0" data-placeholder-t="notes_placeholder" placeholder="مثال: ركز على أسئلة التفكير الناقد، أضف اقتباسات من الكتاب، مستوى صعوبة عالٍ..."></textarea>
+          <textarea id="notes" style="margin-bottom:0" data-placeholder-t="notes_placeholder"></textarea>
         </div>
       </div>
 
       <button class="generate-btn" onclick="generateBuild()" data-t="generate_btn">✨ أنشئ الأمر الذكي ←</button>
+    </div>
+
+    <!-- AUDIO STUDIO -->
+    <div id="panel-audio">
+      <div class="panel">
+        <div class="panel-header" data-t="au_header">🎧 استوديو الاستماع – إنشاء ملف MP3</div>
+        <div class="panel-body">
+          <div class="hint" data-t="au_hint">💡 ثلاث خطوات: (1) الصقي نص كل وحدة استماع من دليل المعلم. (2) لكل وحدة: سجّلي بصوتك (أو بصوت زميل/ة) مباشرة هنا، أو انسخي النص إلى TTSMaker وارفعي الملف الناتج. (3) اضغطي «أنشئ ملف MP3» – المنصة تبني التسجيل كاملًا بنمط امتحانات الوزارة: تعليمات، وقت لقراءة الأسئلة، إشارة صوتية، سماع النص مرتين، ووقت للإجابة. عند التسجيل لا تقرئي أسماء المتحدثين في الحوار. للحوار بصوتين في TTSMaker: حوّلي جمل كل متحدث بصوت مختلف، سمّي الملفات بالترتيب (01، 02، 03...) وارفعيها معًا للوحدة نفسها.</div>
+          <div class="au-settings">
+            <div><label data-t="au_plays">عدد مرات السماع</label><select id="au-plays" onchange="renderStudio()"><option>1</option><option selected>2</option><option>3</option></select></div>
+            <div><label data-t="au_read">وقت قراءة الأسئلة قبل كل نص</label><select id="au-read"><option value="0">0</option><option value="15">15 s</option><option value="30" selected>30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></div>
+            <div><label data-t="au_gap">استراحة بين السماعين</label><select id="au-gap"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></div>
+            <div><label data-t="au_answer">وقت للإجابة بعد كل نص</label><select id="au-answer"><option value="0">0</option><option value="15">15 s</option><option value="30" selected>30 s</option><option value="60">60 s</option><option value="90">90 s</option></select></div>
+          </div>
+          <div class="checkbox-grid" style="margin-bottom:14px">
+            <label class="check-item"><input type="checkbox" id="au-beeps" checked> <span data-t="au_beeps">إشارات صوتية (صفارة قبل كل سماع، ونغمة في النهاية)</span></label>
+            <label class="check-item"><input type="checkbox" id="au-ann" checked onchange="renderStudio()"> <span data-t="au_ann">تعليمات منطوقة (افتتاحية، رقم النص، ختام)</span></label>
+          </div>
+          <div class="block-head"><label data-t="au_units">وحدات الاستماع</label>
+            <button class="btn-add" onclick="addAudioUnit()" data-t="au_add">+ إضافة وحدة استماع</button></div>
+          <div id="audio-units"></div>
+          <div id="audio-ann"></div>
+          <button class="generate-btn" onclick="buildAudio()" data-t="au_build">🎧 أنشئ ملف MP3 ←</button>
+          <div style="text-align:center; margin-top:8px"><span class="upload-status" id="au-status"></span></div>
+          <div id="au-result"></div>
+        </div>
+      </div>
     </div>
 
     <!-- IMPROVE PANEL -->
@@ -793,16 +976,10 @@
       <div class="panel">
         <div class="panel-header" data-t="improve_header">🔍 تحسين أداة موجودة</div>
         <div class="panel-body">
-          <p style="color:var(--text-secondary); font-size:14px; margin-bottom:20px;" data-t="improve_desc">سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة.</p>
+          <p style="color:var(--text-secondary); font-size:14px; margin-bottom:20px;" data-t="improve_desc">سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة، مع الحفاظ على تعديلاتك.</p>
           <div class="form-group">
             <label data-t="improve_subject_label">مادة الأداة المرفقة</label>
-            <select id="improve-subject">
-              <option value="عبري" data-t-opt="he_subject">اللغة العبرية</option>
-              <option value="عربي" data-t-opt="ar_subject">اللغة العربية</option>
-              <option value="إنجليزي" data-t-opt="en_subject">اللغة الإنجليزية</option>
-              <option value="أدب" data-t-opt="lit_subject">الأدب</option>
-              <option value="عام" data-t-opt="gen_subject">عام / آخر</option>
-            </select>
+            <select id="improve-subject"></select>
           </div>
           <div class="form-group">
             <label data-t="improve_grade_label">الصف والمستوى</label>
@@ -812,8 +989,16 @@
             </div>
           </div>
           <div class="form-group">
+            <label data-t="improve_att_label">مواد جديدة سترفقها مع الأداة</label>
+            <div class="checkbox-grid" id="improve-att-grid"></div>
+          </div>
+          <div class="form-group">
+            <label data-t="improve_check_label">ما الذي تريد تحسينه؟</label>
+            <div class="checkbox-grid" id="improve-grid"></div>
+          </div>
+          <div class="form-group">
             <label data-t="improve_notes_label">طلبات تحسين محددة</label>
-            <textarea id="improve-notes" data-placeholder-t="improve_notes_placeholder" placeholder="مثال: أضف 3 أسئلة إضافية، حسّن صياغة الأسئلة، أضف أسئلة تفكير ناقد..."></textarea>
+            <textarea id="improve-notes" data-placeholder-t="improve_notes_placeholder"></textarea>
           </div>
           <button class="generate-btn" onclick="generateImprove()" data-t="improve_btn">✨ أنشئ أمر التحسين ←</button>
         </div>
@@ -823,12 +1008,14 @@
     <!-- RESULT -->
     <div class="result-box" id="result-box">
       <div class="result-header">
-        <span data-t="result_ready">✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT</span>
-        <button class="copy-btn" onclick="copyPrompt()" data-t="copy_btn">📋 انسخ الأمر</button>
+        <span id="result-ready">✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT</span>
+        <button class="copy-btn" onclick="copyPrompt()">📋 انسخ الأمر</button>
       </div>
+      <div class="reminder" id="reminder" style="display:none"></div>
       <div class="result-prompt" id="result-prompt"></div>
     </div>
 
+    <div class="footer-note" data-t="footer">ومضات ذكية · نسخة اللغات</div>
   </div><!-- /step-main -->
 </div><!-- /main -->
 
@@ -838,773 +1025,1656 @@
 // ══════════════════════════════════════════
 let teacherName = '';
 let currentMode = 'build';
-let uiLang = 'ar';         // interface language
-let subjectLang = 'he';    // language being tested
-let toolType = 'quiz';     // quiz | task | worksheet | exam
-let sections = [], readTexts = [], listenTexts = [];
+let uiLang = 'ar';
+let subjectLang = 'he';   // the language being assessed (= language of the tool)
+let toolType = 'exam';
+let structure = 'min';
 
 // ══════════════════════════════════════════
-//  TRANSLATIONS
+//  TRANSLATIONS (interface)
 // ══════════════════════════════════════════
 const T = {
   ar: {
     ui_lang: 'لغة الواجهة:',
     badge: '✨ لغات · المنصة الذكية لبناء أدوات التقييم',
-    brand: 'ومضات ذكية',
-    tagline: 'مع منى مصطفى',
-    subtitle: 'المنصة الذكية لبناء أدوات التقييم',
-    counselor_name: 'منى مصطفى',
-    counselor_role: 'منسّقة القياس والتقويم',
+    brand: 'ومضات ذكية', tagline: 'مع منى مصطفى',
+    subtitle: 'المنصة الذكية لبناء أدوات التقييم في اللغات',
+    counselor_name: 'منى مصطفى', counselor_role: 'منسّقة القياس والتقويم',
     quote: 'زميلي المعلم، زميلتي المعلمة.. يسعدني مرافقتكم معاً لنرفع جودة التقييم لدى طلابنا وندعم مسار تعلمهم باحترافية ومحبة.',
-    welcome_title: '🎉 أهلاً وسهلاً بالمنصة',
-    welcome_desc: 'أدخل اسمك لنتمكن من تخصيص تجربتك',
-    teacher_placeholder: 'اسم المعلم / المعلمة...',
-    start_btn: 'ابدأ ←',
-    exam_lang_title: '📚 لغة الاختبار',
-    he_lang: 'اللغة العبرية', he_lang_sub: 'עברית',
-    ar_lang: 'اللغة العربية', ar_lang_sub: 'عربي',
-    en_lang: 'اللغة الإنجليزية', en_lang_sub: 'English',
-    tool_type_title: '🛠️ نوع الأداة',
-    tool_quiz: 'اختبار قصير', tool_quiz_sub: 'Quiz',
-    tool_task: 'مهمة', tool_task_sub: 'Task',
-    tool_worksheet: 'ورقة عمل', tool_worksheet_sub: 'Worksheet',
-    tool_exam: 'امتحان', tool_exam_sub: 'Exam',
+    welcome_title: '🎉 أهلاً وسهلاً بالمنصة', welcome_desc: 'أدخل اسمك لنتمكن من تخصيص تجربتك',
+    teacher_placeholder: 'اسم المعلم / المعلمة...', start_btn: 'ابدأ ←',
+    subject_title: '📚 اللغة المُقيَّمة (المادة)',
+    tool_type_title: '🛠️ نوع الأداة', tool_quiz: 'اختبار قصير', tool_task: 'مهمة', tool_worksheet: 'ورقة عمل', tool_exam: 'امتحان',
     mode_title: 'اختر ما تريد القيام به:',
-    mode_build: 'بناء أداة جديدة',
-    mode_build_desc: 'إنشاء أداة تقييم منظمة من الصفر وفق إعدادات مخصصة',
-    mode_improve: 'تحسين أداة موجودة',
-    mode_improve_desc: 'تقييم وتطوير أداة جاهزة وفق المعايير المطلوبة',
-    grade_label: 'الصف',
-    level_label: 'المستوى / المسار',
-    exam_title_label: 'عنوان الأداة',
-    optional: '(اختياري – إذا تركته سيختار الذكاء الاصطناعي)',
-    exam_title_placeholder: 'مثال: اختبار في اللغة - الفهم القرائي والتعبير الكتابي',
-    sections_label: 'أقسام الأداة – الموضوع والأسئلة والدرجات',
-    add_section: '+ إضافة قسم',
-    total_q: 'إجمالي الأسئلة: ',
-    total_pts: 'إجمالي الدرجات: ',
-    reading_label: '📄 نصوص الفهم القرائي',
-    add_reading: '+ إضافة نص قرائي',
-    listening_label: '🎧 نصوص الفهم الاستماعي',
-    add_listening: '+ إضافة نص استماعي',
-    tip: 'نصيحة:',
-    tts_tip: 'لتحويل النص إلى ملف MP3 مجاني – استخدم موقع TTSMaker.com. ملاحظة: النسخة المجانية تسمح بحد أقصى 3,000 حرف لكل تحويل.',
-    qtypes_header: '✏️ أنواع الأسئلة المفضلة',
-    lang_opts_header: '📖 التوجيهات اللغوية ومكونات الأداة',
+    mode_build: 'بناء أداة جديدة', mode_build_desc: 'إنشاء أداة تقييم منظمة من الصفر وفق إعدادات مخصصة',
+    mode_improve: 'تحسين أداة موجودة', mode_improve_desc: 'تقييم وتطوير أداة جاهزة وفق المعايير المطلوبة',
+    panel_details: '📋 تفاصيل الأداة', grade_label: 'الصف', level_label: 'المستوى / المسار',
+    duration_label: 'مدة الأداة', total_label: 'العلامة الكلية', minutes: 'دقيقة',
+    unit_label: 'الوحدة / الموضوع العام',
+    exam_title_label: 'عنوان الأداة', optional: '(اختياري – إذا تركته سيختار الذكاء الاصطناعي)', optional_short: '(اختياري)',
+    topics_header: '📚 ما دُرِّس: المهارات والقواعد والمفردات',
+    topics_hint: '💡 هذه أهم معلومة: اكتب كل موضوع في سطر – نوع النص الذي دُرّس، القاعدة كما شُرحت في الصف، المفردات، ونوع الكتابة. المحرك لن يسأل عن شيء غير مذكور هنا.',
+    topics_label: 'المهارات والمواضيع المطلوبة',
+    vocab_label: 'قائمة المفردات المطلوبة', vocab_placeholder: 'الصق كلمات الوحدة هنا (أو اختر «قائمة المفردات» في المرفقات وارفع صورتها)...',
+    excluded_label: 'ما لم يُدرَّس أو غير مطلوب',
+    attach_header: '📎 المرفقات التي سترفقها مع الأمر',
+    attach_hint: '💡 صوّر اللوح وصفحات الكتاب بإضاءة جيدة ومن الأمام، وارفع فقط ما يخص هذه الأداة. صورة لدرس آخر قد تُدخل أسئلة لم تقصدها. المنصة تذكّرك في النهاية بما عليك إرفاقه.',
+    panel_structure: '📊 هيكل الأداة وتوزيع الدرجات',
+    struct_std: 'مبنى المنصة (11 سؤالًا)', struct_std_desc: 'ثلاثة أقسام: فهم المقروء 40 + اللغة والمفردات 35 + الكتابة 25، متدرّج حسب سلّم بلوم',
+    struct_custom: 'مبنى مخصص', struct_custom_desc: 'حدّد بنفسك الأقسام وعدد الأسئلة والدرجات',
+    sections_label: 'أقسام الأداة – الموضوع والأسئلة والدرجات', add_section: '+ إضافة قسم',
+    sec_topic_ph: 'اختر من القائمة أو اكتب موضوع القسم...', sec_q_ph: 'أسئلة', sec_pts_ph: 'درجات',
+    total_q: 'إجمالي الأسئلة:', total_pts: 'إجمالي الدرجات:',
+    reading_label: '📄 نصوص الفهم القرائي', add_reading: '+ إضافة نص قرائي',
+    reading_hint: '💡 اختر نصك بنفسك: ارفع ملف Word أو صورة فيها النص (يمكن استخراج النص من الصورة)، أو الصقه مباشرة. إن تركت الحقل فارغًا يكتب المحرك نصًا جديدًا مبنيًا على ما دُرّس فقط. الأسطر تُرقَّم تلقائيًا.',
+    listening_label: '🎧 نصوص الفهم الاستماعي', add_listening: '+ إضافة نص استماعي',
+    tts_hint: '💡 <strong>نصيحة:</strong> سيكتب المحرك نص الاستماع كاملًا في دليل المعلم، وبعدها حوّليه إلى ملف MP3 بنمط الوزارة في «🎧 استوديو الاستماع» أعلى الصفحة. لتحويله إلى ملف MP3 مجانًا استخدم موقع <a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker.com</a> (حتى <strong>3,000 حرف</strong> لكل تحويل – المحرك سيقسّم النص الطويل إلى مقاطع). في مبنى المنصة يحلّ نص الاستماع محل السؤالين 7 و10 (15 علامة).',
+    writing_label: '✍️ مهام الكتابة', add_writing: '+ إضافة مهمة كتابة',
+    writing_hint: '💡 حدّد نوع النص المطلوب وعدد الكلمات. سيُرفق المحرك روبريك تصحيح واضح (المضمون، المبنى، اللغة). في مبنى المنصة هذه المهمة هي السؤال 11 (25 علامة).',
+    rt_title: '📄 نص قرائي', lt_title: '🎧 نص استماعي', wt_title: '✍️ مهمة كتابة',
+    f_topic: 'الموضوع', f_genre: 'نوع النص', f_words: 'عدد الكلمات', f_q: 'أسئلة', f_pts: 'درجات', f_source: 'مصدر النص',
+    f_text: 'النص (اختياري – الصقه هنا)', f_text_ph: 'الصق النص هنا، أو اتركه فارغًا ليُكتب نص جديد...',
+    f_script: 'نص الاستماع (اختياري)', f_script_ph: 'الصق نص الاستماع هنا، أو اتركه فارغًا ليكتبه المحرك...',
+    f_wprompt: 'موضوع المهمة / التوجيه (اختياري)', f_wprompt_ph: 'مثال: اكتب رسالة لصديقك تحكي فيها عن رحلة مدرسية...',
+    src_new: 'يكتبه المحرك جديدًا', src_paste: 'ألصقته هنا', src_book: 'مرفق كصورة (من الكتاب أو غيره)',
+    any_genre: 'يختار المحرك (مما دُرّس)',
+    conv_header: '⚙️ التوجيهات اللغوية واصطلاحات الصف', conv_placeholder: 'توجيهات أخرى (طريقة كتابة، مصطلحات، ما يُسمح به)...',
+    qtypes_header: '✏️ أنواع الأسئلة المفضلة', comp_header: '🧩 مكونات الأداة ومعايير الجودة',
     notes_header: '📝 ملاحظات إضافية',
-    notes_placeholder: 'مثال: ركز على أسئلة التفكير الناقد، أضف اقتباسات من الكتاب، مستوى صعوبة عالٍ...',
+    notes_placeholder: 'مثال: استوحِ الأسئلة من تمارين الكتاب المرفقة، مستوى الصف متوسط، ركّز على الاستنتاج من النص...',
     generate_btn: '✨ أنشئ الأمر الذكي ←',
     improve_header: '🔍 تحسين أداة موجودة',
-    improve_desc: 'سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة.',
-    improve_subject_label: 'مادة الأداة المرفقة',
-    improve_grade_label: 'الصف والمستوى',
-    improve_notes_label: 'طلبات تحسين محددة',
-    improve_notes_placeholder: 'مثال: أضف 3 أسئلة إضافية، حسّن صياغة الأسئلة، أضف أسئلة تفكير ناقد...',
+    improve_desc: 'سيتيح هذا الأمر للذكاء الاصطناعي تحسين وتوسيع وتكييف الأداة المرفقة وفق المعايير المطلوبة، مع الحفاظ على تعديلاتك.',
+    improve_subject_label: 'مادة الأداة المرفقة', improve_grade_label: 'الصف والمستوى',
+    improve_att_label: 'مواد جديدة سترفقها مع الأداة (اختياري)',
+    improve_check_label: 'ما الذي تريد تحسينه؟', improve_notes_label: 'طلبات تحسين محددة',
+    improve_notes_placeholder: 'مثال: استبدل النص بنص من الكتاب المرفق، أضف سؤالين عن أدوات الربط، اجعل مهمة الكتابة رسالة رسمية...',
     improve_btn: '✨ أنشئ أمر التحسين ←',
-    result_ready: '✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT',
-    copy_btn: '📋 انسخ الأمر',
-    copy_success: '✅ تم النسخ!',
-    greeting: (name) => `مرحباً، <span>${name}</span>! 👋 ماذا تريد أن تفعل اليوم؟`,
-    panel_details: '📋 تفاصيل الأداة',
-    panel_structure: '📊 هيكل الأداة وتوزيع الدرجات',
+    result_ready: '✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT', copy_btn: '📋 انسخ الأمر', copy_success: '✅ تم النسخ!',
+    reminder: '📎 لا تنسَ أن ترفق مع الأمر: ', reminder_improve: '📎 لا تنسَ أن ترفق مع الأمر آخر نسخة من الأداة (ملف Word)',
+    rem_book_text: 'صورة صفحة النص من الكتاب',
+    need_topics: 'الرجاء كتابة المهارات والمواضيع التي دُرّست أولًا.',
+    greeting: (n) => `مرحباً، <span>${n}</span>! 👋 ماذا تريد أن تفعل اليوم؟`,
+    footer: 'ومضات ذكية · نسخة اللغات',
+    std_cols: ['السؤال', 'النوع', 'بلوم', 'العلامة'],
+    mode_audio: 'استوديو الاستماع (MP3)', mode_audio_desc: 'ملف استماع بنمط امتحانات الوزارة: تعليمات، وقت للقراءة، سماع مرتين',
+    au_header: '🎧 استوديو الاستماع – إنشاء ملف MP3',
+    au_hint: '💡 ثلاث خطوات: (1) الصقي نص كل وحدة استماع من دليل المعلم. (2) لكل وحدة: سجّلي بصوتك (أو بصوت زميل/ة) مباشرة هنا، أو انسخي النص إلى TTSMaker وارفعي الملف الناتج. (3) اضغطي «أنشئ ملف MP3» – المنصة تبني التسجيل كاملًا بنمط امتحانات الوزارة: تعليمات، وقت لقراءة الأسئلة، إشارة صوتية، سماع النص مرتين، ووقت للإجابة. عند التسجيل لا تقرئي أسماء المتحدثين في الحوار. للحوار بصوتين في TTSMaker: حوّلي جمل كل متحدث بصوت مختلف، سمّي الملفات بالترتيب (01، 02، 03...) وارفعيها معًا للوحدة نفسها.',
+    au_plays: 'عدد مرات السماع', au_read: 'وقت قراءة الأسئلة قبل كل نص', au_gap: 'استراحة بين السماعين', au_answer: 'وقت للإجابة بعد كل نص',
+    au_beeps: 'إشارات صوتية (صفارة قبل كل سماع، ونغمة في النهاية)', au_ann: 'تعليمات منطوقة (افتتاحية، رقم النص، ختام)',
+    au_units: 'وحدات الاستماع', au_add: '+ إضافة وحدة استماع', au_build: '🎧 أنشئ ملف MP3 ←',
+    au_unit: 'وحدة', au_title: 'العنوان (للمعلم فقط)', au_title_ph: 'مثال: إعلان في مكبّر الصوت',
+    au_script: 'نص الاستماع', au_script_ph: 'الصقي نص الاستماع هنا (من دليل المعلم)...', au_chars: 'حرفًا', au_long: 'أطول من 3,000 حرف: قسّميه في TTSMaker إلى مقطعين وادمجيهما، أو سجّليه بصوتك',
+    au_files: 'ملفات', au_rec: '🎙️ تسجيل', au_stop: '⏹️ إيقاف التسجيل', au_upload: '📁 رفع ملف صوتي', au_copy: '📋 نسخ النص لـTTSMaker', au_none: 'لا يوجد صوت بعد', au_recorded: 'تسجيل من الميكروفون',
+    au_mic_err: 'لا يمكن الوصول إلى الميكروفون. اسمحي للمتصفح باستعماله، أو ارفعي ملفًا صوتيًا.',
+    au_ann_title: '🗣️ التعليمات المنطوقة', au_ann_note: 'سجّلي كل جملة أو ارفعيها من TTSMaker. جملة بلا صوت تُتخطّى تلقائيًا (وتبقى الإشارات والأوقات).',
+    au_missing: '⚠️ ينقص صوت للوحدة {i}: سجّليه أو ارفعي ملفًا.', au_working: '⏳ جارٍ بناء الملف...', au_done: '✅ الملف جاهز – استمعي إليه ثم نزّليه',
+    au_err: '❌ تعذّر بناء الملف. جرّبي ملفات MP3 أو WAV، أو أعيدي التسجيل.', au_download: 'تنزيل ملف الاستماع', au_timeline: 'خط زمني للتسجيل',
+    au_tl_open: 'تعليمات افتتاحية', au_tl_intro: 'تعليمات', au_tl_read: 'وقت لقراءة الأسئلة', au_tl_play: 'سماع', au_tl_answer: 'وقت للإجابة', au_tl_close: 'ختام',
+    img_header: '🖼️ الصور التوضيحية',
+    img_hint: '💡 تُضاف الصور صغيرة، وفقط حيث تساعد الطالب على فهم النص أو المطلوب – لا للزينة. المحرك يرسم رسومات أصلية بسيطة؛ للصور الواقعية (من الكتاب أو صور التقطتها) ارفعيها بنفسك.',
+    img_mode_ai: 'يرسمها المحرك', img_mode_own: 'سأرفق صوري', img_mode_mix: 'الاثنان معًا', img_mode_none: 'بدون صور',
+    img_uses_title: 'أين تُستعمل الصور؟', img_style_title: 'أسلوب الرسومات',
+    img_style_bw: 'رسم خطّي بالأبيض والأسود', img_style_bw_d: 'واضح عند التصوير بالأسود – الأنسب للطباعة في المدرسة',
+    img_style_color: 'رسم ملوّن', img_style_color_d: 'للامتحان المحوسب أو الطباعة الملوّنة',
+    img_up_title: 'صوري المرفقة', img_up_btn: '📷 اختيار صور',
+    img_up_note: 'اكتب تحت كل صورة أين تُستعمل (مثال: للسؤال 9، مع النص 1، مثير للكتابة). الصور تُرفع مع الأمر في المحادثة – المنصة تذكّرك بأسمائها.',
+    img_use_ph: 'أين تُستعمل؟',
+    struct_min: 'مبنى امتحانات الوزارة', struct_min_desc: 'حسب مواصفات الوزارة وراما (תנופה) للغة والصف المختارين',
+    min_hint_en: '💡 مبنى امتحان الإنجليزية حسب مواصفات الوزارة وراما (Spoken / Written Reception، Lexical Knowledge، Written Production). يتغيّر المبنى حسب الصف – اختر الصف أعلاه.',
+    min_hint_he: '💡 مبنى امتحان العبرية للناطقين بالعربية حسب مواصفات تنوفا (راما): הבנת הנשמע، הבנת הנקרא וכשירויות לשון، הבעה בכתב. طول النصوص والكتابة يتغيّر حسب الصف.',
+    min_hint_ar: '💡 مبنى امتحان العربية (لغة أم) حسب مواصفات تنوفا (راما): فهم المقروء، المعرفة اللغوية في سياق النصوص، والتعبير الكتابي.',
+    min_no_grade: '⚠️ لم تختر صفًا بعد – المعروض هو مبنى الصف {g}. اختر الصف لعرض المبنى المناسب.',
+    min_interp: 'ℹ️ لا يوجد مفرط منشور لهذا الصف؛ هذا المبنى مُستنتج من مبنى الصف السابق واللاحق.',
+    min_cols: ['القسم', 'المستوى والوصف', 'الوزن'],
+    up_btn: '📎 رفع ملف (Word / صورة / نص)', up_ocr: '🔍 استخراج النص من الصورة',
+    up_loading: '⏳ جارٍ قراءة الملف...', up_docx_ok: '✅ تم استخراج النص من الملف – راجعه في الحقل أدناه',
+    up_img_ok: '🖼️ تم اختيار الصورة. ارفعها مع الأمر في المحادثة، أو اضغط «استخراج النص من الصورة».',
+    up_ocr_run: '⏳ جارٍ استخراج النص من الصورة (قد يستغرق دقيقة في المرة الأولى)...',
+    up_ocr_ok: '✅ تم استخراج النص – راجعه وصحّح أي خطأ قبل إنشاء الأمر',
+    up_err: '❌ تعذّرت قراءة الملف. جرّب ملف Word (.docx) أو صورة واضحة، أو الصق النص يدويًا.',
+    up_pdf: '❌ ملفات PDF غير مدعومة هنا: احفظ الصفحة كصورة أو انسخ النص والصقه.',
   },
   he: {
     ui_lang: 'שפת ממשק:',
-    badge: '✨ פלטפורמה חכמה לבניית כלי הערכה',
-    brand: 'הבזקים חכמים',
-    tagline: 'עם מונא מוסטפא',
-    subtitle: 'הפלטפורמה החכמה לבניית כלי הערכה',
-    counselor_name: 'מונא מוסטפא',
-    counselor_role: 'רכזת הערכה ומדידה',
+    badge: '✨ שפות · פלטפורמה חכמה לבניית כלי הערכה',
+    brand: 'הבזקים חכמים', tagline: 'עם מונא מוסטפא',
+    subtitle: 'הפלטפורמה החכמה לבניית כלי הערכה בשפות',
+    counselor_name: 'מונא מוסטפא', counselor_role: 'רכזת הערכה ומדידה',
     quote: 'עמיתי המורה, עמיתתי המורה.. אני שמחה מאוד ללוות אתכם יחד כדי שנרים את איכות ההערכה של תלמידינו ונתמוך במסלול הלמידה שלהם במקצועיות ובאהבה.',
-    welcome_title: '🎉 ברוכים הבאים לפלטפורמה',
-    welcome_desc: 'הכניסו את שמכם כדי שנוכל להתאים אישית את החוויה שלכם',
-    teacher_placeholder: 'שם המורה...',
-    start_btn: 'התחילו ←',
-    exam_lang_title: '📚 שפת הבחינה',
-    he_lang: 'שפה עברית', he_lang_sub: 'עברית',
-    ar_lang: 'שפה ערבית', ar_lang_sub: 'عربي',
-    en_lang: 'שפה אנגלית', en_lang_sub: 'English',
-    tool_type_title: '🛠️ סוג הכלי',
-    tool_quiz: 'בוחן', tool_quiz_sub: 'Quiz',
-    tool_task: 'משימה', tool_task_sub: 'Task',
-    tool_worksheet: 'דף עבודה', tool_worksheet_sub: 'Worksheet',
-    tool_exam: 'מבחן', tool_exam_sub: 'Exam',
-    mode_title: 'בחרי מה ברצונך לעשות:',
-    mode_build: 'בניית כלי חדש',
-    mode_build_desc: 'יצירת כלי הערכה מובנה מאפס לפי הגדרות מותאמות',
-    mode_improve: 'שיפור כלי קיים',
-    mode_improve_desc: 'הערכה ושיפור כלי מוכן לפי הקריטריונים הנדרשים',
-    grade_label: 'כיתה',
-    level_label: 'רמה / מסלול',
-    exam_title_label: 'כותרת הכלי',
-    optional: '(אופציונלי)',
-    exam_title_placeholder: 'לדוגמה: מבחן בעברית – הבנת הנקרא',
-    sections_label: 'חלקי הכלי – נושא, שאלות וניקוד',
-    add_section: '+ הוספת חלק',
-    total_q: 'סה"כ שאלות: ',
-    total_pts: 'סה"כ ניקוד: ',
-    reading_label: '📄 קטעי הבנת הנקרא',
-    add_reading: '+ הוספת קטע קריאה',
-    listening_label: '🎧 קטעי הבנת הנשמע',
-    add_listening: '+ הוספת קטע שמיעה',
-    tip: 'טיפ:',
-    tts_tip: 'להמרת הטקסט לקובץ MP3 חינמי – השתמשי באתר TTSMaker.com. עד 3,000 תווים להמרה.',
-    qtypes_header: '✏️ סוגי שאלות מועדפים',
-    lang_opts_header: '📖 הנחיות לשוניות ומרכיבי הכלי',
-    notes_header: '📝 הערות נוספות',
-    notes_placeholder: 'לדוגמה: התמקדי בשאלות חשיבה ביקורתית...',
-    generate_btn: '✨ צרי פקודה חכמה ←',
-    improve_header: '🔍 שיפור כלי קיים',
-    improve_desc: 'פקודה זו תאפשר לבינה המלאכותית לשפר את הכלי המצורף.',
-    improve_subject_label: 'מקצוע הכלי המצורף',
-    improve_grade_label: 'כיתה ורמה',
-    improve_notes_label: 'בקשות שיפור ספציפיות',
-    improve_notes_placeholder: 'לדוגמה: הוסיפי 3 שאלות נוספות, שפרי ניסוח...',
-    improve_btn: '✨ צרי פקודה לשיפור ←',
-    result_ready: '✅ הפקודה מוכנה! העתיקי אותה ל-Claude או ChatGPT',
-    copy_btn: '📋 העתיקי את הפקודה',
-    copy_success: '✅ הועתק!',
-    greeting: (name) => `ברוכה הבאה, <span>${name}</span>! 👋 מה תרצי לעשות היום?`,
-    panel_details: '📋 פרטי הכלי',
+    welcome_title: '🎉 ברוכים הבאים לפלטפורמה', welcome_desc: 'הכניסו את שמכם כדי שנוכל להתאים אישית את החוויה שלכם',
+    teacher_placeholder: 'שם המורה...', start_btn: 'התחילו ←',
+    subject_title: '📚 השפה הנבחנת (המקצוע)',
+    tool_type_title: '🛠️ סוג הכלי', tool_quiz: 'בוחן', tool_task: 'משימה', tool_worksheet: 'דף עבודה', tool_exam: 'מבחן',
+    mode_title: 'בחרו מה ברצונכם לעשות:',
+    mode_build: 'בניית כלי חדש', mode_build_desc: 'יצירת כלי הערכה מובנה מאפס לפי הגדרות מותאמות',
+    mode_improve: 'שיפור כלי קיים', mode_improve_desc: 'הערכה ושיפור כלי מוכן לפי הקריטריונים הנדרשים',
+    panel_details: '📋 פרטי הכלי', grade_label: 'כיתה', level_label: 'רמה / מסלול',
+    duration_label: 'משך', total_label: 'ניקוד כולל', minutes: 'דקות',
+    unit_label: 'יחידה / נושא כללי',
+    exam_title_label: 'כותרת הכלי', optional: '(אופציונלי)', optional_short: '(אופציונלי)',
+    topics_header: '📚 מה נלמד: מיומנויות, לשון ואוצר מילים',
+    topics_hint: '💡 זה המידע החשוב ביותר: כתבו כל נושא בשורה – סוג הטקסט שנלמד, נושא הלשון כפי שהוסבר בכיתה, אוצר המילים וסוג הכתיבה. לא תהיה שאלה על משהו שלא מופיע כאן.',
+    topics_label: 'המיומנויות והנושאים הנדרשים',
+    vocab_label: 'רשימת אוצר מילים', vocab_placeholder: 'הדביקו כאן את מילות היחידה (או סמנו "רשימת אוצר מילים" בקבצים המצורפים)...',
+    excluded_label: 'מה לא נלמד / לא נדרש',
+    attach_header: '📎 קבצים שתצרפו לפקודה',
+    attach_hint: '💡 צלמו את הלוח ואת דפי הספר בתאורה טובה ומלפנים, וצרפו רק מה ששייך לכלי הזה. בסוף תקבלו תזכורת מה לצרף.',
     panel_structure: '📊 מבנה הכלי וחלוקת ניקוד',
+    struct_std: 'מבנה הפלטפורמה (11 שאלות)', struct_std_desc: 'שלושה פרקים: הבנת הנקרא 40 + לשון ואוצר מילים 35 + כתיבה 25, לפי טקסונומיית בלום',
+    struct_custom: 'מבנה מותאם', struct_custom_desc: 'הגדירו בעצמכם פרקים, שאלות וניקוד',
+    sections_label: 'פרקי הכלי – נושא, שאלות וניקוד', add_section: '+ הוספת פרק',
+    sec_topic_ph: 'בחרו מהרשימה או כתבו נושא...', sec_q_ph: 'שאלות', sec_pts_ph: 'ניקוד',
+    total_q: 'סה"כ שאלות:', total_pts: 'סה"כ ניקוד:',
+    reading_label: '📄 קטעי הבנת הנקרא', add_reading: '+ הוספת קטע קריאה',
+    reading_hint: '💡 בחרו טקסט משלכם: העלו קובץ Word או תמונה (אפשר לחלץ ממנה את הטקסט), או הדביקו אותו. אם תשאירו ריק ייכתב טקסט חדש לפי מה שנלמד בלבד.',
+    listening_label: '🎧 קטעי הבנת הנשמע', add_listening: '+ הוספת קטע שמיעה',
+    tts_hint: '💡 <strong>טיפ:</strong> טקסט השמיעה ייכתב במלואו במדריך למורה. להמרה לקובץ MP3 בחינם השתמשו ב-<a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker.com</a> (עד <strong>3,000 תווים</strong> להמרה). במבנה הפלטפורמה קטע השמיעה מחליף את שאלות 7 ו-10 (15 נק\').',
+    writing_label: '✍️ משימות כתיבה', add_writing: '+ הוספת משימת כתיבה',
+    writing_hint: '💡 בחרו סוג טקסט ומספר מילים. יצורף מחוון כתיבה (תוכן, מבנה, לשון). במבנה הפלטפורמה זו שאלה 11 (25 נק\').',
+    rt_title: '📄 קטע קריאה', lt_title: '🎧 קטע שמיעה', wt_title: '✍️ משימת כתיבה',
+    f_topic: 'נושא', f_genre: 'סוג טקסט', f_words: 'מספר מילים', f_q: 'שאלות', f_pts: 'ניקוד', f_source: 'מקור הטקסט',
+    f_text: 'הטקסט (אופציונלי)', f_text_ph: 'הדביקו כאן את הטקסט, או השאירו ריק...',
+    f_script: 'טקסט השמיעה (אופציונלי)', f_script_ph: 'הדביקו כאן את טקסט השמיעה, או השאירו ריק...',
+    f_wprompt: 'נושא המשימה / הנחיה (אופציונלי)', f_wprompt_ph: 'לדוגמה: כתבו מכתב לחבר על טיול שנתי...',
+    src_new: 'טקסט חדש', src_paste: 'הדבקתי כאן', src_book: 'מצורף כתמונה',
+    any_genre: 'לפי מה שנלמד',
+    conv_header: '⚙️ הנחיות לשוניות ומוסכמות הכיתה', conv_placeholder: 'הנחיות נוספות...',
+    qtypes_header: '✏️ סוגי שאלות מועדפים', comp_header: '🧩 מרכיבי הכלי ומדדי איכות',
+    notes_header: '📝 הערות נוספות', notes_placeholder: 'לדוגמה: התבססו על תרגילי הספר המצורפים...',
+    generate_btn: '✨ צרו פקודה חכמה ←',
+    improve_header: '🔍 שיפור כלי קיים', improve_desc: 'פקודה זו תאפשר לבינה המלאכותית לשפר את הכלי המצורף תוך שמירה על השינויים שלכם.',
+    improve_subject_label: 'מקצוע הכלי המצורף', improve_grade_label: 'כיתה ורמה',
+    improve_att_label: 'חומרים חדשים שתצרפו (אופציונלי)',
+    improve_check_label: 'מה תרצו לשפר?', improve_notes_label: 'בקשות שיפור ספציפיות',
+    improve_notes_placeholder: 'לדוגמה: החליפו את הקטע בקטע מהספר המצורף...',
+    improve_btn: '✨ צרו פקודה לשיפור ←',
+    result_ready: '✅ הפקודה מוכנה! העתיקו אותה ל-Claude או ChatGPT', copy_btn: '📋 העתיקו את הפקודה', copy_success: '✅ הועתק!',
+    reminder: '📎 אל תשכחו לצרף לפקודה: ', reminder_improve: '📎 אל תשכחו לצרף את הגרסה האחרונה של הכלי (קובץ Word)',
+    rem_book_text: 'צילום עמוד הקטע מהספר',
+    need_topics: 'נא לכתוב קודם את המיומנויות והנושאים שנלמדו.',
+    greeting: (n) => `ברוכים הבאים, <span>${n}</span>! 👋 מה תרצו לעשות היום?`,
+    footer: 'הבזקים חכמים · גרסת השפות',
+    std_cols: ['שאלה', 'סוג', 'בלום', 'ניקוד'],
+    mode_audio: 'אולפן שמיעה (MP3)', mode_audio_desc: 'קובץ שמיעה בסגנון מבחני המשרד: הוראות, זמן קריאה, השמעה פעמיים',
+    au_header: '🎧 אולפן הבנת הנשמע – יצירת קובץ MP3',
+    au_hint: '💡 שלושה שלבים: (1) הדביקו את טקסט השמיעה מהמדריך למורה. (2) לכל יחידה: הקליטו בקולכם כאן, או העתיקו ל-TTSMaker והעלו את הקובץ. (3) לחצו "צרו קובץ MP3" – ההקלטה נבנית בסגנון מבחני המשרד: הוראות, זמן לקריאת השאלות, צפצוף, השמעה פעמיים וזמן לתשובה. בהקלטה אל תקראו את שמות הדוברים.',
+    au_plays: 'מספר השמעות', au_read: 'זמן לקריאת השאלות', au_gap: 'הפסקה בין ההשמעות', au_answer: 'זמן לתשובה אחרי כל קטע',
+    au_beeps: 'אותות קוליים (צפצוף לפני כל השמעה וצליל סיום)', au_ann: 'הוראות מוקלטות (פתיחה, מספר קטע, סיום)',
+    au_units: 'יחידות שמיעה', au_add: '+ הוספת יחידת שמיעה', au_build: '🎧 צרו קובץ MP3 ←',
+    au_unit: 'יחידה', au_title: 'כותרת (למורה בלבד)', au_title_ph: 'לדוגמה: הודעה ברמקול',
+    au_script: 'טקסט השמיעה', au_script_ph: 'הדביקו כאן את טקסט השמיעה...', au_chars: 'תווים', au_long: 'יותר מ-3,000 תווים: חלקו לשני קטעים ב-TTSMaker או הקליטו בקולכם',
+    au_files: 'קבצים', au_rec: '🎙️ הקלטה', au_stop: '⏹️ עצירה', au_upload: '📁 העלאת קובץ שמע', au_copy: '📋 העתקה ל-TTSMaker', au_none: 'אין עדיין שמע', au_recorded: 'הקלטה מהמיקרופון',
+    au_mic_err: 'אין גישה למיקרופון. אשרו בדפדפן או העלו קובץ שמע.',
+    au_ann_title: '🗣️ הוראות מוקלטות', au_ann_note: 'הקליטו או העלו כל משפט. משפט בלי שמע ידולג.',
+    au_missing: '⚠️ חסר שמע ליחידה {i}.', au_working: '⏳ בונה את הקובץ...', au_done: '✅ הקובץ מוכן – האזינו והורידו',
+    au_err: '❌ לא ניתן לבנות את הקובץ. נסו קובצי MP3 או WAV.', au_download: 'הורדת קובץ השמיעה', au_timeline: 'ציר זמן',
+    au_tl_open: 'הוראות פתיחה', au_tl_intro: 'הוראות', au_tl_read: 'זמן לקריאת השאלות', au_tl_play: 'השמעה', au_tl_answer: 'זמן לתשובה', au_tl_close: 'סיום',
+    img_header: '🖼️ איורים ותמונות',
+    img_hint: '💡 תמונות עוזרות ללומדי שפה ומקרבות את המבחן למבחני המשרד (תמונה כגירוי לכתיבה, טקסט לא רציף, התאמת מילה לתמונה). המנוע מצייר איורים פשוטים; תמונות אמיתיות (מהספר או צילומים) העלו בעצמכם.',
+    img_mode_ai: 'המנוע מצייר', img_mode_own: 'אעלה תמונות שלי', img_mode_mix: 'שניהם', img_mode_none: 'ללא תמונות',
+    img_uses_title: 'איפה משתמשים בתמונות?', img_style_title: 'סגנון האיורים',
+    img_style_bw: 'קו בשחור-לבן', img_style_bw_d: 'ברור בצילום שחור-לבן – מתאים להדפסה',
+    img_style_color: 'איור צבעוני', img_style_color_d: 'למבחן ממוחשב או להדפסה צבעונית',
+    img_up_title: 'התמונות שלי', img_up_btn: '📷 בחירת תמונות',
+    img_up_note: 'כתבו מתחת לכל תמונה איפה להשתמש בה (למשל: שאלה 9, עם טקסט 1). התמונות מצורפות לפקודה בשיחה.',
+    img_use_ph: 'איפה להשתמש?',
+    struct_min: 'מבנה מבחני המשרד', struct_min_desc: 'לפי מפרטי משרד החינוך וראמ"ה (תנופה) לשפה ולכיתה',
+    min_hint_en: '💡 מבנה מבחן באנגלית לפי מפרטי המשרד וראמ"ה. המבנה משתנה לפי כיתה – בחרו כיתה למעלה.',
+    min_hint_he: '💡 מבנה מבחן בעברית לדוברי ערבית לפי מפרט תנופה (ראמ"ה): הבנת הנשמע, הבנת הנקרא וכשירויות לשון, הבעה בכתב.',
+    min_hint_ar: '💡 מבנה מבחן בערבית (שפת אם) לפי מפרט תנופה (ראמ"ה): הבנת הנקרא, ידע לשוני בהקשר, הבעה בכתב.',
+    min_no_grade: '⚠️ לא נבחרה כיתה – מוצג המבנה לכיתה {g}.',
+    min_interp: 'ℹ️ אין מפרט מפורסם לכיתה זו; המבנה נגזר מהכיתות הסמוכות.',
+    min_cols: ['פרק', 'רמה ותיאור', 'משקל'],
+    up_btn: '📎 העלאת קובץ (Word / תמונה / טקסט)', up_ocr: '🔍 חילוץ טקסט מהתמונה',
+    up_loading: '⏳ קורא את הקובץ...', up_docx_ok: '✅ הטקסט חולץ מהקובץ – בדקו אותו בשדה',
+    up_img_ok: '🖼️ התמונה נבחרה. צרפו אותה לפקודה בשיחה, או לחצו "חילוץ טקסט".',
+    up_ocr_run: '⏳ מחלץ טקסט מהתמונה (בפעם הראשונה עד דקה)...',
+    up_ocr_ok: '✅ הטקסט חולץ – בדקו ותקנו לפני יצירת הפקודה',
+    up_err: '❌ לא ניתן לקרוא את הקובץ. נסו קובץ Word או תמונה ברורה, או הדביקו את הטקסט.',
+    up_pdf: '❌ קובצי PDF אינם נתמכים: שמרו כתמונה או הדביקו את הטקסט.',
   },
   en: {
     ui_lang: 'Interface language:',
-    badge: '✨ Smart Assessment Tool Builder',
-    brand: 'Smart Flashes',
-    tagline: 'with Mona Mustafa',
-    subtitle: 'Smart Platform for Building Assessment Tools',
-    counselor_name: 'Mona Mustafa',
-    counselor_role: 'Assessment & Evaluation Coordinator',
+    badge: '✨ Languages · Smart Assessment Tool Builder',
+    brand: 'Smart Flashes', tagline: 'with Mona Mustafa',
+    subtitle: 'Smart Platform for Building Language Assessments',
+    counselor_name: 'Mona Mustafa', counselor_role: 'Assessment & Evaluation Coordinator',
     quote: 'Dear colleagues, I am delighted to accompany you in raising the quality of our students\' assessment and supporting their learning journey with professionalism and love.',
-    welcome_title: '🎉 Welcome to the Platform',
-    welcome_desc: 'Enter your name to personalize your experience',
-    teacher_placeholder: 'Teacher name...',
-    start_btn: 'Start →',
-    exam_lang_title: '📚 Assessment Language',
-    he_lang: 'Hebrew', he_lang_sub: 'עברית',
-    ar_lang: 'Arabic', ar_lang_sub: 'عربي',
-    en_lang: 'English', en_lang_sub: 'English',
-    tool_type_title: '🛠️ Tool Type',
-    tool_quiz: 'Short Quiz', tool_quiz_sub: 'Quiz',
-    tool_task: 'Task', tool_task_sub: 'Task',
-    tool_worksheet: 'Worksheet', tool_worksheet_sub: 'Worksheet',
-    tool_exam: 'Exam', tool_exam_sub: 'Exam',
+    welcome_title: '🎉 Welcome to the Platform', welcome_desc: 'Enter your name to personalize your experience',
+    teacher_placeholder: 'Teacher name...', start_btn: 'Start →',
+    subject_title: '📚 Language assessed (subject)',
+    tool_type_title: '🛠️ Tool Type', tool_quiz: 'Short Quiz', tool_task: 'Task', tool_worksheet: 'Worksheet', tool_exam: 'Exam',
     mode_title: 'Choose what you want to do:',
-    mode_build: 'Build New Tool',
-    mode_build_desc: 'Create a structured assessment from scratch with custom settings',
-    mode_improve: 'Improve Existing Tool',
-    mode_improve_desc: 'Evaluate and improve a ready assessment to meet required standards',
-    grade_label: 'Grade',
-    level_label: 'Level / Track',
-    exam_title_label: 'Tool Title',
-    optional: '(Optional)',
-    exam_title_placeholder: 'e.g. Hebrew Language Test – Reading Comprehension',
-    sections_label: 'Sections – Topic, Questions & Points',
-    add_section: '+ Add Section',
-    total_q: 'Total Questions: ',
-    total_pts: 'Total Points: ',
-    reading_label: '📄 Reading Comprehension Texts',
-    add_reading: '+ Add Reading Text',
-    listening_label: '🎧 Listening Comprehension Texts',
-    add_listening: '+ Add Listening Text',
-    tip: 'Tip:',
-    tts_tip: 'To convert text to a free MP3 file, use TTSMaker.com (up to 3,000 characters per conversion).',
-    qtypes_header: '✏️ Preferred Question Types',
-    lang_opts_header: '📖 Language Guidelines & Tool Components',
-    notes_header: '📝 Additional Notes',
-    notes_placeholder: 'e.g. Focus on critical thinking questions, add quotes from the book...',
-    generate_btn: '✨ Generate Smart Prompt →',
-    improve_header: '🔍 Improve Existing Tool',
-    improve_desc: 'This prompt will allow the AI to improve, expand, and adapt the attached tool to meet the required standards.',
-    improve_subject_label: 'Subject of Attached Tool',
-    improve_grade_label: 'Grade & Level',
-    improve_notes_label: 'Specific Improvement Requests',
-    improve_notes_placeholder: 'e.g. Add 3 more questions, improve phrasing, add critical thinking questions...',
-    improve_btn: '✨ Generate Improvement Prompt →',
-    result_ready: '✅ Prompt ready! Copy and paste it into Claude or ChatGPT',
-    copy_btn: '📋 Copy Prompt',
-    copy_success: '✅ Copied!',
-    greeting: (name) => `Welcome, <span>${name}</span>! 👋 What would you like to do today?`,
-    panel_details: '📋 Tool Details',
+    mode_build: 'Build New Tool', mode_build_desc: 'Create a structured assessment from scratch with custom settings',
+    mode_improve: 'Improve Existing Tool', mode_improve_desc: 'Evaluate and improve a ready assessment to meet required standards',
+    panel_details: '📋 Tool Details', grade_label: 'Grade', level_label: 'Level / Track',
+    duration_label: 'Duration', total_label: 'Total points', minutes: 'minutes',
+    unit_label: 'Unit / general topic',
+    exam_title_label: 'Tool Title', optional: '(Optional)', optional_short: '(Optional)',
+    topics_header: '📚 What was taught: skills, grammar & vocabulary',
+    topics_hint: '💡 The most important input: one item per line – text type studied, grammar as taught in class, vocabulary and writing genre. Nothing outside this list will be tested.',
+    topics_label: 'Required skills & topics',
+    vocab_label: 'Required vocabulary list', vocab_placeholder: 'Paste the unit word list here (or tick "Vocabulary list" in the attachments)...',
+    excluded_label: 'Not taught / not required',
+    attach_header: '📎 Files you will attach',
+    attach_hint: '💡 Photograph the board and book pages in good light, and attach only what belongs to this tool. You will get a reminder of what to attach at the end.',
     panel_structure: '📊 Tool Structure & Point Distribution',
-  }
-};
-
-// ══════════════════════════════════════════
-//  SUBJECT-SPECIFIC DATA
-// ══════════════════════════════════════════
-const SUBJECT_DATA = {
-  he: {
-    grades: ['כיתה ז\'','כיתה ח\'','כיתה ט\'','כיתה י\'','כיתה י"א','כיתה י"ב'],
-    levels: {
-      'יחידות לימוד (בגרות)': ['3 יחידות לימוד','4 יחידות לימוד','5 יחידות לימוד'],
-      'מסלולים': ['מסלול בסיסי','מסלול מורחב'],
-      'חטיבת ביניים – מגזר ערבי': ['חטב – רמה א\'','חטב – רמה ב\'','חטב – רמה מתקדמת','חטב – כיתה ז\' מגזר ערבי','חטב – כיתה ח\' מגזר ערבי','חטב – כיתה ט\' מגזר ערבי'],
-    },
-    sectionTopics: {
-      'הבנת הנקרא': ['הבנת הנקרא – טקסט ספרותי','הבנת הנקרא – טקסט עיוני','הבנת הנקרא – שירה','השוואת טקסטים'],
-      'לשון': ['תחביר ודקדוק','פועל – בניינים וזמנים','שמות עצם ותארים','מבנה הפסוק','כינויי גוף','מוצא המילה ואטימולוגיה'],
-      'ביטוי כתוב': ['כתיבה יצירתית – סיפור','כתיבה עיונית – מאמר','כתיבת תגובה','כתיבה אישית'],
-      'שמיעה': ['הבנת הנשמע'],
-    },
-    questionTypes: ['בחירה מרובה','נכון / לא נכון','שאלות פתוחות קצרות','התאמה','מילוי חסר','רצף אירועים','תרשים להפקת נתונים','מילות קישור','מילות יחס'],
-    langOptions: ['שאלות דקדוק ולשון','משימת כתיבה יצירתית','הבנת הנשמע','שאלות אוצר מילים'],
-    promptLang: 'עברית',
+    struct_std: 'Platform structure (11 questions)', struct_std_desc: 'Three parts: Reading 40 + Language & vocabulary 35 + Writing 25, by Bloom\'s taxonomy',
+    struct_custom: 'Custom structure', struct_custom_desc: 'Define your own sections, questions and points',
+    sections_label: 'Sections – Topic, Questions & Points', add_section: '+ Add Section',
+    sec_topic_ph: 'Pick from the list or type a topic...', sec_q_ph: 'Questions', sec_pts_ph: 'Points',
+    total_q: 'Total Questions:', total_pts: 'Total Points:',
+    reading_label: '📄 Reading Comprehension Texts', add_reading: '+ Add Reading Text',
+    reading_hint: '💡 Choose your own text: upload a Word file or an image of the text (you can extract the text from it), or paste it. Leave empty to have a new text written on what was taught only.',
+    listening_label: '🎧 Listening Comprehension Texts', add_listening: '+ Add Listening Text',
+    tts_hint: '💡 <strong>Tip:</strong> The full listening script will appear in the teacher guide. To turn it into a free MP3 use <a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker.com</a> (up to <strong>3,000 characters</strong> per conversion). In the platform structure, listening replaces questions 7 and 10 (15 pts).',
+    writing_label: '✍️ Writing Tasks', add_writing: '+ Add Writing Task',
+    writing_hint: '💡 Choose the genre and word count. A clear rubric (content, organization, language) will be included. In the platform structure this is question 11 (25 pts).',
+    rt_title: '📄 Reading text', lt_title: '🎧 Listening text', wt_title: '✍️ Writing task',
+    f_topic: 'Topic', f_genre: 'Text type', f_words: 'Words', f_q: 'Questions', f_pts: 'Points', f_source: 'Text source',
+    f_text: 'Text (optional)', f_text_ph: 'Paste the text here, or leave empty...',
+    f_script: 'Listening script (optional)', f_script_ph: 'Paste the script here, or leave empty...',
+    f_wprompt: 'Task topic / prompt (optional)', f_wprompt_ph: 'e.g. Write an email to a friend about a school trip...',
+    src_new: 'Write a new text', src_paste: 'Pasted here', src_book: 'Attached as an image',
+    any_genre: 'Based on what was taught',
+    conv_header: '⚙️ Language guidelines & class conventions', conv_placeholder: 'Other guidelines...',
+    qtypes_header: '✏️ Preferred Question Types', comp_header: '🧩 Tool Components & Quality Criteria',
+    notes_header: '📝 Additional Notes', notes_placeholder: 'e.g. Base questions on the attached book exercises...',
+    generate_btn: '✨ Generate Smart Prompt →',
+    improve_header: '🔍 Improve Existing Tool', improve_desc: 'This prompt lets the AI improve the attached tool while keeping your own edits.',
+    improve_subject_label: 'Subject of Attached Tool', improve_grade_label: 'Grade & Level',
+    improve_att_label: 'New materials you will attach (optional)',
+    improve_check_label: 'What would you like to improve?', improve_notes_label: 'Specific Improvement Requests',
+    improve_notes_placeholder: 'e.g. Replace the passage with the attached book text...',
+    improve_btn: '✨ Generate Improvement Prompt →',
+    result_ready: '✅ Prompt ready! Copy and paste it into Claude or ChatGPT', copy_btn: '📋 Copy Prompt', copy_success: '✅ Copied!',
+    reminder: '📎 Remember to attach: ', reminder_improve: '📎 Remember to attach the latest version of the tool (Word file)',
+    rem_book_text: 'photo of the book page with the text',
+    need_topics: 'Please enter the skills and topics that were taught first.',
+    greeting: (n) => `Welcome, <span>${n}</span>! 👋 What would you like to do today?`,
+    footer: 'Smart Flashes · Languages edition',
+    std_cols: ['Q', 'Type', 'Bloom', 'Points'],
+    mode_audio: 'Listening studio (MP3)', mode_audio_desc: 'Ministry-style listening file: instructions, reading time, played twice',
+    au_header: '🎧 Listening studio – create an MP3',
+    au_hint: '💡 Three steps: (1) Paste each listening script from the teacher guide. (2) For each unit, record your voice here, or copy the text to TTSMaker and upload the file. (3) Click "Create MP3" – the full recording is built Ministry-style: instructions, time to read the questions, a beep, the text played twice, and answering time. Do not read speaker names aloud.',
+    au_plays: 'Number of plays', au_read: 'Time to read the questions', au_gap: 'Pause between plays', au_answer: 'Answering time after each text',
+    au_beeps: 'Signal tones (beep before each play, end tone)', au_ann: 'Spoken instructions (opening, text number, closing)',
+    au_units: 'Listening units', au_add: '+ Add listening unit', au_build: '🎧 Create MP3 →',
+    au_unit: 'Unit', au_title: 'Title (teacher only)', au_title_ph: 'e.g. School announcement',
+    au_script: 'Listening script', au_script_ph: 'Paste the listening script here...', au_chars: 'characters', au_long: 'Over 3,000 characters: split it in TTSMaker or record it yourself',
+    au_files: 'files', au_rec: '🎙️ Record', au_stop: '⏹️ Stop', au_upload: '📁 Upload audio', au_copy: '📋 Copy for TTSMaker', au_none: 'No audio yet', au_recorded: 'Microphone recording',
+    au_mic_err: 'Cannot access the microphone. Allow it in the browser or upload an audio file.',
+    au_ann_title: '🗣️ Spoken instructions', au_ann_note: 'Record or upload each sentence. Sentences without audio are skipped.',
+    au_missing: '⚠️ Unit {i} has no audio yet.', au_working: '⏳ Building the file...', au_done: '✅ Ready – listen, then download',
+    au_err: '❌ Could not build the file. Try MP3 or WAV files.', au_download: 'Download listening file', au_timeline: 'Timeline',
+    au_tl_open: 'Opening instructions', au_tl_intro: 'Instructions', au_tl_read: 'Time to read the questions', au_tl_play: 'Play', au_tl_answer: 'Answering time', au_tl_close: 'Closing',
+    img_header: '🖼️ Illustrations',
+    img_hint: '💡 Pictures help language learners and match Ministry exam formats (picture prompt for writing, non-continuous text, word–picture matching). The engine draws simple original illustrations; for real photos (book pages or your own), upload them.',
+    img_mode_ai: 'Engine draws them', img_mode_own: 'I\'ll upload mine', img_mode_mix: 'Both', img_mode_none: 'No pictures',
+    img_uses_title: 'Where are pictures used?', img_style_title: 'Illustration style',
+    img_style_bw: 'Black & white line art', img_style_bw_d: 'Clear when photocopied – best for printing',
+    img_style_color: 'Colour illustration', img_style_color_d: 'For computer-based tests or colour printing',
+    img_up_title: 'My pictures', img_up_btn: '📷 Choose pictures',
+    img_up_note: 'Write under each picture where to use it (e.g. Q9, with text 1, writing prompt). Attach the pictures to the prompt in the chat.',
+    img_use_ph: 'Where to use it?',
+    struct_min: 'Ministry exam structure', struct_min_desc: 'Following the Ministry & RAMA (Tnufa) specifications for the language and grade',
+    min_hint_en: '💡 English exam structure following the Ministry & RAMA specifications. The structure changes by grade – choose the grade above.',
+    min_hint_he: '💡 Hebrew-for-Arabic-speakers exam structure following the Tnufa (RAMA) specification.',
+    min_hint_ar: '💡 Arabic (mother tongue) exam structure following the Tnufa (RAMA) specification.',
+    min_no_grade: '⚠️ No grade selected – showing the Grade {g} structure.',
+    min_interp: 'ℹ️ No published specification for this grade; the structure is derived from the adjacent grades.',
+    min_cols: ['Section', 'Level & description', 'Weight'],
+    up_btn: '📎 Upload file (Word / image / text)', up_ocr: '🔍 Extract text from image',
+    up_loading: '⏳ Reading the file...', up_docx_ok: '✅ Text extracted – check it in the field below',
+    up_img_ok: '🖼️ Image selected. Attach it to the prompt in the chat, or click "Extract text".',
+    up_ocr_run: '⏳ Extracting text from the image (up to a minute the first time)...',
+    up_ocr_ok: '✅ Text extracted – check and correct it before generating',
+    up_err: '❌ Could not read the file. Try a Word file or a clear image, or paste the text.',
+    up_pdf: '❌ PDF files are not supported here: save as an image or paste the text.',
   },
-  ar: {
-    grades: ['صف سابع','صف ثامن','صف تاسع','صف عاشر','صف حادي عشر','صف ثاني عشر'],
-    levels: {
-      'وحدات دراسية (بجروت)': ['3 وحدات دراسية','4 وحدات دراسية','5 وحدات دراسية'],
-      'مسارات': ['مسار أساسي','مسار موسع'],
-      'المرحلة المتوسطة': ['متوسطة – مستوى أ','متوسطة – مستوى ب','متوسطة – مستوى متقدم'],
-    },
-    sectionTopics: {
-      'الفهم القرائي': ['فهم قرائي – نص أدبي','فهم قرائي – نص وظيفي','فهم قرائي – شعر','مقارنة نصوص'],
-      'القواعد': ['النحو والصرف','الفعل وأزمنته','الأسماء والصفات','تركيب الجملة','الضمائر','المعجم والاشتقاق'],
-      'التعبير الكتابي': ['كتابة إبداعية – قصة','كتابة وظيفية – مقال','كتابة رأي','تعبير شخصي'],
-      'الاستماع': ['فهم المسموع'],
-    },
-    questionTypes: ['اختيار من متعدد','صح / خطأ','أسئلة مفتوحة قصيرة','مطابقة','ملء الفراغات','تسلسل أحداث','استخراج بيانات من جدول','أدوات ربط','حروف جر'],
-    langOptions: ['أسئلة قواعد اللغة','مهمة كتابة إبداعية','فهم المسموع','أسئلة مفردات'],
-    promptLang: 'العربية',
-  },
-  en: {
-    grades: ['Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'],
-    levels: {
-      'Study Units (Bagrut)': ['3 study units','4 study units','5 study units'],
-      'Tracks': ['Basic track','Extended track'],
-      'Middle School': ['MS – Level A','MS – Level B','MS – Advanced level'],
-    },
-    sectionTopics: {
-      'Reading Comprehension': ['Reading – Literary text','Reading – Expository text','Reading – Poetry','Text comparison'],
-      'Grammar': ['Grammar & Syntax','Verb tenses','Nouns & Adjectives','Sentence structure','Pronouns','Vocabulary & Etymology'],
-      'Written Expression': ['Creative writing – Story','Expository writing – Essay','Opinion writing','Personal expression'],
-      'Listening': ['Listening Comprehension'],
-    },
-    questionTypes: ['Multiple choice','True / False','Short open questions','Matching','Fill in the blank','Sequencing','Data extraction','Connectors','Prepositions'],
-    langOptions: ['Grammar questions','Creative writing task','Listening comprehension','Vocabulary questions'],
-    promptLang: 'English',
-  }
-};
-
-const TOOL_TYPE_NAMES = {
-  ar: { quiz: 'اختبار قصير', task: 'مهمة', worksheet: 'ورقة عمل', exam: 'امتحان' },
-  he: { quiz: 'בוחן', task: 'משימה', worksheet: 'דף עבודה', exam: 'מבחן' },
-  en: { quiz: 'Short Quiz', task: 'Task', worksheet: 'Worksheet', exam: 'Exam' },
 };
 
 // ══════════════════════════════════════════
-//  UI LANGUAGE
+//  DATA (labels: [ar, he, en] — the prompt is written in Arabic, the tool in the assessed language)
+// ══════════════════════════════════════════
+const L3 = (o) => o[uiLang === 'ar' ? 0 : uiLang === 'he' ? 1 : 2];
+
+const SLANGS = {
+  he: { icon: '🇮🇱', name: ['اللغة العبرية', 'עברית', 'Hebrew'], sub: 'עברית', target: 'العبرية', subjAr: 'اللغة العبرية',
+    role: 'معلم لغة عبرية (لغة ثانية لطلاب عرب)',
+    unitPh: 'مثال: יחידה 3 – בריאות ותזונה',
+    titlePh: 'مثال: מבחן בעברית – הבנת הנקרא ולשון',
+    topicsPh: 'مثال:\n1. הבנת הנקרא: טקסט מידעי – רעיון מרכזי, איתור מידע, מילות קישור (לכן, אבל, כי)\n2. לשון: זמן עבר בבניין פָּעַל (שלמים) – כל הגופים\n3. מילות יחס עם כינויים: שלי, אותו, אליה\n4. כתיבה: מכתב אישי לחבר (60–80 מילים)',
+    excludedPh: 'مثال: בניין הִתְפַּעֵל לא נלמד עדיין',
+  },
+  ar: { icon: '🌙', name: ['اللغة العربية', 'ערבית', 'Arabic'], sub: 'عربي', target: 'العربية الفصحى', subjAr: 'اللغة العربية',
+    role: 'معلم لغة عربية',
+    unitPh: 'مثال: الوحدة الثالثة – الإنسان والبيئة',
+    titlePh: 'مثال: امتحان في اللغة العربية – الفهم القرائي والقواعد والتعبير',
+    topicsPh: 'مثال:\n1. الفهم القرائي: نص معلوماتي – الفكرة المركزية والأفكار الفرعية، الاستنتاج\n2. القواعد: كان وأخواتها – استخراج وإعراب الاسم والخبر\n3. الإملاء: الهمزة المتوسطة\n4. التعبير: كتابة مقالة رأي (120–150 كلمة)',
+    excludedPh: 'مثال: إنّ وأخواتها لم تُشرح بعد',
+  },
+  en: { icon: '🌐', name: ['اللغة الإنجليزية', 'אנגלית', 'English'], sub: 'English', target: 'الإنجليزية', subjAr: 'اللغة الإنجليزية',
+    role: 'معلم لغة إنجليزية (لغة أجنبية)',
+    unitPh: 'e.g. Unit 4 – Our Environment',
+    titlePh: 'e.g. English Exam – Reading, Vocabulary & Writing',
+    topicsPh: 'e.g.\n1. Reading: informational text – main idea, details, reference words (it, they, this)\n2. Grammar: Past Simple vs Present Perfect\n3. Vocabulary: Unit 4 word list (attached)\n4. Writing: an email to a friend (80–100 words)',
+    excludedPh: 'e.g. Passive voice has not been taught yet',
+  },
+};
+
+const GRADES = [
+  ['الصف الخامس', 'כיתה ה\'', 'Grade 5'], ['الصف السادس', 'כיתה ו\'', 'Grade 6'],
+  ['الصف السابع', 'כיתה ז\'', 'Grade 7'], ['الصف الثامن', 'כיתה ח\'', 'Grade 8'], ['الصف التاسع', 'כיתה ט\'', 'Grade 9'],
+  ['الصف العاشر', 'כיתה י\'', 'Grade 10'], ['الصف الحادي عشر', 'כיתה י"א', 'Grade 11'], ['الصف الثاني عشر', 'כיתה י"ב', 'Grade 12'],
+];
+const LEVELS = [
+  { g: ['المرحلة المتوسطة', 'חטיבת ביניים', 'Middle School'], o: [['مستوى أ', 'רמה א\'', 'Level A'], ['مستوى ب', 'רמה ב\'', 'Level B'], ['مستوى متقدم', 'רמה מתקדמת', 'Advanced level'], ['مستوى داعم', 'רמה תומכת', 'Support level']] },
+  { g: ['مسارات', 'מסלולים', 'Tracks'], o: [['مسار أساسي', 'מסלול בסיסי', 'Basic track'], ['مسار موسّع', 'מסלול מורחב', 'Extended track']] },
+  { g: ['وحدات دراسية (بجروت)', 'יחידות לימוד (בגרות)', 'Study Units (Bagrut)'], o: [['3 وحدات', '3 יח"ל', '3 units'], ['4 وحدات', '4 יח"ל', '4 units'], ['5 وحدات', '5 יח"ל', '5 units']] },
+];
+const DURATIONS = [30, 45, 60, 90, 120, 180];
+
+// section topic suggestions (in the assessed language)
+const SEC_TOPICS = {
+  he: ['הבנת הנקרא – טקסט ספרותי', 'הבנת הנקרא – טקסט מידעי', 'הבנת הנקרא – שירה', 'השוואת טקסטים', 'הבנת הנשמע', 'אוצר מילים', 'לשון – פועל, בניינים וזמנים', 'לשון – שם עצם ותואר', 'לשון – מילות יחס וכינויים', 'לשון – מילות קישור', 'לשון – מבנה המשפט', 'שורש ומשפחת מילים', 'כתיבה – מכתב', 'כתיבה – סיפור', 'כתיבה – טקסט טיעוני', 'כתיבה – תיאור'],
+  ar: ['فهم المقروء – نص أدبي', 'فهم المقروء – نص معلوماتي', 'فهم المقروء – شعر', 'مقارنة نصوص', 'فهم المسموع', 'المعجم والمفردات', 'القواعد – النحو', 'القواعد – الصرف', 'الإعراب', 'الإملاء', 'البلاغة والتذوق الأدبي', 'أدوات الربط', 'التعبير – رسالة', 'التعبير – قصة', 'التعبير – مقالة رأي', 'التعبير – وصف'],
+  en: ['Reading – Literary text', 'Reading – Informational text', 'Reading – Poetry', 'Text comparison', 'Listening comprehension', 'Vocabulary', 'Grammar – Verb tenses', 'Grammar – Sentence structure', 'Grammar – Pronouns & reference', 'Connectors', 'Word formation', 'Literature (HOTS)', 'Writing – Email / letter', 'Writing – Story', 'Writing – Opinion paragraph', 'Writing – Description'],
+};
+
+// text genres: [ar, he, en] labels, prompt uses ar
+const READ_GENRES = [
+  ['قصة / نص أدبي', 'סיפור / טקסט ספרותי', 'Story / literary text'],
+  ['نص معلوماتي', 'טקסט מידעי', 'Informational text'],
+  ['مقالة رأي / نص حِجاجي', 'מאמר דעה / טקסט טיעוני', 'Opinion / argumentative'],
+  ['قصيدة', 'שיר', 'Poem'],
+  ['خبر صحفي', 'ידיעה עיתונאית', 'News report'],
+  ['إعلان / نص وظيفي', 'מודעה / טקסט שימושי', 'Ad / functional text'],
+  ['حوار', 'דיאלוג', 'Dialogue'],
+  ['رسالة / بريد إلكتروني', 'מכתב / מייל', 'Letter / email'],
+  ['سيرة ذاتية / شخصية', 'ביוגרפיה', 'Biography'],
+];
+const LISTEN_GENRES = [
+  ['حوار بين شخصين', 'שיחה בין שניים', 'Conversation'],
+  ['مقابلة', 'ראיון', 'Interview'],
+  ['إعلان / بلاغ', 'הודעה / מודעה', 'Announcement'],
+  ['قصة قصيرة', 'סיפור קצר', 'Short story'],
+  ['تقرير إذاعي / خبر', 'כתבה / חדשות', 'News / radio report'],
+  ['رسالة صوتية', 'הודעה קולית', 'Voice message'],
+];
+const WRITE_GENRES = [
+  ['رسالة شخصية', 'מכתב אישי', 'Personal letter'],
+  ['رسالة رسمية / شكوى', 'מכתב רשמי / תלונה', 'Formal letter / complaint'],
+  ['بريد إلكتروني', 'מייל', 'Email'],
+  ['قصة', 'סיפור', 'Story'],
+  ['مقالة رأي', 'מאמר דעה', 'Opinion essay'],
+  ['وصف (شخص، مكان، حدث)', 'תיאור (אדם, מקום, אירוע)', 'Description'],
+  ['تلخيص', 'סיכום', 'Summary'],
+  ['يوميات', 'יומן', 'Diary entry'],
+  ['إجابة موسّعة عن سؤال', 'תשובה מורחבת לשאלה', 'Extended answer'],
+];
+
+const ATTACH = [
+  { id: 'board', on: true, l: ['صور اللوح من الحصص', 'צילומי הלוח מהשיעורים', 'Photos of the board from lessons'],
+    p: 'صور اللوح من الحصص: مصدر القواعد والمفردات والأمثلة وطريقة الشرح كما قُدّمت للطلاب' },
+  { id: 'booktext', on: true, l: ['صور نصوص من الكتاب', 'צילומי קטעים מהספר', 'Photos of texts from the book'],
+    p: 'صور نصوص من الكتاب: مصدر مستوى النصوص وأنواعها وطولها (وإن طُلب نص من الكتاب فاستعمله كما هو)' },
+  { id: 'bookq', on: true, l: ['صور تمارين الكتاب / كراسة العمل التي حُلّت', 'צילומי תרגילים מהספר / חוברת העבודה', 'Photos of solved book / workbook exercises'],
+    p: 'صور تمارين الكتاب وكراسة العمل التي حُلّت في الصف: مصدر نمط الأسئلة وصياغة التعليمات' },
+  { id: 'vocab', on: false, l: ['قائمة المفردات للوحدة', 'רשימת אוצר המילים של היחידה', 'Unit vocabulary list'],
+    p: 'قائمة مفردات الوحدة: المفردات المسموح استعمالها في الأسئلة، وما خارجها يُشرح في مسرد أو يُتجنّب' },
+  { id: 'grammar', on: false, l: ['ملخص قواعد أو عرض تقديمي', 'סיכום לשון או מצגת', 'Grammar summary or presentation'],
+    p: 'ملخص قواعد أو عرض تقديمي: استعمل منه فقط الأجزاء المتعلقة بما هو مطلوب' },
+  { id: 'prev', on: false, l: ['نموذج امتحان سابق أو ورقة عمل', 'מבחן קודם או דף עבודה', 'Previous exam or worksheet'],
+    p: 'نموذج امتحان سابق أو ورقة عمل من الصف: لمطابقة المبنى والأسلوب ومستوى الصعوبة، دون نسخ الأسئلة' },
+  { id: 'pics', on: false, l: ['صور أو رسومات للأسئلة', 'תמונות או איורים לשאלות', 'Pictures for questions'],
+    p: 'صور أو رسومات مرفقة: استعملها في أسئلة وصف الصورة أو كمرافقة للنصوص' },
+  { id: 'rubric', on: false, l: ['روبريك الكتابة المعتمد في المدرسة', 'מחוון הכתיבה של בית הספר', 'School writing rubric'],
+    p: 'روبريك الكتابة المعتمد في المدرسة: استعمله كما هو لتصحيح مهمة الكتابة بدل روبريك جديد' },
+  { id: 'audio', on: false, l: ['نص استماع جاهز (مكتوب)', 'תמליל קטע שמיעה מוכן', 'Ready listening script'],
+    p: 'نص استماع جاهز مكتوب: ابنِ عليه أسئلة الفهم الاستماعي' },
+  { id: 'hdr', on: true, l: ['صورة ترويسة المدرسة', 'תמונת כותרת בית הספר', 'School letterhead image'],
+    p: 'صورة ترويسة المدرسة: تُوضع كما هي في أعلى الأداة والمفتاح' },
+];
+const IMPROVE_ATT = ATTACH.filter((a) => ['board', 'booktext', 'bookq', 'vocab', 'rubric', 'hdr'].includes(a.id)).map((a) => ({ ...a, on: false }));
+
+const CONV = {
+  common: [
+    { id: 'nodict', on: true, l: ['بدون قاموس', 'ללא מילון', 'No dictionary'], p: 'لا يُسمح باستعمال القاموس' },
+    { id: 'dict', l: ['يُسمح باستعمال القاموس', 'מותר להשתמש במילון', 'Dictionary allowed'], p: 'يُسمح باستعمال القاموس' },
+    { id: 'spell', on: true, l: ['لا يُخصم على الإملاء في أسئلة الفهم (ما لم يتغيّر المعنى)', 'אין הורדה על כתיב בשאלות הבנה', 'No penalty for spelling in comprehension answers'], p: 'في أسئلة الفهم لا يُخصم على الأخطاء الإملائية واللغوية ما دام المعنى واضحًا؛ اللغة تُقيَّم في قسم اللغة والكتابة فقط' },
+    { id: 'quote', l: ['السماح بالاقتباس من النص في الإجابات', 'מותר לצטט מהטקסט', 'Quoting from the text is allowed'], p: 'يُسمح بالاقتباس من النص في الإجابات إلا إذا طُلب «بكلماتك»' },
+  ],
+  he: [
+    { id: 'hardAr', on: true, l: ['ترجمة عربية للكلمات الصعبة فقط في التعليمات والأسئلة', 'תרגום לערבית רק למילים קשות בהוראות ובשאלות', 'Arabic translation of difficult words only'], p: 'لا تترجم التعليمات كاملة. ترجم إلى العربية فقط الكلمات الصعبة أو غير المألوفة في التعليمات والأسئلة (مثل: הקיפו، נמקו، היגד، מיותרת)، بخط صغير بين قوسين مباشرة بعد الكلمة. الكلمات المألوفة للطلاب لا تُترجم.' },
+    { id: 'instrAr', l: ['ترجمة كل التعليمات إلى العربية', 'תרגום כל ההוראות לערבית', 'Translate all instructions to Arabic'], p: 'تعليمات كل سؤال بالعبرية، وتحتها ترجمتها الكاملة إلى العربية بخط أصغر (الأسئلة والنصوص بالعبرية فقط)' },
+    { id: 'nikud', on: true, l: ['تنقيط (ניקוד) الكلمات الصعبة والملتبسة', 'ניקוד מילים קשות', 'Vowel marks (nikud) on difficult words'], p: 'تنقيط (ניקוד) جزئي للكلمات الصعبة أو الملتبسة في النصوص والأسئلة' },
+    { id: 'gloss', on: true, l: ['مسرد كلمات صعبة مع ترجمة عربية', 'מילון מונחים עם תרגום לערבית', 'Glossary with Arabic translation'], p: 'تحت كل نص: مسرد قصير (מילון) للكلمات خارج مستوى الطلاب مع ترجمتها إلى العربية' },
+    { id: 'ktiv', on: true, l: ['كتابة كاملة (כתיב מלא)', 'כתיב מלא', 'Full spelling (ktiv male)'], p: 'الكتابة بالכתיב המלא وفق قواعد الأكاديمية' },
+    { id: 'heOnly', l: ['الإجابات بالعبرية فقط', 'תשובות בעברית בלבד', 'Answers in Hebrew only'], p: 'الإجابات بالعبرية فقط' },
+  ],
+  ar: [
+    { id: 'tashkeel', on: true, l: ['تشكيل الكلمات الملتبسة', 'ניקוד מילים דו-משמעיות', 'Diacritics on ambiguous words'], p: 'تشكيل الكلمات الملتبسة وأواخر الكلمات في أسئلة الإعراب' },
+    { id: 'fusha', on: true, l: ['الالتزام بالفصحى في التعليمات والنصوص', 'שפה ספרותית (פֻצְחַא)', 'Standard Arabic (Fusha) only'], p: 'الالتزام بالعربية الفصحى السليمة في كل التعليمات والنصوص' },
+    { id: 'meanings', on: true, l: ['شرح المفردات الصعبة تحت النص', 'ביאור מילים קשות', 'Explain difficult words under the text'], p: 'تحت كل نص: شرح موجز للمفردات الصعبة (معاني المفردات)' },
+    { id: 'irab', l: ['الإعراب الكامل مطلوب في المفتاح', 'ניתוח תחבירי מלא במחוון', 'Full i\'rab in the key'], p: 'في مفتاح الإجابات: الإعراب الكامل لكل كلمة مطلوبة مع علامة إعرابها' },
+  ],
+  en: [
+    { id: 'hardAr', l: ['ترجمة عربية للكلمات الصعبة فقط في التعليمات والأسئلة', 'תרגום לערבית רק למילים קשות בהוראות ובשאלות', 'Arabic translation of difficult words only'], p: 'لا تترجم التعليمات كاملة. ترجم إلى العربية فقط الكلمات الصعبة أو غير المألوفة في التعليمات والأسئلة (مثل: circle, justify, statement, extra)، بخط صغير بين قوسين مباشرة بعد الكلمة. الكلمات المألوفة للطلاب لا تُترجم.' },
+    { id: 'instrAr', l: ['التعليمات بالإنجليزية مع ترجمة عربية', 'הוראות באנגלית עם תרגום לערבית', 'English instructions with Arabic translation'], p: 'تعليمات كل سؤال بالإنجليزية، وتحتها ترجمتها إلى العربية بخط أصغر (الأسئلة والنصوص بالإنجليزية فقط)' },
+    { id: 'gloss', on: true, l: ['مسرد كلمات صعبة (Glossary)', 'מילון מונחים (Glossary)', 'Glossary of difficult words'], p: 'تحت كل نص: Glossary قصير للكلمات خارج مستوى الطلاب (بالإنجليزية البسيطة أو مع ترجمة عربية)' },
+    { id: 'us', l: ['التهجئة الأمريكية', 'איות אמריקאי', 'American spelling'], p: 'استعمال التهجئة الأمريكية (color, center)' },
+    { id: 'uk', l: ['التهجئة البريطانية', 'איות בריטי', 'British spelling'], p: 'استعمال التهجئة البريطانية (colour, centre)' },
+    { id: 'full', l: ['الإجابات بجمل كاملة حيث يُطلب', 'תשובות במשפטים מלאים', 'Full-sentence answers where required'], p: 'أسئلة الفهم المفتوحة تُجاب بجمل كاملة، وتُذكر ذلك في التعليمات' },
+  ],
+};
+
+const QT_COMMON = [
+  { id: 'mcq', on: true, l: ['اختيار من متعدد', 'בחירה מרובה', 'Multiple choice'] },
+  { id: 'tf', on: true, l: ['صح/خطأ مع ذكر رقم السطر', 'נכון/לא נכון עם מספר שורה', 'True/False with line number'] },
+  { id: 'open', on: true, l: ['أسئلة مفتوحة قصيرة', 'שאלות פתוחות קצרות', 'Short open questions'] },
+  { id: 'extract', on: true, l: ['استخراج معلومة / كلمة من النص', 'איתור מידע / העתקה מהקטע', 'Locate information / copy from text'] },
+  { id: 'ctx', on: true, l: ['معنى كلمة من السياق', 'משמעות מילה מההקשר', 'Word meaning from context'] },
+  { id: 'match', on: true, l: ['مطابقة (توصيل)', 'התאמה (מתיחת קו)', 'Matching'] },
+  { id: 'fill', on: true, l: ['أكمل الفراغ من بنك كلمات', 'השלמה ממאגר מילים', 'Fill in from a word bank'] },
+  { id: 'cloze', l: ['نص بفراغات (Cloze)', 'קטע להשלמה (Cloze)', 'Cloze passage'] },
+  { id: 'seq', l: ['ترتيب أحداث / جمل', 'סידור אירועים / משפטים', 'Sequencing'] },
+  { id: 'syn', l: ['مرادف / ضد', 'מילים נרדפות / הפכים', 'Synonyms / antonyms'] },
+  { id: 'transform', on: true, l: ['تحويل جمل حسب المطلوب', 'המרת משפטים לפי ההוראה', 'Sentence transformation'] },
+  { id: 'error', l: ['اكتشف الخطأ وصحّحه', 'מצא את הטעות ותקן', 'Find and correct the error'] },
+  { id: 'connect', on: true, l: ['أدوات الربط', 'מילות קישור', 'Connectors'] },
+  { id: 'chart', l: ['استخراج بيانات من جدول / مخطط', 'הפקת מידע מטבלה / תרשים', 'Data from a table / chart'] },
+  { id: 'title', l: ['اختيار عنوان / الفكرة المركزية', 'בחירת כותרת / רעיון מרכזי', 'Choosing a title / main idea'] },
+  { id: 'opinion', on: true, l: ['رأي شخصي مع تعليل من النص', 'דעה אישית עם נימוק מהטקסט', 'Personal opinion with evidence'] },
+  { id: 'picture', l: ['وصف صورة', 'תיאור תמונה', 'Picture description'] },
+];
+const QT_SUBJ = {
+  he: [
+    { id: 'binyan', on: true, l: ['البناء والزمن والجذر (בניין, זמן, שורש)', 'בניין, זמן ושורש', 'Binyan, tense & root'] },
+    { id: 'prep', l: ['حروف الجر مع الضمائر (שלי, אותו, אליה)', 'מילות יחס עם כינויים', 'Prepositions with pronouns'] },
+    { id: 'smichut', l: ['الإضافة (סמיכות) والتعريف', 'סמיכות ויידוע', 'Construct state (smichut)'] },
+    { id: 'family', l: ['عائلة الكلمة من نفس الجذر', 'משפחת מילים', 'Word family'] },
+  ],
+  ar: [
+    { id: 'irab', on: true, l: ['أعرب ما تحته خط', 'ניתוח תחבירי (إعراب)', 'Parse underlined words (i\'rab)'] },
+    { id: 'istikhraj', on: true, l: ['استخرج من النص (فعلًا، اسم فاعل، خبرًا...)', 'הוצא מהטקסט (פועל, שם...)', 'Extract from text (verb, noun...)'] },
+    { id: 'imla', l: ['الإملاء (الهمزات، التاء، الألف)', 'כתיב (همزة, תاء...)', 'Spelling rules'] },
+    { id: 'balagha', l: ['صورة فنية وتذوّق أدبي', 'דימוי וטעם ספרותי', 'Imagery & literary appreciation'] },
+    { id: 'muajam', l: ['الجذر والمعجم والاشتقاق', 'שורש, מילון וגזירה', 'Root, dictionary & derivation'] },
+  ],
+  en: [
+    { id: 'tense', on: true, l: ['الأزمنة في سياق', 'זמנים בהקשר', 'Tenses in context'] },
+    { id: 'wordform', l: ['تكوين الكلمات (noun/verb/adjective)', 'גזירת מילים', 'Word formation'] },
+    { id: 'ref', on: true, l: ['كلمات الإحالة (it, they, this)', 'מילות הפניה', 'Reference words'] },
+    { id: 'hots', l: ['أسئلة أدب بمهارات التفكير العليا (HOTS)', 'שאלות ספרות HOTS', 'Literature HOTS questions'] },
+  ],
+};
+
+const COMP = [
+  { id: 'key', on: true, l: ['مفتاح إجابات مفصّل مع توزيع العلامات', 'מחוון מפורט עם חלוקת ניקוד', 'Detailed answer key with point breakdown'] },
+  { id: 'spec', on: true, l: ['جدول مواصفات وتوزيع بلوم', 'טבלת מפרט והתפלגות בלום', 'Specification table & Bloom distribution'] },
+  { id: 'rubric', on: true, l: ['روبريك تحليلي لمهمة الكتابة', 'מחוון אנליטי לכתיבה', 'Analytic writing rubric'] },
+  { id: 'easy', on: true, l: ['سهولة التصحيح (معظم الإجابات قصيرة)', 'קלות בדיקה', 'Easy grading (mostly short answers)'] },
+  { id: 'layout', on: true, l: ['النص مرقّم الأسطر وأسئلته بجانبه', 'קטע ממוספר ושאלותיו צמודות', 'Numbered lines, questions next to text'] },
+  { id: 'noreveal', on: true, l: ['لا يكشف سؤال إجابة سؤال آخر', 'שאלה לא חושפת תשובה של אחרת', 'No question reveals another'] },
+  { id: 'modelB', l: ['نموذج ب مكافئ', 'נוסח ב\' מקביל', 'Equivalent version B'] },
+  { id: 'adapted', l: ['نسخة مكيّفة لطلاب ذوي صعوبات', 'גרסה מותאמת לתלמידים מתקשים', 'Adapted version for struggling learners'] },
+  { id: 'answerSheet', l: ['ورقة إجابة منفصلة للجزء الموضوعي', 'דף תשובות נפרד', 'Separate answer sheet'] },
+];
+
+const IMG_USES = [
+  { id: 'text', on: true, l: ['صورة صغيرة بجانب النص القرائي', 'תמונה קטנה ליד קטע הקריאה', 'A small picture beside the reading text'],
+    p: 'صورة صغيرة بجانب عنوان النص القرائي (وليس فوقه أو تحته) إذا كانت توضّح موضوعه أو كلمة مركزية فيه وتساعد على الفهم، دون أن تكشف إجابة أي سؤال.' },
+  { id: 'vocab', l: ['مطابقة كلمة بصورة (مفردات)', 'התאמת מילה לתמונה (אוצר מילים)', 'Word–picture matching (vocabulary)'],
+    p: 'سؤال مفردات بالصور: 4–6 صور لأشياء أو أفعال من قائمة المفردات، يطابق الطالب كل صورة بكلمة من بنك فيه كلمة زائدة؛ كل صورة تمثّل شيئًا واحدًا واضحًا لا يحتمل تفسيرين.' },
+  { id: 'describe', l: ['وصف صورة / مشهد', 'תיאור תמונה / סצנה', 'Describing a picture / scene'],
+    p: 'سؤال وصف صورة: مشهد من حياة الطلاب (صف، ساحة، بيت، سوق، حديقة) فيه أشخاص وأشياء وأفعال واضحة؛ أسئلة متدرّجة: ماذا ترى؟ أين؟ ماذا يفعلون؟ صِف بجملتين.' },
+  { id: 'sequence', l: ['قصة مصوّرة لترتيب الأحداث', 'סיפור בתמונות לסידור', 'Picture story for sequencing'],
+    p: 'قصة مصوّرة من 4 لوحات مرقّمة بترتيب مخلوط: يرتّبها الطالب، أو يكتب جملة لكل لوحة بالزمن المطلوب.' },
+  { id: 'writing', l: ['صورة كمثير لمهمة الكتابة', 'תמונה כגירוי לכתיבה', 'Picture prompt for writing'],
+    p: 'صورة أو سلسلة صور كمثير لمهمة الكتابة (كما في امتحانات تنوفا): يكتب الطالب عمّا يحدث في الصورة أو قصة مستوحاة منها.' },
+  { id: 'nontext', l: ['نص غير متواصل: إعلان، برنامج، جدول، خريطة', 'טקסט לא רציף: מודעה, לוח זמנים, מפה', 'Non-continuous text: ad, schedule, map'],
+    p: 'نص غير متواصل مصمَّم كصورة: إعلان، برنامج أسبوعي، قائمة طعام، لافتة أو خريطة بسيطة، مع أسئلة استخراج معلومات منه. النص داخل الصورة باللغة المُقيَّمة، واضح ومقروء ومكتوب بالاتجاه الصحيح.' },
+  { id: 'listen', l: ['بدائل مصوّرة في أسئلة الاستماع', 'תשובות בתמונות בהבנת הנשמע', 'Picture options in listening'],
+    p: 'في فهم المسموع: بعض البنود ببدائل مصوّرة (3–4 صور صغيرة، يختار الطالب الصورة المناسبة لما سمعه).' },
+  { id: 'icons', l: ['أيقونات بجانب التعليمات', 'סמלים ליד ההוראות', 'Icons next to instructions'],
+    p: 'أيقونة صغيرة موحّدة بجانب تعليمات كل نوع سؤال (سماعة للاستماع، كتاب للقراءة، قلم للكتابة، خط للتوصيل) لمساعدة متعلّمي اللغة على فهم المطلوب.' },
+];
+const IMG_MODES = [['ai', '🎨'], ['own', '📷'], ['mix', '🔀'], ['none', '🚫']];
+let imgMode = 'ai';
+let imgStyle = 'bw';
+
+const IMPROVE = [
+  { id: 'onlyatt', l: ['الاعتماد فقط على ما دُرّس والمواد المرفقة', 'הסתמכות רק על מה שנלמד והחומרים המצורפים', 'Rely only on what was taught & attachments'], p: 'اعتمد فقط على المواد المرفقة الآن، واحذف أو استبدل كل سؤال عن قاعدة أو مفردات أو نوع نص غير موجود فيها.' },
+  { id: 'book', l: ['مطابقة نمط تمارين الكتاب المرفقة', 'התאמה לסגנון תרגילי הספר', 'Match the attached book style'], p: 'عدّل صياغة التعليمات والأسئلة لتطابق نمط تمارين الكتاب المرفقة، بأمثلة وجمل جديدة.' },
+  { id: 'text', l: ['تحسين النص القرائي (المستوى، الطول، ترقيم الأسطر)', 'שיפור הקטע (רמה, אורך, מספור שורות)', 'Improve the passage (level, length, line numbers)'], p: 'راجع النص القرائي: مناسب لمستوى الصف في المفردات والتراكيب، بطول مناسب، بأسطر مرقّمة كل 5 أسطر، ومع مسرد للكلمات الصعبة.' },
+  { id: 'levels', l: ['تغطية مستويات الفهم (مباشر، استنتاجي، نقدي)', 'כיסוי רמות הבנה', 'Cover comprehension levels'], p: 'وزّع أسئلة النص على مستويات الفهم: استخراج مباشر، فهم وتفسير، استنتاج، تقييم ونقد، بالتدرّج.' },
+  { id: 'bloom', l: ['ضبط التدرّج وتوزيع بلوم والمجموع', 'התאמת המדרג והתפלגות בלום', 'Fix difficulty order & Bloom'], p: 'رتّب الأسئلة من الأسهل إلى الأصعب داخل كل قسم، واضبط توزيع بلوم والمجموع.' },
+  { id: 'distract', l: ['تحسين بدائل الاختيار من متعدد', 'שיפור מסיחים', 'Improve MCQ distractors'], p: 'اجعل بدائل الاختيار من متعدد معقولة ومبنية على أخطاء شائعة، وإجابة صحيحة واحدة فقط، ووزّع موقعها بشكل متوازن.' },
+  { id: 'context', l: ['أسئلة اللغة في سياق لا جمل معزولة', 'לשון בהקשר ולא משפטים מבודדים', 'Grammar in context, not isolated sentences'], p: 'اجعل أسئلة القواعد والمفردات مرتبطة بسياق (من النص أو موقف حياتي) بدل جمل معزولة.' },
+  { id: 'rubric', l: ['إضافة/تحسين روبريك الكتابة', 'הוספת/שיפור מחוון כתיבה', 'Add/improve writing rubric'], p: 'أضف أو حسّن روبريك مهمة الكتابة: معايير واضحة (المضمون، المبنى والتنظيم، اللغة) مع مستويات وعلامات لكل معيار.' },
+  { id: 'easy', l: ['تسهيل التصحيح', 'הקלת הבדיקה', 'Make grading easier'], p: 'سهّل التصحيح: جداول، دوائر، ✓، فراغات قصيرة، وتقليل الكتابة الحرّة في غير مهمة الكتابة دون إضعاف المستوى.' },
+  { id: 'reveal', l: ['إزالة الأسئلة التي تكشف إجابات غيرها', 'הסרת שאלות שחושפות תשובות', 'Remove answer-revealing items'], p: 'افحص وأزل أي سؤال أو بنك كلمات أو عبارة تكشف إجابة سؤال آخر.' },
+  { id: 'rtl', l: ['إصلاح اتجاه النص المختلط (عربي/عبري/إنجليزي)', 'תיקון כיווניות טקסט מעורב', 'Fix mixed-direction text'], p: 'أصلح اتجاه النص المختلط (عربي/عبري/إنجليزي، أرقام وعلامات ترقيم) حتى يظهر بالترتيب الصحيح.' },
+  { id: 'pages', l: ['تنسيق الصفحات وحذف الصفحات الفارغة', 'עימוד ומחיקת עמודים ריקים', 'Fix page layout, no blank pages'], p: 'احذف الصفحات الفارغة وفواصل الصفحات اليدوية، ولا تقسم سؤالًا بين صفحتين، واجعل النص قريبًا من أسئلته.' },
+  { id: 'figs', l: ['إضافة صور توضيحية مناسبة', 'הוספת איורים מתאימים', 'Add suitable illustrations'], p: 'أضف صورًا ورسومات توضيحية أصلية بسيطة حيث تساعد على الفهم (مع النص، مطابقة كلمة بصورة، مثير للكتابة)، بالأبيض والأسود للطباعة، دون أن تكشف الإجابة، ومناسبة ثقافيًا لطلاب المجتمع العربي.' },
+  { id: 'adapted', l: ['إنشاء نسخة مكيّفة', 'יצירת גרסה מותאמת', 'Create an adapted version'], p: 'أنشئ أيضًا نسخة مكيّفة لطلاب ذوي صعوبات: نفس المضمون، خط أكبر، تعليمات مبسطة، بنوك كلمات، بدائل أقل.' },
+  { id: 'key', l: ['تحديث مفتاح الإجابات ليطابق الأداة', 'עדכון המחוון', 'Update the answer key'], p: 'حدّث مفتاح الإجابات وجدول المواصفات وروبريك الكتابة لتطابق الأداة المعدّلة بندًا بندًا.' },
+];
+
+// ══════════════════════════════════════════
+//  STANDARD STRUCTURE
+// ══════════════════════════════════════════
+const STD_ROWS = [
+  ['sec', ['القسم الأول: فهم المقروء (40 علامة)', 'פרק א\': הבנת הנקרא (40)', 'Part 1: Reading comprehension (40)']],
+  ['1', ['صح/خطأ مع ذكر رقم السطر: 4 عبارات', 'נכון/לא נכון + מספר שורה: 4 היגדים', 'True/False + line number: 4 statements'], ['تذكّر', 'זכירה', 'Remember'], '4'],
+  ['2', ['استخراج معلومات من النص: 4 بنود', 'איתור מידע בקטע: 4 פריטים', 'Locate information: 4 items'], ['تذكّر', 'זכירה', 'Remember'], '8'],
+  ['3', ['اختيار من متعدد عن النص: 4 × 2', 'בחירה מרובה על הקטע: 4 × 2', 'MCQ on the text: 4 × 2'], ['فهم', 'הבנה', 'Understand'], '8'],
+  ['4', ['معنى كلمة أو تعبير من السياق: 4 بنود', 'משמעות מילה מההקשר: 4 פריטים', 'Meaning from context: 4 items'], ['فهم', 'הבנה', 'Understand'], '8'],
+  ['5', ['الفكرة المركزية + عنوان مناسب + هدف الكاتب', 'רעיון מרכזי + כותרת + מטרת הכותב', 'Main idea + title + writer\'s purpose'], ['تحليل', 'ניתוח', 'Analyze'], '6'],
+  ['6', ['استنتاج أو رأي مع تعليل من النص', 'הסקה או דעה עם נימוק מהקטע', 'Inference/opinion with evidence'], ['استنتاج وتقييم', 'הסקה והערכה', 'Infer & evaluate'], '6'],
+  ['sec', ['القسم الثاني: اللغة والمفردات (35 علامة)', 'פרק ב\': לשון ואוצר מילים (35)', 'Part 2: Language & vocabulary (35)']],
+  ['7', ['مفردات: مطابقة أو أكمل من بنك كلمات (6 بنود)', 'אוצר מילים: התאמה או השלמה (6)', 'Vocabulary: matching / word bank (6)'], ['تذكّر', 'זכירה', 'Remember'], '6'],
+  ['8', ['قواعد: اختيار من متعدد 5 × 2', 'לשון: בחירה מרובה 5 × 2', 'Grammar: MCQ 5 × 2'], ['فهم', 'הבנה', 'Understand'], '10'],
+  ['9', ['قواعد في سياق: أكمل أو حوّل 5 × 2', 'לשון בהקשר: השלמה או המרה 5 × 2', 'Grammar in context: complete/transform 5 × 2'], ['تطبيق', 'יישום', 'Apply'], '10'],
+  ['10', ['أدوات الربط وبناء الجملة: 3 × 3', 'מילות קישור ובניית משפט: 3 × 3', 'Connectors & sentence building: 3 × 3'], ['تطبيق', 'יישום', 'Apply'], '9'],
+  ['sec', ['القسم الثالث: الكتابة (25 علامة)', 'פרק ג\': כתיבה (25)', 'Part 3: Writing (25)']],
+  ['11', ['مهمة كتابة موجّهة مع روبريك (مضمون 10، مبنى 7، لغة 8)', 'משימת כתיבה מונחית + מחוון (תוכן 10, מבנה 7, לשון 8)', 'Guided writing + rubric (content 10, organization 7, language 8)'], ['إنتاج / إبداع', 'יצירה', 'Create'], '25'],
+];
+
+const STD_PROMPT = `### القسم الأول: فهم المقروء (40 علامة) – على النص القرائي الأول
+| السؤال | النوع | بلوم | العلامة |
+|---|---|---|---|
+| 1 | صح/خطأ: 4 عبارات (2 صحيحة و2 خاطئة)، ويذكر الطالب رقم السطر الدال | تذكّر | 4 |
+| 2 | استخراج معلومات من النص: 4 بنود (من؟ متى؟ أين؟ كم؟...) | تذكّر | 8 |
+| 3 | اختيار من متعدد عن النص: 4 أسئلة × 2 | فهم | 8 |
+| 4 | معنى كلمة أو تعبير من السياق: 4 بنود (مع رقم السطر) | فهم | 8 |
+| 5 | الفكرة المركزية + اختيار عنوان مناسب + هدف الكاتب | تحليل | 6 |
+| 6 | سؤال استنتاج أو رأي شخصي مع تعليل من النص | استنتاج وتقييم | 6 |
+
+### القسم الثاني: اللغة والمفردات (35 علامة)
+| السؤال | النوع | بلوم | العلامة |
+|---|---|---|---|
+| 7 | مفردات: مطابقة أو أكمل الفراغ من بنك كلمات (6 بنود، وبنك الكلمات فيه كلمتان زائدتان) | تذكّر | 6 |
+| 8 | قواعد: اختيار من متعدد، 5 بنود × 2 | فهم | 10 |
+| 9 | قواعد في سياق: أكمل أو حوّل حسب المطلوب، 5 بنود × 2 (جمل مرتبطة بموضوع النص) | تطبيق | 10 |
+| 10 | أدوات الربط وبناء الجملة: 3 بنود × 3 | تطبيق | 9 |
+
+### القسم الثالث: الكتابة (25 علامة)
+| السؤال | النوع | بلوم | العلامة |
+|---|---|---|---|
+| 11 | مهمة كتابة موجّهة من نوع نص دُرّس، مع عدد كلمات محدد ونقاط إرشادية، وروبريك: المضمون 10، المبنى والتنظيم 7، اللغة 8 | إنتاج / إبداع | 25 |
+
+توزيع بلوم المطلوب: تذكّر 18%، فهم 26%، تحليل 6%، تطبيق 19%، استنتاج وتقييم 6%، إنتاج كتابي 25%.`;
+
+// ══════════════════════════════════════════
+//  LANGUAGE MODULES (Arabic guidance for the AI)
+// ══════════════════════════════════════════
+const MODULES = {
+  he: `### ملحق اللغة العبرية (لغة ثانية لطلاب عرب)
+- عبرية سليمة وبسيطة تناسب مستوى متعلمي العبرية كلغة ثانية في هذا الصف؛ جمل قصيرة وواضحة في التعليمات.
+- صيغ التعليمات المعتادة في الكتب: סמנו, כתבו, העתיקו מהקטע, השלימו, מתחו קו, הקיפו. خاطِب الطلاب بصيغة الجمع.
+- النصوص: أصيلة أو مكيّفة، بمفردات قريبة من قائمة الوحدة، بأسطر مرقّمة، وما خرج عن المستوى يُشرح في מילון تحت النص.
+- أسئلة الفهم متدرّجة: איתור מידע ← הבנה ופרשנות ← הסקת מסקנות ← הערכה ודעה אישית.
+- اللغة (לשון): في سياق النص أو موقف حياتي: בניינים وזמנים وגופים، שורש ומשפחת מילים، מילות יחס עם כינויים، סמיכות، מילות קישור.
+- الكتابة: مهمة واضحة (لمن نكتب؟ لماذا؟)، عدد كلمات مناسب، ونقاط إرشادية؛ الروبريك: תוכן، מבנה וארגון، לשון ואוצר מילים.
+- المفتاح: يقبل الصياغات البديلة الصحيحة، ويوضح متى يُقبل الجواب المنسوخ من النص ومتى يُطلب «במילים שלכם».`,
+  ar: `### ملحق اللغة العربية
+- عربية فصحى سليمة، مضبوطة بالشكل عند اللبس، والتعليمات قصيرة وواضحة.
+- النصوص: أدبية أو معلوماتية أو وظيفية حسب ما دُرّس، بأسطر مرقّمة، مع شرح موجز للمفردات الصعبة.
+- أسئلة الفهم متدرّجة في مستويات: الفهم المباشر (الحرفي) ← الفهم الاستنتاجي ← الفهم النقدي ← الفهم التذوّقي (للنص الأدبي: صورة فنية، عاطفة، أسلوب).
+- القواعد والصرف في سياق النص: «استخرج من النص...»، «أعرب ما تحته خط»، «حوّل الجملة...»، ويُكتب المطلوب بوضوح (مع ضبط الكلمات الملتبسة).
+- الإملاء: كلمات ضمن جمل، وفق القاعدة التي دُرّست فقط.
+- التعبير: موضوع محدد، عدد كلمات، ونقاط إرشادية؛ الروبريك: الأفكار والمضمون، البناء والتنظيم (مقدمة، عرض، خاتمة، أدوات ربط)، سلامة اللغة والإملاء والترقيم.
+- المفتاح: الإجابة النموذجية، والإعراب الكامل حيث يُطلب، وقبول الصياغات البديلة الصحيحة في أسئلة الفهم.`,
+  en: `### English module (English as a foreign language)
+- Clear, level-appropriate English; short instructions in the imperative (Circle, Complete, Answer, Copy from the text).
+- Texts: authentic or adapted, vocabulary close to the unit list, numbered lines, and a short glossary for words beyond the level.
+- Comprehension questions graded: locating information ← understanding ← inference ← evaluation/personal response. Where the curriculum domains apply, cover Access to Information and, for literature, HOTS (comparing, explaining cause and effect, distinguishing different perspectives).
+- Grammar and vocabulary in context (linked to the topic of the text), not isolated sentences; reference words, connectors, tenses and word formation as taught.
+- Writing: clear task with purpose and audience, word count and guiding points; rubric: Content & Organization, Vocabulary, Grammar & Mechanics.
+- Answer key: accept alternative correct answers; in comprehension, do not penalize language errors unless meaning is affected.`,
+};
+
+const TOOL_NAMES = { quiz: 'اختبار قصير', task: 'مهمة', worksheet: 'ورقة عمل', exam: 'امتحان' };
+const TOOL_ACC = { quiz: 'اختبارًا قصيرًا', task: 'مهمة تقييمية', worksheet: 'ورقة عمل', exam: 'امتحانًا' };
+const LANG_SPEC = {
+  he: { fmt: 'الصفحة من اليمين إلى اليسار (RTL)، خط David أو Arial، حجم 14، والعناوين Bold حجم 16.' },
+  ar: { fmt: 'الصفحة من اليمين إلى اليسار (RTL)، خط Arial أو Simplified Arabic، حجم 14، والعناوين Bold حجم 16.' },
+  en: { fmt: 'الصفحة من اليسار إلى اليمين (LTR)، خط Arial، حجم 12، والعناوين Bold حجم 14.' },
+};
+
+// ══════════════════════════════════════════
+//  UI
 // ══════════════════════════════════════════
 function setUILang(lang, btn) {
   uiLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  else {
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + lang + "'")) b.classList.add('active');
-    });
-  }
-
-  // RTL/LTR
-  if (lang === 'en') {
-    document.body.classList.add('ltr');
-    document.documentElement.setAttribute('dir','ltr');
-    document.documentElement.setAttribute('lang','en');
-    document.body.style.direction = 'ltr';
-  } else {
-    document.body.classList.remove('ltr');
-    document.documentElement.setAttribute('dir','rtl');
-    document.documentElement.setAttribute('lang', lang === 'he' ? 'he' : 'ar');
-    document.body.style.direction = 'rtl';
-  }
-
+  document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn || (!btn && b.getAttribute('onclick').includes("'" + lang + "'"))));
+  const ltr = lang === 'en';
+  document.body.classList.toggle('ltr', ltr);
+  document.documentElement.setAttribute('dir', ltr ? 'ltr' : 'rtl');
+  document.documentElement.setAttribute('lang', lang);
+  document.body.style.direction = ltr ? 'ltr' : 'rtl';
   const t = T[lang];
-
-  // Update all [data-t] elements safely
-  document.querySelectorAll('[data-t]').forEach(el => {
-    const key = el.getAttribute('data-t');
-    if (!t[key] || typeof t[key] !== 'string') return;
-    const val = t[key];
-
-    // Skip elements whose sole job is to hold a dynamic number span
-    const skipKeys = ['total_q', 'total_pts'];
-    if (skipKeys.includes(key)) return;
-
-    // Elements with no child elements: safe to set textContent
-    if (el.children.length === 0) {
-      el.textContent = val;
-    } else {
-      // Has child elements (e.g. <span> inside label): update first text node only
-      let updated = false;
-      for (const node of el.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-          node.textContent = val + ' ';
-          updated = true;
-          break;
-        }
-      }
-      if (!updated) el.textContent = val;
-    }
-  });
-
-  // Safely update total_q and total_pts (they contain <span id="total-q/pts">)
-  const totalQEl = document.querySelector('[data-t="total_q"]');
-  const totalPtsEl = document.querySelector('[data-t="total_pts"]');
-  if (totalQEl) {
-    const qSpan = document.getElementById('total-q');
-    const qVal = qSpan ? qSpan.textContent : '0';
-    totalQEl.innerHTML = t.total_q + '<span id="total-q">' + qVal + '</span>';
-  }
-  if (totalPtsEl) {
-    const ptsSpan = document.getElementById('total-pts');
-    const ptsVal = ptsSpan ? ptsSpan.textContent : '0';
-    totalPtsEl.innerHTML = t.total_pts + '<span id="total-pts">' + ptsVal + '</span>';
-  }
-
-  // Update placeholders
-  document.querySelectorAll('[data-placeholder-t]').forEach(el => {
-    const key = el.getAttribute('data-placeholder-t');
-    if (t[key]) el.placeholder = t[key];
-  });
-
-  // update greeting if visible
-  if (teacherName) {
-    document.getElementById('greeting-bar').innerHTML = t.greeting(teacherName);
-  }
-
-  // rebuild dynamic content
-  rebuildGradeSelects();
-  rebuildQTypes();
-  rebuildLangOpts();
-  updatePanelHeaders();
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = t[el.getAttribute('data-t')]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-placeholder-t]').forEach((el) => { const v = t[el.getAttribute('data-placeholder-t')]; if (typeof v === 'string' && v) el.placeholder = v; });
+  document.getElementById('tts-hint').innerHTML = t.tts_hint;
+  document.getElementById('result-ready').textContent = t.result_ready;
+  document.querySelector('.copy-btn').textContent = t.copy_btn;
+  if (teacherName) document.getElementById('greeting-bar').innerHTML = t.greeting(esc(teacherName));
+  renderAll();
+  relabelBoxes();
 }
 
-function updatePanelHeaders() {
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function checks(gridId, cls, items) {
+  const prev = {};
+  document.querySelectorAll('.' + cls).forEach((el) => { prev[el.value] = el.checked; });
+  const g = document.getElementById(gridId);
+  g.innerHTML = items.map((it) => {
+    const on = it.id in prev ? prev[it.id] : !!it.on;
+    return `<label class="check-item"><input type="checkbox" class="${cls}" value="${it.id}" ${on ? 'checked' : ''}> ${esc(L3(it.l))}</label>`;
+  }).join('');
+}
+const opts = (arr, first) => (first ? `<option value="">${esc(first)}</option>` : '') + arr.map((g, i) => `<option value="${i}">${esc(L3(g))}</option>`).join('');
+
+function renderAll() {
   const t = T[uiLang];
-  const ph = document.getElementById('panel-details-header');
-  const ps = document.getElementById('panel-structure-header');
-  if (ph) ph.textContent = t.panel_details;
-  if (ps) ps.textContent = t.panel_structure;
-}
-
-// ══════════════════════════════════════════
-//  SUBJECT LANGUAGE
-// ══════════════════════════════════════════
-function setSubjectLang(lang) {
-  subjectLang = lang;
-  ['he','ar','en'].forEach(l => {
-    document.getElementById('slang-' + l).classList.toggle('active', l === lang);
+  const S = SLANGS[subjectLang];
+  // subject-language cards
+  document.getElementById('slang-cards').innerHTML = Object.entries(SLANGS).map(([k, s]) =>
+    `<div class="config-card ${k === subjectLang ? 'active' : ''}" onclick="setSubjectLang('${k}')"><span class="icon">${s.icon}</span><h4>${esc(L3(s.name))}</h4><p>${s.sub}</p></div>`).join('');
+  // selects
+  const keepVal = (id) => (document.getElementById(id) || {}).value;
+  ['grade', 'improve-grade'].forEach((id) => {
+    const v = keepVal(id); const sel = document.getElementById(id);
+    sel.innerHTML = opts(GRADES, t.grade_label + '...');
+    if (v) sel.value = v;
   });
-  rebuildGradeSelects();
-  rebuildQTypes();
-  rebuildLangOpts();
-  // clear sections
-  document.getElementById('sections-container').innerHTML = '';
-  sections = [];
-  updateTotals();
-  addSection();
-}
-
-function rebuildGradeSelects() {
-  const d = SUBJECT_DATA[subjectLang];
-  ['grade','improve-grade'].forEach(id => {
-    const sel = document.getElementById(id);
-    if (!sel) return;
-    const ph = id === 'grade' ? T[uiLang].grade_label : T[uiLang].grade_label;
-    sel.innerHTML = `<option value="">${T[uiLang].grade_label}...</option>` +
-      d.grades.map(g => `<option>${g}</option>`).join('');
+  ['level', 'improve-level'].forEach((id) => {
+    const v = keepVal(id); const sel = document.getElementById(id);
+    let h = `<option value="">${esc(t.level_label)}...</option>`;
+    LEVELS.forEach((grp, gi) => { h += `<optgroup label="${esc(L3(grp.g))}">` + grp.o.map((o, oi) => `<option value="${gi}-${oi}">${esc(L3(o))}</option>`).join('') + '</optgroup>'; });
+    sel.innerHTML = h; if (v) sel.value = v;
   });
-  ['level','improve-level'].forEach(id => {
-    const sel = document.getElementById(id);
-    if (!sel) return;
-    let html = `<option value="">${T[uiLang].level_label}...</option>`;
-    for (const [group, opts] of Object.entries(d.levels)) {
-      html += `<optgroup label="${group}">` + opts.map(o => `<option>${o}</option>`).join('') + '</optgroup>';
-    }
-    sel.innerHTML = html;
+  const dv = keepVal('duration') || '90';
+  document.getElementById('duration').innerHTML = DURATIONS.map((d) => `<option value="${d}">${d} ${t.minutes}</option>`).join('');
+  document.getElementById('duration').value = dv;
+  const sv = keepVal('improve-subject') || subjectLang;
+  document.getElementById('improve-subject').innerHTML = Object.entries(SLANGS).map(([k, s]) => `<option value="${k}">${s.icon} ${esc(L3(s.name))}</option>`).join('');
+  document.getElementById('improve-subject').value = sv;
+  // grids
+  checks('attach-grid', 'att-check', ATTACH);
+  checks('improve-att-grid', 'ia-check', IMPROVE_ATT);
+  checks('conv-grid', 'cv-check', [...(CONV[subjectLang] || []), ...CONV.common]);
+  checks('qtypes-grid', 'qt-check', [...QT_COMMON, ...(QT_SUBJ[subjectLang] || [])]);
+  checks('comp-grid', 'cp-check', COMP);
+  renderImg();
+  checks('improve-grid', 'im-check', IMPROVE);
+  // placeholders that depend on the assessed language
+  document.getElementById('topics').placeholder = S.topicsPh;
+  document.getElementById('excluded').placeholder = S.excludedPh;
+  document.getElementById('unit').placeholder = S.unitPh;
+  document.getElementById('exam-title').placeholder = S.titlePh;
+  document.getElementById('sec-topics-list').innerHTML = SEC_TOPICS[subjectLang].map((x) => `<option value="${esc(x)}">`).join('');
+  renderStd();
+  renderMin();
+  if (currentMode === 'audio') renderStudio();
+  document.querySelectorAll('.sec-topic').forEach((el) => { el.placeholder = t.sec_topic_ph; el.dir = subjectLang === 'en' ? 'ltr' : 'rtl'; });
+  document.querySelectorAll('.sec-q').forEach((el) => { el.placeholder = t.sec_q_ph; });
+  document.querySelectorAll('.sec-pts').forEach((el) => { el.placeholder = t.sec_pts_ph; });
+}
+
+function renderImg() {
+  const t = T[uiLang];
+  document.getElementById('img-modes').innerHTML = IMG_MODES.map(([k, ic]) =>
+    `<label class="radio-card ${k === imgMode ? 'active' : ''}" onclick="setImgMode('${k}')"><span class="ic">${ic}</span><h4>${esc(t['img_mode_' + k])}</h4></label>`).join('');
+  checks('img-uses-grid', 'iu-check', IMG_USES);
+  document.getElementById('img-style-row').innerHTML = ['bw', 'color'].map((k) =>
+    `<label class="radio-card ${k === imgStyle ? 'active' : ''}" onclick="setImgStyle('${k}')"><div><h4>${esc(t['img_style_' + k])}</h4><p>${esc(t['img_style_' + k + '_d'])}</p></div></label>`).join('');
+  document.getElementById('img-options').style.display = imgMode === 'none' ? 'none' : 'block';
+  document.getElementById('img-upload-block').style.display = (imgMode === 'own' || imgMode === 'mix') ? 'block' : 'none';
+  document.querySelectorAll('.img-use').forEach((el) => { el.placeholder = t.img_use_ph; });
+}
+function setImgMode(k) { imgMode = k; renderImg(); }
+function setImgStyle(k) { imgStyle = k; renderImg(); }
+function addImages(input) {
+  const g = document.getElementById('img-gallery');
+  [...input.files].forEach((f) => {
+    const id = uid('im');
+    const d = document.createElement('div');
+    d.className = 'img-card'; d.id = id; d.setAttribute('data-name', f.name);
+    d.innerHTML = `<button class="btn-remove" onclick="removeEl('${id}')">×</button>
+      <img src="${URL.createObjectURL(f)}" alt=""><div class="nm">${esc(f.name)}</div>
+      <input type="text" class="img-use" placeholder="${esc(T[uiLang].img_use_ph)}">`;
+    g.appendChild(d);
   });
+  input.value = '';
+}
+function imgPrompt() {
+  if (imgMode === 'none') return '';
+  const S = SLANGS[subjectLang];
+  const uses = picked('iu-check', IMG_USES);
+  const own = [...document.querySelectorAll('#img-gallery .img-card')].map((c) => ({ name: c.getAttribute('data-name'), use: c.querySelector('.img-use').value.trim() }));
+  const out = ['\n## الصور التوضيحية'];
+  if (imgMode === 'ai') out.push('- ارسم بنفسك رسومات أصلية بسيطة (ملفات PNG بدقة كافية للطباعة، 200 dpi على الأقل) وأدرج كل رسم داخل سؤاله في ملف Word.');
+  if (imgMode === 'own') out.push('- استعمل فقط الصور التي أرفقها المعلم (القائمة أدناه)، ولا ترسم صورًا جديدة. أدرج كل صورة في مكانها، وقصّها أو صغّرها عند الحاجة دون تشويه.');
+  if (imgMode === 'mix') out.push('- استعمل الصور التي أرفقها المعلم في الأماكن التي حدّدها، وارسم بنفسك رسومات أصلية بسيطة (PNG) لبقية الاستعمالات المطلوبة.');
+  if (own.length) {
+    out.push('- صور المعلم المرفقة:');
+    own.forEach((o, i) => out.push(`  ${i + 1}. «${o.name}» – ${o.use || 'اختر لها المكان الأنسب في الأداة'}`));
+  }
+  if (uses.length) {
+    out.push('- استعمالات الصور المطلوبة:');
+    uses.forEach((u) => out.push(`  • ${u.p}`));
+  }
+  out.push('- المبدأ: أضف صورة فقط إذا كانت مفيدة فعلًا للطالب وتساهم في فهم النص أو المطلوب في السؤال. إن لم تضف الصورة فهمًا حقيقيًا فلا تضعها. الصور لا تُستعمل للزينة، والأفضل صور قليلة ومفيدة على صور كثيرة.');
+  out.push(`- الأسلوب: ${imgStyle === 'bw' ? 'رسم خطّي واضح بالأبيض والأسود (خطوط سميكة، بلا تظليل رمادي كثير) حتى يبقى واضحًا عند التصوير' : 'رسم ملوّن بألوان هادئة ومتناسقة، واضح أيضًا عند الطباعة بالأسود'}، وبنفس الأسلوب في كل الأداة.`);
+  out.push(`- كل صورة واضحة ولا تحتمل أكثر من تفسير، ولا تكشف إجابة أي سؤال (لا تضع في الصورة المعلومة المطلوبة).
+- لا نص داخل الصور إلا تسميات قصيرة أو نص غير متواصل مطلوب، وباللغة ${S.target} فقط، مكتوبًا بالاتجاه الصحيح ومقروءًا.
+- الصور مناسبة لعمر الطلاب وثقافتهم (أسماء وأماكن ولباس وأطعمة مألوفة في المجتمع العربي)، بلا شخصيات محفوظة الحقوق أو علامات تجارية أو صور أشخاص حقيقيين.
+- الحجم: الصور صغيرة ولا تأخذ حيّزًا كبيرًا من الصفحة: الصورة بجانب النص حتى 3–4 سم عرضًا وتوضع بجانب العنوان أو في هامش السؤال (في جدول بلا حدود مع النص)، لا في سطر مستقل؛ صور المفردات أو البدائل المصوّرة 2–2.5 سم في صف واحد. لا تضيف الصور صفحات للأداة، والصورة لا تنفصل عن سؤالها بين صفحتين.
+- في دليل المعلم: قائمة قصيرة بالصور (رقم السؤال، ماذا تُظهر الصورة) لتسهيل التصحيح.`);
+  return out.join('\n');
 }
 
-function rebuildQTypes() {
-  const d = SUBJECT_DATA[subjectLang];
-  const grid = document.getElementById('qtypes-grid');
-  if (!grid) return;
-  grid.innerHTML = d.questionTypes.map((qt, i) =>
-    `<label class="check-item"><input type="checkbox" class="qt-check" value="${qt}" ${i < 3 ? 'checked' : ''}> ${qt}</label>`
-  ).join('');
+function renderStd() {
+  const c = T[uiLang].std_cols;
+  let h = `<table class="std-table"><tr><th>${c[0]}</th><th>${c[1]}</th><th>${c[2]}</th><th>${c[3]}</th></tr>`;
+  STD_ROWS.forEach((r) => {
+    if (r[0] === 'sec') h += `<tr class="sec"><td colspan="4">${L3(r[1])}</td></tr>`;
+    else h += `<tr><td>${r[0]}</td><td>${L3(r[1])}</td><td>${L3(r[2])}</td><td>${r[3]}</td></tr>`;
+  });
+  document.getElementById('std-structure').innerHTML = h + '</table>';
 }
 
-function rebuildLangOpts() {
-  const d = SUBJECT_DATA[subjectLang];
-  const grid = document.getElementById('lang-opts-grid');
-  if (!grid) return;
-  grid.innerHTML = d.langOptions.map(o =>
-    `<label class="check-item"><input type="checkbox" class="lo-check" value="${o}"> ${o}</label>`
-  ).join('');
+function setSubjectLang(k) {
+  subjectLang = k;
+  document.querySelectorAll('.cv-check, .qt-check').forEach((el) => el.remove());
+  renderAll();
+  document.getElementById('improve-subject').value = k;
+  document.querySelectorAll('.rt-text, .lt-text, .wt-prompt, .rt-topic, .lt-topic').forEach((el) => { el.dir = k === 'en' ? 'ltr' : 'rtl'; });
 }
-
-// ══════════════════════════════════════════
-//  TOOL TYPE
-// ══════════════════════════════════════════
 function setToolType(type) {
   toolType = type;
-  ['quiz','task','worksheet','exam'].forEach(t => {
-    document.getElementById('tool-' + t).classList.toggle('active', t === type);
-  });
+  ['quiz', 'task', 'worksheet', 'exam'].forEach((t) => document.getElementById('tool-' + t).classList.toggle('active', t === type));
+  setStructure(type === 'exam' ? 'min' : 'custom');
+}
+function setStructure(s) {
+  structure = s;
+  document.querySelector(`input[name="struct"][value="${s}"]`).checked = true;
+  document.getElementById('struct-std-card').classList.toggle('active', s === 'std');
+  document.getElementById('struct-min-card').classList.toggle('active', s === 'min');
+  document.getElementById('min-structure').style.display = s === 'min' ? 'block' : 'none';
+  document.getElementById('struct-custom-card').classList.toggle('active', s === 'custom');
+  document.getElementById('std-structure').style.display = s === 'std' ? 'block' : 'none';
+  document.getElementById('custom-structure').style.display = s === 'custom' ? 'block' : 'none';
+  if (s === 'custom' && !document.querySelector('.section-row')) addSection();
 }
 
-// ══════════════════════════════════════════
-//  SECTIONS
-// ══════════════════════════════════════════
+// sections
+const uid = (p) => p + Date.now() + Math.floor(Math.random() * 1000);
 function addSection() {
-  const id = Date.now();
-  sections.push(id);
-  const c = document.getElementById('sections-container');
-  const d = SUBJECT_DATA[subjectLang];
+  const t = T[uiLang];
+  const id = uid('s');
   const row = document.createElement('div');
-  row.className = 'section-row';
-  row.id = 'sec-' + id;
-
-  let topicOptions = `<option value="">${T[uiLang].sections_label}...</option>`;
-  for (const [group, opts] of Object.entries(d.sectionTopics)) {
-    topicOptions += `<optgroup label="${group}">` + opts.map(o => `<option>${o}</option>`).join('') + '</optgroup>';
-  }
-  topicOptions += `<option value="אחר">אחר / آخر / Other</option>`;
-
+  row.className = 'section-row'; row.id = id;
   row.innerHTML = `
-    <select class="sec-topic" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-main); font-size:13px; background:white; outline:none; width:100%; direction:rtl; cursor:pointer;">${topicOptions}</select>
-    <input type="number" placeholder="أسئلة" min="1" class="sec-q" oninput="updateTotals()" />
-    <input type="number" placeholder="درجات" min="1" class="sec-pts" oninput="updateTotals()" />
-    <button class="btn-remove" onclick="removeSection(${id})">×</button>
-  `;
-  c.appendChild(row);
+    <input type="text" class="sec-topic" list="sec-topics-list" placeholder="${esc(t.sec_topic_ph)}" dir="${subjectLang === 'en' ? 'ltr' : 'rtl'}" />
+    <input type="number" class="sec-q" min="1" placeholder="${esc(t.sec_q_ph)}" oninput="updateTotals()" />
+    <input type="number" class="sec-pts" min="1" placeholder="${esc(t.sec_pts_ph)}" oninput="updateTotals()" />
+    <button class="btn-remove" onclick="removeEl('${id}')">×</button>`;
+  document.getElementById('sections-container').appendChild(row);
   updateTotals();
 }
-
-function removeSection(id) {
-  const el = document.getElementById('sec-' + id);
-  if (el) el.remove();
-  sections = sections.filter(s => s !== id);
-  updateTotals();
-}
-
+function removeEl(id) { const el = document.getElementById(id); if (el) el.remove(); updateTotals(); }
 function updateTotals() {
-  let totalQ = 0, totalPts = 0;
-  document.querySelectorAll('.sec-q').forEach(el => totalQ += parseInt(el.value) || 0);
-  document.querySelectorAll('.sec-pts').forEach(el => totalPts += parseInt(el.value) || 0);
-  document.getElementById('total-q').textContent = totalQ;
-  document.getElementById('total-pts').textContent = totalPts;
+  let q = 0, p = 0;
+  document.querySelectorAll('.sec-q').forEach((el) => { q += parseInt(el.value, 10) || 0; });
+  document.querySelectorAll('.sec-pts').forEach((el) => { p += parseInt(el.value, 10) || 0; });
+  document.getElementById('total-q').textContent = q;
+  document.getElementById('total-pts').textContent = p;
 }
 
-// ══════════════════════════════════════════
-//  READ / LISTEN TEXTS
-// ══════════════════════════════════════════
+// ── text / task boxes ──
+// labels inside boxes carry data-bt so they can be re-translated when the UI language changes
+const lbl = (key) => `<label data-bt="${key}">${esc(T[uiLang][key])}</label>`;
+const genreSel = (cls, list) => `<select class="${cls}" data-genres="${cls}">${genreOptions(list)}</select>`;
+const genreOptions = (list) => `<option value="">${esc(T[uiLang].any_genre)}</option>` + list.map((g, i) => `<option value="${i}">${esc(L3(g))}</option>`).join('');
+const dirAttr = () => (subjectLang === 'en' ? 'ltr' : 'rtl');
+
 function addReadText() {
-  const id = 'rt-' + Date.now();
-  readTexts.push(id);
-  const c = document.getElementById('read-texts-container');
+  const id = uid('rt');
   const box = document.createElement('div');
-  box.id = id;
-  box.style.cssText = 'background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:14px;';
+  box.className = 'text-box'; box.id = id;
   box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span style="font-weight:700; font-size:13px; color:var(--blue);">📄 نص قرائي / Reading Text</span>
-      <button class="btn-remove" onclick="removeText('${id}', 'read')" style="width:auto; padding:4px 10px; font-size:13px;">✕</button>
+    <div class="box-head"><span class="box-title" data-bt="rt_title">${esc(T[uiLang].rt_title)}</span>
+      <button class="btn-remove btn-x" onclick="removeEl('${id}')">✕</button></div>
+    <div class="grid4">
+      <div>${lbl('f_topic')}<input type="text" class="rt-topic" placeholder="..." dir="${dirAttr()}" /></div>
+      <div>${lbl('f_words')}<input type="number" class="rt-words" placeholder="300" min="30" /></div>
+      <div>${lbl('f_q')}<input type="number" class="rt-q" placeholder="8" min="1" /></div>
+      <div>${lbl('f_pts')}<input type="number" class="rt-pts" placeholder="40" min="1" /></div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">موضوع / נושא</label>
-        <input type="text" class="rt-topic" placeholder="..." style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl;" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">سطور / שורות</label>
-        <input type="number" class="rt-lines" placeholder="30" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">أسئلة / שאלות</label>
-        <input type="number" class="rt-q" placeholder="8" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">درجات / ניקוד</label>
-        <input type="number" class="rt-pts" placeholder="30" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
+    <div class="grid3" style="grid-template-columns:1fr 1fr">
+      <div>${lbl('f_genre')}${genreSel('rt-genre', READ_GENRES)}</div>
+      <div>${lbl('f_source')}<select class="rt-src" data-src="1">${srcOptions()}</select></div>
     </div>
-    <label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">النص (اختياري)</label>
-    <textarea class="rt-text" placeholder="الصق النص هنا..." style="width:100%; min-height:70px; padding:9px 12px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl; resize:vertical;"></textarea>
-  `;
-  c.appendChild(box);
+    ${lbl('f_text')}
+    ${uploadRow('read')}
+    <textarea class="rt-text" data-ph="f_text_ph" placeholder="${esc(T[uiLang].f_text_ph)}" dir="${dirAttr()}" style="min-height:80px"></textarea>`;
+  document.getElementById('read-texts-container').appendChild(box);
 }
+const srcOptions = (v) => ['new', 'paste', 'book'].map((k) => `<option value="${k}" ${v === k ? 'selected' : ''}>${esc(T[uiLang]['src_' + k])}</option>`).join('');
 
 function addListenText() {
-  const id = 'lt-' + Date.now();
-  listenTexts.push(id);
-  const c = document.getElementById('listen-texts-container');
+  const id = uid('lt');
   const box = document.createElement('div');
-  box.id = id;
-  box.style.cssText = 'background:var(--gold-pale); border:1.5px solid var(--gold-light); border-radius:var(--radius-sm); padding:16px; margin-bottom:14px;';
+  box.className = 'text-box listen'; box.id = id;
   box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span style="font-weight:700; font-size:13px; color:var(--gold);">🎧 نص استماعي / Listening Text</span>
-      <button class="btn-remove" onclick="removeText('${id}', 'listen')" style="width:auto; padding:4px 10px; font-size:13px;">✕</button>
+    <div class="box-head"><span class="box-title" data-bt="lt_title">${esc(T[uiLang].lt_title)}</span>
+      <button class="btn-remove btn-x" onclick="removeEl('${id}')">✕</button></div>
+    <div class="grid4">
+      <div>${lbl('f_topic')}<input type="text" class="lt-topic" placeholder="..." dir="${dirAttr()}" /></div>
+      <div>${lbl('f_words')}<input type="number" class="lt-words" placeholder="200" min="30" /></div>
+      <div>${lbl('f_q')}<input type="number" class="lt-q" placeholder="5" min="1" /></div>
+      <div>${lbl('f_pts')}<input type="number" class="lt-pts" placeholder="15" min="1" /></div>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">موضوع / נושא</label>
-        <input type="text" class="lt-topic" placeholder="..." style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); direction:rtl;" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">سطور / שורות</label>
-        <input type="number" class="lt-lines" placeholder="20" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">أسئلة / שאלות</label>
-        <input type="number" class="lt-q" placeholder="6" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
-      <div><label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">درجات / ניקוד</label>
-        <input type="number" class="lt-pts" placeholder="20" min="1" style="width:100%; padding:8px 10px; font-size:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm);" /></div>
-    </div>
-  `;
-  c.appendChild(box);
+    <div style="margin-bottom:10px">${lbl('f_genre')}${genreSel('lt-genre', LISTEN_GENRES)}</div>
+    ${lbl('f_script')}
+    ${uploadRow('listen')}
+    <textarea class="lt-text" data-ph="f_script_ph" placeholder="${esc(T[uiLang].f_script_ph)}" dir="${dirAttr()}" style="min-height:70px"></textarea>`;
+  document.getElementById('listen-texts-container').appendChild(box);
 }
 
-function removeText(id, type) {
-  const el = document.getElementById(id);
-  if (el) el.remove();
-  if (type === 'read') readTexts = readTexts.filter(x => x !== id);
-  else listenTexts = listenTexts.filter(x => x !== id);
+function addWriteTask() {
+  const id = uid('wt');
+  const box = document.createElement('div');
+  box.className = 'text-box write'; box.id = id;
+  box.innerHTML = `
+    <div class="box-head"><span class="box-title" data-bt="wt_title">${esc(T[uiLang].wt_title)}</span>
+      <button class="btn-remove btn-x" onclick="removeEl('${id}')">✕</button></div>
+    <div class="grid3">
+      <div>${lbl('f_genre')}${genreSel('wt-genre', WRITE_GENRES)}</div>
+      <div>${lbl('f_words')}<input type="number" class="wt-words" placeholder="100" min="20" /></div>
+      <div>${lbl('f_pts')}<input type="number" class="wt-pts" placeholder="25" min="1" /></div>
+    </div>
+    ${lbl('f_wprompt')}
+    <textarea class="wt-prompt" data-ph="f_wprompt_ph" placeholder="${esc(T[uiLang].f_wprompt_ph)}" dir="${dirAttr()}" style="min-height:60px"></textarea>`;
+  document.getElementById('write-tasks-container').appendChild(box);
+}
+
+// re-translate labels inside already-added boxes
+function relabelBoxes() {
+  const t = T[uiLang];
+  document.querySelectorAll('[data-bt]').forEach((el) => { el.textContent = t[el.getAttribute('data-bt')]; });
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t[el.getAttribute('data-ph')]; });
+  const lists = { 'rt-genre': READ_GENRES, 'lt-genre': LISTEN_GENRES, 'wt-genre': WRITE_GENRES };
+  document.querySelectorAll('[data-genres]').forEach((el) => { const v = el.value; el.innerHTML = genreOptions(lists[el.getAttribute('data-genres')]); el.value = v; });
+  document.querySelectorAll('[data-src]').forEach((el) => { const v = el.value; el.innerHTML = srcOptions(v); });
+  document.querySelectorAll('[data-st]').forEach((el) => { el.textContent = t[el.getAttribute('data-st')]; });
 }
 
 // ══════════════════════════════════════════
-//  START PLATFORM
+//  START / MODE
 // ══════════════════════════════════════════
 function startPlatform() {
-  const val = document.getElementById('teacher-name-input').value.trim();
-  teacherName = val || T[uiLang].teacher_placeholder.replace('...','');
+  const v = document.getElementById('teacher-name-input').value.trim();
+  teacherName = v || T[uiLang].teacher_placeholder.replace('...', '');
   document.getElementById('step-welcome').style.display = 'none';
   document.getElementById('step-main').style.display = 'block';
-  document.getElementById('greeting-bar').innerHTML = T[uiLang].greeting(teacherName);
-  rebuildGradeSelects();
-  rebuildQTypes();
-  rebuildLangOpts();
-  updatePanelHeaders();
-  addSection();
+  document.getElementById('greeting-bar').innerHTML = T[uiLang].greeting(esc(teacherName));
+  renderAll();
+  setStructure(toolType === 'exam' ? 'min' : 'custom');
+  if (!document.querySelector('#read-texts-container > div')) addReadText();
 }
-
-document.getElementById('teacher-name-input').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') startPlatform();
-});
-
 function switchMode(mode) {
   currentMode = mode;
   document.getElementById('card-build').classList.toggle('active', mode === 'build');
   document.getElementById('card-improve').classList.toggle('active', mode === 'improve');
   document.getElementById('panel-build').style.display = mode === 'build' ? 'block' : 'none';
   document.getElementById('panel-improve').style.display = mode === 'improve' ? 'block' : 'none';
+  document.getElementById('card-audio').classList.toggle('active', mode === 'audio');
+  document.getElementById('panel-audio').style.display = mode === 'audio' ? 'block' : 'none';
+  if (mode === 'audio') studioInit();
   document.getElementById('result-box').style.display = 'none';
 }
 
 // ══════════════════════════════════════════
 //  HELPERS
 // ══════════════════════════════════════════
-function gv(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; }
+const gv = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
+const picked = (cls, items) => [...document.querySelectorAll('.' + cls + ':checked')].map((el) => items.find((i) => i.id === el.value)).filter(Boolean);
+const gradeAr = (id) => { const v = gv(id); return v === '' ? 'غير محدد' : GRADES[+v][0]; };
+const levelAr = (id) => { const v = gv(id); if (!v) return 'غير محدد'; const [g, o] = v.split('-').map(Number); return LEVELS[g].o[o][0]; };
+const numbered = (txt) => txt.split('\n').map((s) => s.trim()).filter(Boolean).map((s, i) => (/^\d+[.)-]/.test(s) ? s : `${i + 1}. ${s}`)).join('\n');
+const qv = (box, cls) => { const el = box.querySelector('.' + cls); return el ? el.value.trim() : ''; };
+const genreAr = (list, v) => (v === '' ? '' : list[+v][0]);
 
-function getSections() {
-  const rows = document.querySelectorAll('.section-row');
-  let parts = [];
-  rows.forEach(row => {
-    const topic = row.querySelector('.sec-topic').value.trim();
-    const q = row.querySelector('.sec-q').value;
-    const pts = row.querySelector('.sec-pts').value;
-    if (topic || q || pts) {
-      parts.push(`• ${topic || '(—)'} – ${q || 0} questions/أسئلة, ${pts || 0} pts/درجة`);
+function collectBoxes() {
+  const reads = [...document.querySelectorAll('#read-texts-container > div')].map((b) => ({
+    topic: qv(b, 'rt-topic'), words: qv(b, 'rt-words'), q: qv(b, 'rt-q'), pts: qv(b, 'rt-pts'),
+    genre: genreAr(READ_GENRES, qv(b, 'rt-genre')), src: qv(b, 'rt-src'), text: qv(b, 'rt-text'),
+    img: b.getAttribute('data-imgname') || '',
+  }));
+  reads.forEach((r) => { if (r.text && r.src === 'new') r.src = 'paste'; if (r.src === 'book' && r.text) r.src = 'paste'; });
+  const listens = [...document.querySelectorAll('#listen-texts-container > div')].map((b) => ({
+    topic: qv(b, 'lt-topic'), words: qv(b, 'lt-words'), q: qv(b, 'lt-q'), pts: qv(b, 'lt-pts'),
+    genre: genreAr(LISTEN_GENRES, qv(b, 'lt-genre')), text: qv(b, 'lt-text'),
+  }));
+  const writes = [...document.querySelectorAll('#write-tasks-container > div')].map((b) => ({
+    genre: genreAr(WRITE_GENRES, qv(b, 'wt-genre')), words: qv(b, 'wt-words'), pts: qv(b, 'wt-pts'), prompt: qv(b, 'wt-prompt'),
+  }));
+  return { reads, listens, writes };
+}
+
+// ══════════════════════════════════════════
+//  MINISTRY (TNUFA / RAMA) STRUCTURES
+//  rows: [section, description, weight%] — written in the assessed language
+// ══════════════════════════════════════════
+const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+const gradeNum = () => { const v = gv('grade'); return v === '' ? null : +v + 5; };
+
+function minSpec() {
+  const g0 = gradeNum();
+  const lang = subjectLang;
+  const G = g0 || (lang === 'en' ? 7 : 9);
+  const spec = { G, defaulted: !g0, interp: false, rows: [], notes: [] };
+
+  if (lang === 'en') {
+    if (G <= 7) {
+      const len = G <= 5 ? ['80–100', '100–130', '20–30'] : G === 6 ? ['120–150', '150–180', '25–35'] : ['150–180', '200–230', '30–40'];
+      spec.interp = G < 7;
+      spec.rows = [
+        ['Spoken Reception', 'Text level – literal – about 120 seconds. Familiar genre: vlog, conversation, presentation, interview, podcast, announcement, radio broadcast, short story.', 10],
+        ['Written Reception 1', 'Paragraph level: 4 single paragraphs.', 10],
+        ['Written Reception 2', `Text level (${len[0]} words) – an average text at the ${ord(G - 2)} grade level.`, 20],
+        ['Written Reception 3', `Text level (${len[1]} words) – an average text at the ${ord(G - 1)} grade level.`, 20],
+        ['Lexical Knowledge', `Receptive knowledge of Pre Band I + Band I (Core I${G >= 7 ? ' + Core II' : ''}). A list of vocabulary from their ${ord(G - 1)} grade coursebook; exercises vary in type (word–meaning, definitions, sentence completion, match beginning to end).`, 20],
+        ['Written Production / Interaction', `Sentence level: 3 sentences × 2 pts = 6. Paragraph level (${len[2]} words): a personal message about themselves / hobbies / likes and dislikes / where they live, or a description of everyday objects, using appropriate vocabulary and grammar = 14. Rubric: Content 5, Vocabulary 4, Language Accuracy 3, Mechanics 2.`, 20],
+      ];
+      spec.notes = [
+        'Written Reception tasks test different skills: literal thinking, drawing inferences, integrating ideas, critical and creative thinking, and level-related language skills.',
+        'The lexical items tested come from a list of at least 120 Band I items that students received in advance (use the teacher\'s list if attached).',
+      ];
+    } else if (G === 8) {
+      spec.interp = true;
+      spec.rows = [
+        ['Spoken Reception', 'Text level – literal + simple inference – about 120–150 seconds. Familiar genre (conversation, interview, podcast, announcement, story).', 10],
+        ['Written Reception 1', 'Paragraph level: 4–6 single paragraphs.', 10],
+        ['Written Reception 2', 'Text level (200–230 words) – an average text at the 6th grade level.', 20],
+        ['Written Reception 3', 'Text level (250–300 words) – an average text at the 7th grade level.', 20],
+        ['Lexical Knowledge', 'Band I (Core I + Core II) and the first part of Band II; single words and lexical chunks; varied formats (word–meaning, definitions, sentence completion, opposites, match beginning to end).', 20],
+        ['Written Production / Interaction', 'Task 1: 3 sentences using given connectors × 2 pts = 6. Task 2: paragraph (40–50 words) – personal message, email or description = 14. Rubric: Content 5, Vocabulary 4, Language Accuracy 3, Mechanics 2.', 20],
+      ];
+      spec.notes = ['Written Reception tasks test literal thinking, drawing inferences, integrating ideas, critical and creative thinking, and level-related language skills.'];
+    } else {
+      const lvl = G >= 10 ? ' Adjust text level to the track: 3 points – A2, 4 points – B1, 5 points – B2.' : '';
+      spec.rows = [
+        ['Written Reception 1', '6–8 single-paragraph texts.', 25],
+        ['Written Reception 2', `One text of 350–400 words.${lvl}`, 35],
+        ['Lexical Knowledge', '7–10 items from Band I and Band II (Core I & II): single words and lexical chunks; diverse formats (sentence completion, word–definition matching, opposite meaning).', 20],
+        ['Written Production / Interaction', 'Task 1: 3 complex sentences using given conjunctions (each scored for grammar and mechanics, 2 pts = 6). Task 2: one paragraph of 50–60 words (article, blog, friendly letter, short composition, story), scored holistically for comprehensibility and coherence = 14.', 20],
+      ];
+      spec.notes = [
+        'About 30 questions, roughly half multiple-choice and half open-ended. Level: A2 (Basic User II).',
+        'Written Reception tests literal comprehension, drawing inferences, integrating ideas, creative and critical thinking.',
+        'If a listening text is added: Spoken Reception 10% is taken from Written Reception 1 (which becomes 15%).',
+      ];
     }
+  } else if (lang === 'he') {
+    const t = G <= 6 ? ['עד 250 מילים (כ-25 שורות)', 'כ-30 מילים (כחמישה משפטים), פסקה אחת עם רעיון מרכזי אחד', 'A1–A2+'] :
+              G <= 8 ? ['כ-350–400 מילים', 'כ-50–60 מילים', 'A2–B1'] :
+                       ['כ-500 מילים', 'לפחות 80 מילים (6–8 שורות)', 'B1'];
+    spec.interp = (G === 7 || G === 8 || G >= 10);
+    spec.rows = [
+      ['פרק א\': הבנת הנשמע', 'יחידות שמע ובכל אחת כמה שאלות: הודעות, הוראות והכוונות; שיחה בין דוברים; דברים המופנים לקהל; שידור או הקלטה. נושאים מחיי היום-יום, תרבות, טבע, ערכים ותיירות. השאלות לפי סדר המידע.', 15],
+      ['פרק ב\': הבנת הנקרא וכשירויות לשון', `שני טקסטים מסוגים שונים (מידעי / טיעוני / שימושי / סיפורי), כל אחד ${t[0]}, בניקוד מוקל כמו בספרי הלימוד; אפשר טקסט לא רציף עם תמונה, טבלה, גרף או מפה. ממדים: איתור מידע גלוי; פרשנות והסקה (משמעות מילה מהקשר, הפניה, קשרים לוגיים, רעיון סמוי); הערכה ביקורתית ורפלקציה (מסר מרכזי, איפיון דמות, עמדה אישית מנומקת). כשירויות לשון בהקשר: אוצר מילים, מילות קישור, מבנה משפט, כינויים ושייכות, פיסוק. טקסט 1 – 30, טקסט 2 – 25, לשון בהקשר – 15.`, 70],
+      ['פרק ג\': הבעה בכתב', `משימה אחת: ${t[1]}. סוגות: תיאורית-חווייתית, מידעית, טיעונית, דיווח. גירוי: הוראה מילולית, כותרת או תמונה. מחוון: תוכן ומבנה (רלוונטיות, התאמה לסוגה, בהירות, לכידות ומילות קישור מגוונות) ולשון (אוצר מילים ומשלב, התאמה במין, במספר וביידוע, מילות יחס, כתיב תקני, פיסוק).`, 15],
+    ];
+    spec.notes = [`רמה לפי מסגרת האירופית (CEFR): ${t[2]}.`, 'סוגי שאלות: בחירה מרובה, התאמה, שאלות פתוחות, נכון/לא נכון, קטע להשלמה (Cloze).', 'משך: 90 דקות.'];
+  } else {
+    const words = G <= 6 ? 'نحو 1000 كلمة' : G <= 8 ? 'نحو 1200–1500 كلمة' : 'لا يتجاوز 2000 كلمة';
+    spec.interp = !(G === 9 || G === 4);
+    spec.rows = [
+      ['القسم الأول: فهم المقروء', `${G >= 9 ? '3–5' : '2–3'} نصوص من أنواع مختلفة (أدبي، معلوماتي، حِجاجي، وظيفي) مجموعها ${words}، مشكولة جزئيًا (الكلمات غير المألوفة والملتبسة)، ويمكن أن تشمل نصوصًا مرفقة غير متواصلة (صورة، جدول، رسم بياني، ملاحظات هامشية). أبعاد الفهم: تحديد المعلومات؛ التفسير والاستنتاج (المعنى الخفي، الفكرة المركزية، موقف الكاتب، معنى الكلمة من السياق، الدمج والمقارنة)؛ التقييم النقدي والتأمّل (في المضمون وفي اللغة والمبنى).`, 60],
+      ['القسم الثاني: المعرفة اللغوية', 'قضايا النحو والصرف والمعجم والأسلوب من منهج المرحلة، في سياق النصوص قدر الإمكان، مع فحص ملاءمة اللغة ومستواها لنوع النص وهدفه وجمهوره.', 25],
+      ['القسم الثالث: التعبير الكتابي', 'كتابة نص متماسك (معلوماتي أو حسب ما دُرّس) مناسب للنوع والهدف والجمهور المستهدف. (في امتحانات الوزارة يُقيَّم التعبير داخليًا في المدرسة.)', 15],
+    ];
+    spec.notes = ['نحو 30 سؤالًا مفتوحًا ومغلقًا، وبعضها يفحص التفكير الإبداعي والنقدي.', 'المدة: 90 دقيقة.'];
+  }
+  return spec;
+}
+
+function renderMin() {
+  const box = document.getElementById('min-structure');
+  if (!box) return;
+  const t = T[uiLang];
+  const sp = minSpec();
+  const dir = subjectLang === 'en' ? 'ltr' : 'rtl';
+  let h = `<div class="hint">${esc(t['min_hint_' + subjectLang])}</div>`;
+  if (sp.defaulted) h += `<div class="field-note" style="margin-bottom:8px">${esc(t.min_no_grade.replace('{g}', sp.G))}</div>`;
+  if (sp.interp) h += `<div class="field-note" style="margin-bottom:8px">${esc(t.min_interp)}</div>`;
+  const c = t.min_cols;
+  h += `<table class="std-table" dir="${dir}"><tr><th>${c[0]}</th><th>${c[1]}</th><th>${c[2]}</th></tr>`;
+  sp.rows.forEach((r) => { h += `<tr><td class="l" style="font-weight:700">${esc(r[0])}</td><td class="l">${esc(r[1])}</td><td>${r[2]}%</td></tr>`; });
+  h += '</table>';
+  h += `<ul class="field-note" dir="${dir}" style="padding-inline-start:18px">` + sp.notes.map((n) => `<li>${esc(n)}</li>`).join('') + '</ul>';
+  box.innerHTML = h;
+}
+
+function minPrompt(total) {
+  const sp = minSpec();
+  const out = [];
+  const gName = GRADES[sp.G - 5] ? GRADES[sp.G - 5][0] : `الصف ${sp.G}`;
+  out.push(`المبنى وفق مبنى امتحانات وزارة التربية والتعليم وراما (مفرط تنوفا) لـ${gName}${sp.interp ? ' (مُكيَّف من مواصفات الصفوف المجاورة)' : ''}. التزم بالأقسام والأوزان والمستويات التالية بدقة:`);
+  out.push('| القسم | المستوى والوصف | الوزن |\n|---|---|---|');
+  sp.rows.forEach((r) => out.push(`| ${r[0]} | ${r[1]} | ${r[2]}% = ${Math.round(r[2] * total / 100)} علامة |`));
+  sp.notes.forEach((n) => out.push(`- ${n}`));
+  out.push(`- المجموع ${total} علامة بالضبط. وزّع العلامات على البنود داخل كل قسم واذكرها بجانب كل بند، ورتّب البنود داخل كل قسم من الأسهل إلى الأصعب.`);
+  out.push('- إذا أرفق المعلم نصوصًا (أدناه)، استعملها للمهام النصية بالترتيب، بشرط أن يناسب طولها ومستواها المهمة؛ وإن لم يناسب نبّه إلى ذلك في الملخص.');
+  return out.join('\n');
+}
+
+// ══════════════════════════════════════════
+//  FILE UPLOAD (Word / text / image + OCR)
+// ══════════════════════════════════════════
+const LIBS = {
+  mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+  tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  lamejs: 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js',
+};
+const loaded = {};
+function loadLib(name) {
+  if (!loaded[name]) loaded[name] = new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = LIBS[name]; sc.onload = res; sc.onerror = () => { delete loaded[name]; rej(new Error('load ' + name)); };
+    document.head.appendChild(sc);
   });
-  return parts;
+  return loaded[name];
+}
+function setStatus(box, key, cls) {
+  const el = box.querySelector('.upload-status');
+  el.textContent = T[uiLang][key]; el.className = 'upload-status ' + (cls || ''); el.setAttribute('data-st', key);
+}
+function uploadRow(kind) {
+  return `<div class="upload-row">
+      <label class="btn-add" style="cursor:pointer"><span data-bt="up_btn">${esc(T[uiLang].up_btn)}</span>
+        <input type="file" accept=".docx,.txt,image/*,.pdf" style="display:none" onchange="handleUpload(this, '${kind}')"></label>
+      <button type="button" class="btn-add up-ocr" style="display:none" onclick="runOCR(this)" data-bt="up_ocr">${esc(T[uiLang].up_ocr)}</button>
+      <img class="upload-thumb" alt="">
+      <span class="upload-status"></span>
+    </div>`;
+}
+async function handleUpload(input, kind) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const box = input.closest('.text-box');
+  const ta = box.querySelector('textarea');
+  const src = box.querySelector('.rt-src');
+  const thumb = box.querySelector('.upload-thumb');
+  const ocrBtn = box.querySelector('.up-ocr');
+  box._image = null; thumb.style.display = 'none'; ocrBtn.style.display = 'none';
+  box.removeAttribute('data-imgname');
+  const name = file.name.toLowerCase();
+  try {
+    if (name.endsWith('.pdf')) { setStatus(box, 'up_pdf', 'err'); return; }
+    if (file.type.startsWith('image/')) {
+      box._image = file;
+      box.setAttribute('data-imgname', file.name);
+      thumb.src = URL.createObjectURL(file); thumb.style.display = 'inline-block';
+      ocrBtn.style.display = 'inline-block';
+      if (src) src.value = 'book';
+      setStatus(box, 'up_img_ok', 'ok');
+      return;
+    }
+    setStatus(box, 'up_loading');
+    let text = '';
+    if (name.endsWith('.docx')) {
+      await loadLib('mammoth');
+      const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+      text = r.value;
+    } else {
+      text = await file.text();
+    }
+    text = text.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    if (!text) throw new Error('empty');
+    ta.value = text;
+    if (src) src.value = 'paste';
+    setStatus(box, 'up_docx_ok', 'ok');
+  } catch (e) {
+    console.warn(e);
+    setStatus(box, 'up_err', 'err');
+  }
+  input.value = '';
+}
+async function runOCR(btn) {
+  const box = btn.closest('.text-box');
+  if (!box._image) return;
+  const langs = { he: 'heb', ar: 'ara', en: 'eng' }[subjectLang];
+  btn.disabled = true;
+  setStatus(box, 'up_ocr_run');
+  try {
+    await loadLib('tesseract');
+    const worker = await window.Tesseract.createWorker(langs);
+    const { data } = await worker.recognize(box._image);
+    await worker.terminate();
+    const text = (data.text || '').trim();
+    if (!text) throw new Error('empty');
+    box.querySelector('textarea').value = text;
+    const src = box.querySelector('.rt-src');
+    if (src) src.value = 'paste';
+    setStatus(box, 'up_ocr_ok', 'ok');
+  } catch (e) {
+    console.warn(e);
+    setStatus(box, 'up_err', 'err');
+  }
+  btn.disabled = false;
 }
 
-function getReadTextsData() {
-  const boxes = document.querySelectorAll('#read-texts-container > div');
-  let arr = [];
-  boxes.forEach((box, i) => {
-    const topic = box.querySelector('.rt-topic').value.trim();
-    const lines = box.querySelector('.rt-lines').value;
-    const q = box.querySelector('.rt-q').value;
-    const pts = box.querySelector('.rt-pts').value;
-    const text = box.querySelector('.rt-text').value.trim();
-    arr.push({ num: i + 1, topic, lines, q, pts, text });
-  });
-  return arr;
+// ══════════════════════════════════════════
+//  LISTENING STUDIO → ministry-style MP3
+// ══════════════════════════════════════════
+const AUDIO = { clips: {}, units: [], recorder: null, recKey: null };
+const SR = 44100;
+const ANN = {
+  he: {
+    open: (n) => `הבנת הנשמע. בחלק זה תשמעו ${['', 'קטע אחד', 'שני קטעים', 'שלושה קטעים', 'ארבעה קטעים'][n] || n + ' קטעים'}. כל קטע תשמעו פעמיים. לפני כל קטע יהיה לכם זמן לקרוא את השאלות.`,
+    intro: (i) => `קטע ${['', 'ראשון', 'שני', 'שלישי', 'רביעי'][i] || i}. קראו את השאלות.`,
+    second: 'שמיעה שנייה.',
+    close: 'סוף הבנת הנשמע. בהצלחה!',
+  },
+  ar: {
+    open: (n) => `فهم المسموع. ستستمعون في هذا القسم إلى ${['', 'نص واحد', 'نصّين', 'ثلاثة نصوص', 'أربعة نصوص'][n] || n + ' نصوص'}، وكل نص مرتين. قبل كل نص لديكم وقت لقراءة الأسئلة.`,
+    intro: (i) => `النص ${['', 'الأول', 'الثاني', 'الثالث', 'الرابع'][i] || i}. اقرؤوا الأسئلة.`,
+    second: 'الاستماع الثاني.',
+    close: 'انتهى قسم فهم المسموع. بالتوفيق!',
+  },
+  en: {
+    open: (n) => `Listening comprehension. In this part you will hear ${['', 'one text', 'two texts', 'three texts', 'four texts'][n] || n + ' texts'}. You will hear each text twice. Before each text, you will have time to read the questions.`,
+    intro: (i) => `Text ${['', 'one', 'two', 'three', 'four'][i] || i}. Read the questions.`,
+    second: 'Now listen again.',
+    close: 'This is the end of the listening part. Good luck!',
+  },
+};
+
+function studioInit() {
+  if (!AUDIO.units.length) addAudioUnit();
+  renderStudio();
+}
+function addAudioUnit() {
+  AUDIO.units.push({ id: uid('au'), title: '', script: '' });
+  renderStudio();
+}
+function removeAudioUnit(id) {
+  AUDIO.units = AUDIO.units.filter((u) => u.id !== id);
+  delete AUDIO.clips[id]; delete AUDIO.clips['intro-' + id];
+  renderStudio();
+}
+const countTxt = (len) => `(${len} ${T[uiLang].au_chars}${len > 3000 ? ' – ⚠️ ' + T[uiLang].au_long : ''})`;
+const stripSpeakers = (t) => t.split('\n').map((l) => l.replace(/^\s*[^:\n]{1,18}\s*(\([^)]*\))?\s*:\s*/, '')).join('\n');
+
+function clipWidget(key, text) {
+  const t = T[uiLang];
+  const has = !!AUDIO.clips[key];
+  return `<div class="clip" data-key="${key}">
+    <div class="clip-btns">
+      <button type="button" class="btn-add clip-rec" onclick="toggleRec('${key}', this)">${AUDIO.recKey === key ? t.au_stop : t.au_rec}</button>
+      <label class="btn-add" style="cursor:pointer">${t.au_upload}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm" ${text !== undefined && !key.startsWith('intro-') && !['open', 'second', 'close'].includes(key) ? 'multiple' : ''} style="display:none" onchange="uploadClip('${key}', this)"></label>
+      ${text !== undefined ? `<button type="button" class="btn-add" onclick="copyClipText('${key}')">${t.au_copy}</button>
+      <a class="btn-add" href="https://ttsmaker.com" target="_blank" rel="noopener" style="text-decoration:none">TTSMaker ↗</a>` : ''}
+      <span class="clip-status ${has ? 'ok' : ''}">${has ? '✅ ' + esc(AUDIO.clips[key].label) : t.au_none}</span>
+    </div>
+    ${has ? `<audio controls preload="none" src="${AUDIO.clips[key].url}"></audio>` : ''}
+  </div>`;
 }
 
-function getListenTextsData() {
-  const boxes = document.querySelectorAll('#listen-texts-container > div');
-  let arr = [];
-  boxes.forEach((box, i) => {
-    const topic = box.querySelector('.lt-topic').value.trim();
-    const lines = box.querySelector('.lt-lines').value;
-    const q = box.querySelector('.lt-q').value;
-    const pts = box.querySelector('.lt-pts').value;
-    arr.push({ num: i + 1, topic, lines, q, pts });
-  });
-  return arr;
+function renderStudio() {
+  const box = document.getElementById('audio-units');
+  if (!box) return;
+  const t = T[uiLang];
+  const L = ANN[subjectLang];
+  const dir = subjectLang === 'en' ? 'ltr' : 'rtl';
+  box.innerHTML = AUDIO.units.map((u, i) => {
+    const len = stripSpeakers(u.script).length;
+    return `<div class="text-box listen" id="${u.id}">
+      <div class="box-head"><span class="box-title">🎧 ${esc(t.au_unit)} ${i + 1}</span>
+        <button class="btn-remove btn-x" onclick="removeAudioUnit('${u.id}')">✕</button></div>
+      <label>${esc(t.au_title)}</label>
+      <input type="text" value="${esc(u.title)}" dir="${dir}" oninput="AUDIO.units[${i}].title=this.value" style="width:100%; margin-bottom:8px" placeholder="${esc(t.au_title_ph)}">
+      <label>${esc(t.au_script)} <span class="field-note au-count" style="display:inline">${countTxt(len)}</span></label>
+      <textarea dir="${dir}" style="min-height:90px" placeholder="${esc(t.au_script_ph)}" oninput="AUDIO.units[${i}].script=this.value; this.parentNode.querySelector('.au-count').textContent=countTxt(stripSpeakers(this.value).length)">${esc(u.script)}</textarea>
+      ${clipWidget(u.id, u.script)}
+    </div>`;
+  }).join('');
+  // announcements
+  const ann = document.getElementById('au-ann').checked;
+  const annBox = document.getElementById('audio-ann');
+  annBox.style.display = ann ? 'block' : 'none';
+  if (ann) {
+    const n = AUDIO.units.length;
+    const items = [['open', L.open(n)], ...AUDIO.units.map((u, i) => ['intro-' + u.id, L.intro(i + 1)])];
+    if (+gv('au-plays') > 1) items.push(['second', L.second]);
+    items.push(['close', L.close]);
+    AUDIO.annText = Object.fromEntries(items);
+    annBox.innerHTML = `<div class="sub-title">${esc(t.au_ann_title)}</div><div class="field-note" style="margin-bottom:8px">${esc(t.au_ann_note)}</div>` +
+      items.map(([k, txt]) => `<div class="ann-row"><div class="ann-text" dir="${dir}">«${esc(txt)}»</div>${clipWidget(k, txt)}</div>`).join('');
+  }
 }
 
-function getQuestionTypes() {
-  return [...document.querySelectorAll('.qt-check:checked')].map(el => el.value);
+function copyClipText(key) {
+  const u = AUDIO.units.find((x) => x.id === key);
+  const text = u ? stripSpeakers(u.script) : (AUDIO.annText || {})[key] || '';
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  else fallbackCopy(text);
+  const st = document.querySelector(`.clip[data-key="${key}"] .clip-status`);
+  if (st) { st.textContent = T[uiLang].copy_success; }
 }
 
-function getLangOptions() {
-  return [...document.querySelectorAll('.lo-check:checked')].map(el => el.value);
+function setClip(key, blobs, label) {
+  if (AUDIO.clips[key]) URL.revokeObjectURL(AUDIO.clips[key].url);
+  blobs = Array.isArray(blobs) ? blobs : [blobs];
+  AUDIO.clips[key] = { blobs, label, url: URL.createObjectURL(blobs[0]) };
+  renderStudio();
+}
+function uploadClip(key, input) {
+  // several files = one per speaker turn, joined in name order (e.g. 01_rim.mp3, 02_yosef.mp3)
+  const files = [...(input.files || [])].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (files.length) setClip(key, files, files.length > 1 ? `${files.length} ${T[uiLang].au_files}: ${files.map((f) => f.name).join(' ← ')}` : files[0].name);
+  input.value = '';
+}
+async function toggleRec(key, btn) {
+  const t = T[uiLang];
+  if (AUDIO.recorder) { // stop current
+    const wasKey = AUDIO.recKey;
+    AUDIO.recorder.stop();
+    if (wasKey === key) return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const rec = new MediaRecorder(stream);
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((tr) => tr.stop());
+      AUDIO.recorder = null; AUDIO.recKey = null;
+      setClip(key, new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), t.au_recorded);
+    };
+    AUDIO.recorder = rec; AUDIO.recKey = key;
+    rec.start();
+    btn.textContent = t.au_stop;
+    btn.classList.add('recording');
+  } catch (e) {
+    alert(t.au_mic_err);
+  }
+}
+
+// ── audio assembly ──
+async function decodeClip(blob) {
+  const buf = await blob.arrayBuffer();
+  const ctx = new OfflineAudioContext(1, SR, SR);
+  const ab = await ctx.decodeAudioData(buf);
+  const n = ab.length, ch = ab.numberOfChannels;
+  const mono = new Float32Array(n);
+  for (let c = 0; c < ch; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / ch; }
+  // resample if needed (decodeAudioData normally resamples to the context rate)
+  let out = mono;
+  if (ab.sampleRate !== SR) {
+    const ratio = ab.sampleRate / SR, m = Math.floor(n / ratio);
+    out = new Float32Array(m);
+    for (let i = 0; i < m; i++) out[i] = mono[Math.floor(i * ratio)];
+  }
+  // trim silence at both ends (keep 150 ms)
+  const th = 0.012; let s = 0, e = out.length - 1;
+  while (s < out.length && Math.abs(out[s]) < th) s++;
+  while (e > s && Math.abs(out[e]) < th) e--;
+  const pad = Math.floor(0.15 * SR);
+  out = out.slice(Math.max(0, s - pad), Math.min(out.length, e + pad));
+  // normalize peak to -1 dB
+  let peak = 0; for (let i = 0; i < out.length; i++) peak = Math.max(peak, Math.abs(out[i]));
+  if (peak > 0) { const g = 0.89 / peak; for (let i = 0; i < out.length; i++) out[i] *= g; }
+  return out;
+}
+const silence = (sec) => new Float32Array(Math.round(sec * SR));
+function tone(freq, sec, vol = 0.45) {
+  const n = Math.round(sec * SR), a = new Float32Array(n), f = Math.round(0.02 * SR);
+  for (let i = 0; i < n; i++) {
+    const env = Math.min(1, i / f, (n - i) / f);
+    a[i] = Math.sin(2 * Math.PI * freq * i / SR) * vol * env;
+  }
+  return a;
+}
+const beeps = (k) => { const parts = []; for (let i = 0; i < k; i++) { parts.push(tone(880, 0.35)); parts.push(silence(0.25)); } return parts; };
+function concat(parts) {
+  const total = parts.reduce((s, p) => s + p.length, 0);
+  const out = new Float32Array(total); let o = 0;
+  parts.forEach((p) => { out.set(p, o); o += p.length; });
+  return out;
+}
+function toInt16(f32) {
+  const out = new Int16Array(f32.length);
+  for (let i = 0; i < f32.length; i++) { const v = Math.max(-1, Math.min(1, f32[i])); out[i] = v < 0 ? v * 0x8000 : v * 0x7fff; }
+  return out;
+}
+function encodeWav(f32) {
+  const pcm = toInt16(f32), buf = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true);
+  v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+async function encodeMp3(f32) {
+  await loadLib('lamejs');
+  const enc = new window.lamejs.Mp3Encoder(1, SR, 128);
+  const pcm = toInt16(f32), out = [];
+  for (let i = 0; i < pcm.length; i += 1152) { const b = enc.encodeBuffer(pcm.subarray(i, i + 1152)); if (b.length) out.push(new Uint8Array(b)); }
+  const end = enc.flush(); if (end.length) out.push(new Uint8Array(end));
+  return new Blob(out, { type: 'audio/mpeg' });
+}
+const fmtTime = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+
+async function buildAudio() {
+  const t = T[uiLang];
+  const status = document.getElementById('au-status');
+  const missing = AUDIO.units.findIndex((u) => !AUDIO.clips[u.id]);
+  if (!AUDIO.units.length || missing >= 0) { status.className = 'upload-status err'; status.textContent = t.au_missing.replace('{i}', missing + 1); return; }
+  const plays = +gv('au-plays') || 2, readT = +gv('au-read'), gapT = +gv('au-gap'), ansT = +gv('au-answer');
+  const useBeeps = document.getElementById('au-beeps').checked;
+  const ann = document.getElementById('au-ann').checked;
+  status.className = 'upload-status'; status.textContent = t.au_working;
+  try {
+    const dec = {};
+    for (const k of Object.keys(AUDIO.clips)) {
+      const segs = [];
+      for (const bl of AUDIO.clips[k].blobs) { if (segs.length) segs.push(silence(0.45)); segs.push(await decodeClip(bl)); }
+      dec[k] = concat(segs);
+    }
+    const parts = [], timeline = [];
+    let pos = 0;
+    const push = (a, label) => { if (label) timeline.push([pos / SR, label]); parts.push(a); pos += a.length; };
+    push(silence(1));
+    if (ann && dec.open) { push(dec.open, t.au_tl_open); push(silence(1.5)); }
+    AUDIO.units.forEach((u, i) => {
+      const name = `${t.au_unit} ${i + 1}${u.title ? ' – ' + u.title : ''}`;
+      if (ann && dec['intro-' + u.id]) { push(dec['intro-' + u.id], name + ': ' + t.au_tl_intro); push(silence(0.8)); }
+      if (readT) push(silence(readT), `${t.au_tl_read} (${readT}s)`);
+      for (let p = 1; p <= plays; p++) {
+        if (p > 1) {
+          push(silence(gapT));
+          if (ann && dec.second) { push(dec.second); push(silence(0.8)); }
+        }
+        if (useBeeps) beeps(p === 1 ? 1 : 2).forEach((b) => push(b));
+        push(silence(0.4));
+        push(dec[u.id], `${name}: ${t.au_tl_play} ${p}`);
+      }
+      if (ansT) push(silence(ansT), `${t.au_tl_answer} (${ansT}s)`);
+      else push(silence(2));
+    });
+    if (ann && dec.close) push(dec.close, t.au_tl_close);
+    if (useBeeps) { push(silence(0.6)); push(tone(660, 1.0)); }
+    push(silence(1));
+    const all = concat(parts);
+    let blob, ext = 'mp3';
+    try { blob = await encodeMp3(all); } catch (e) { console.warn(e); blob = encodeWav(all); ext = 'wav'; }
+    const url = URL.createObjectURL(blob);
+    const fname = `listening_${(gv('exam-title') || 'exam').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40)}.${ext}`;
+    document.getElementById('au-result').innerHTML = `
+      <audio controls src="${url}" style="width:100%; margin:10px 0"></audio>
+      <a class="generate-btn" style="text-decoration:none" href="${url}" download="${esc(fname)}">⬇️ ${esc(t.au_download)} (${ext.toUpperCase()}, ${fmtTime(all.length / SR)})</a>
+      <div class="sub-title">${esc(t.au_timeline)}</div>
+      <table class="std-table">${timeline.map(([s, l]) => `<tr><td style="width:70px">${fmtTime(s)}</td><td class="l">${esc(l)}</td></tr>`).join('')}</table>`;
+    status.className = 'upload-status ok'; status.textContent = t.au_done;
+  } catch (e) {
+    console.error(e);
+    status.className = 'upload-status err'; status.textContent = t.au_err;
+  }
 }
 
 // ══════════════════════════════════════════
 //  GENERATE BUILD PROMPT
 // ══════════════════════════════════════════
 function generateBuild() {
-  const grade = gv('grade');
-  const level = gv('level');
-  const examTitle = gv('exam-title').trim();
-  const notes = gv('notes');
-  const sectionsData = getSections();
-  const qTypes = getQuestionTypes();
-  const extras = getLangOptions();
-  const readData = getReadTextsData();
-  const listenData = getListenTextsData();
+  const topics = gv('topics');
+  if (!topics) { alert(T[uiLang].need_topics); document.getElementById('topics').focus(); return; }
+  const S = SLANGS[subjectLang];
+  const tool = TOOL_NAMES[toolType];
+  const total = gv('total-mark') || '100';
+  const att = picked('att-check', ATTACH);
+  const allConv = [...CONV.common, ...CONV.he, ...CONV.ar, ...CONV.en];
+  const conv = [...document.querySelectorAll('.cv-check:checked')].map((el) => allConv.find((c) => c.id === el.value && (CONV[subjectLang].includes(c) || CONV.common.includes(c)))).filter(Boolean).map((c) => c.p || c.l[0]);
+  if (gv('conv-notes')) conv.push(gv('conv-notes'));
+  const qts = picked('qt-check', [...QT_COMMON, ...(QT_SUBJ[subjectLang] || [])]).map((q) => q.l[0]);
+  const comp = picked('cp-check', COMP).map((c) => c.id);
+  const { reads, listens, writes } = collectBoxes();
+  const L = LANG_SPEC[subjectLang];
+  const out = [];
 
-  const sd = SUBJECT_DATA[subjectLang];
-  const toolName = TOOL_TYPE_NAMES[uiLang === 'he' ? 'he' : uiLang === 'en' ? 'en' : 'ar'][toolType];
+  out.push(`أنت ${S.role} خبير في بناء أدوات التقييم وفق تصنيف بلوم ومستويات الفهم القرائي، وخبير في إعداد ملفات Word احترافية.`);
+  out.push(`\n⚡ المهمة: ابنِ ${TOOL_ACC[toolType]} في ${S.subjAr}، منظمًا وكاملًا وفق المعطيات التالية، ثم أنتج ملفَّي Word (.docx): الأداة للطالب، ودليل المعلم (نصوص الاستماع + مفتاح الإجابات).`);
+  out.push(`\n🌐 لغة الأداة: اكتب كل محتوى الأداة (العنوان، التعليمات، النصوص، الأسئلة، البدائل) ومفتاح الإجابات باللغة ${S.target}${conv.some((c) => c.includes('ترجمتها الكاملة')) ? '، مع ترجمة التعليمات فقط إلى العربية كما هو مذكور في التوجيهات' : conv.some((c) => c.includes('الكلمات الصعبة أو غير المألوفة')) ? '، مع ترجمة الكلمات الصعبة فقط إلى العربية كما هو مذكور في التوجيهات' : ''}. هذا الأمر مكتوب بالعربية للتوضيح فقط.`);
 
-  // Prompt language follows subject language
-  const promptLang = sd.promptLang;
-  const isHe = subjectLang === 'he';
-  const isEn = subjectLang === 'en';
+  out.push('\n## المدخلات');
+  out.push(`- المعلم/ة: ${teacherName}`);
+  out.push(`- المادة: ${S.subjAr}        - نوع الأداة: ${tool}`);
+  out.push(`- الصف: ${gradeAr('grade')}        - المستوى/المسار: ${levelAr('level')}`);
+  if (gv('unit')) out.push(`- الوحدة/الموضوع العام: ${gv('unit')}`);
+  if (gv('exam-title')) out.push(`- عنوان الأداة: ${gv('exam-title')}`);
+  out.push(`- المدة: ${gv('duration')} دقيقة        - العلامة الكلية: ${total}`);
 
-  let prompt = isHe
-    ? `אתה מומחה בבניית כלי הערכה בשפה העברית.\n\n⚡ משימה: בנה ${toolName} מובנה ומלא לפי הפרמטרים הבאים, ולאחר מכן הפק שני קבצי Word (.docx) נפרדים כמפורט בסוף.\n\n👩‍🏫 המורה: ${teacherName}\n🎓 כיתה: ${grade || 'לא צוין'}\n📚 רמה: ${level || 'לא צוין'}`
-    : isEn
-    ? `You are an expert in building language assessment tools.\n\n⚡ Task: Build a complete structured ${toolName} based on the following parameters, then produce two separate Word files (.docx) as detailed at the end.\n\n👩‍🏫 Teacher: ${teacherName}\n🎓 Grade: ${grade || 'Not specified'}\n📚 Level: ${level || 'Not specified'}`
-    : `أنت خبير في بناء أدوات التقييم في مادة اللغة العربية.\n\n⚡ المهمة: ابنِ ${toolName} منظماً وكاملاً وفق المعاملات التالية، ثم أنتج ملفَّي Word (.docx) منفصلَين كما هو مفصّل في النهاية.\n\n👩‍🏫 المعلم/ة: ${teacherName}\n🎓 الصف: ${grade || 'غير محدد'}\n📚 المستوى: ${level || 'غير محدد'}`;
+  out.push('\n## ما دُرّس – المهارات والمواضيع المطلوبة بالضبط');
+  out.push(numbered(topics));
+  if (gv('vocab')) out.push(`\nقائمة المفردات المطلوبة (استعملها في الأسئلة، وما خرج عنها يُشرح في مسرد أو يُتجنّب):\n${gv('vocab')}`);
+  if (gv('excluded')) out.push(`\nغير مطلوب / لم يُدرَّس (لا تسأل عنه):\n${gv('excluded')}`);
 
-  if (examTitle) {
-    prompt += isHe ? `\n📌 כותרת: ${examTitle}` : isEn ? `\n📌 Title: ${examTitle}` : `\n📌 العنوان: ${examTitle}`;
+  if (att.length) {
+    out.push('\n## المرفقات (مرفقة مع هذا الأمر)');
+    att.forEach((a) => out.push(`- ${a.p}`));
+  }
+  if (conv.length) {
+    out.push('\n## التوجيهات اللغوية واصطلاحات الصف');
+    conv.forEach((c) => out.push(`- ${c}`));
   }
 
-  if (sectionsData.length > 0) {
-    prompt += (isHe ? `\n\n📋 מבנה הכלי:\n` : isEn ? `\n\n📋 Tool Structure:\n` : `\n\n📋 هيكل الأداة:\n`) + sectionsData.join('\n');
-  }
+  out.push(`\n## قواعد المحتوى
+1. المصدر الوحيد للأسئلة هو ما دُرّس (القائمة أعلاه) والمرفقات. لا تضف قواعد أو مفردات أو أنواع نصوص من خارجها.
+   إذا ظهر في الصور درس أو قاعدة لم تُذكر في القائمة، تجاهلها.
+2. استعمل نفس المصطلحات وصيغ التعليمات وطريقة الشرح التي في الصف والكتاب.
+3. استوحِ الأسئلة من تمارين الكتاب واللوح (نفس الفكرة والنمط)، لكن بجمل وأمثلة ومواقف جديدة وليست منسوخة.
+4. النصوص والمواقف مناسبة لعمر الطلاب ومستواهم اللغوي، واللغة واضحة ولا تحتمل أكثر من تفسير.
+5. لا يوجد سؤال يكشف إجابة سؤال آخر (افحص بنوك الكلمات وعبارات صح/خطأ مقابل الأسئلة المفتوحة، ولا تضع الإجابة في سؤال قواعد يستعمل نفس الجملة).`);
 
-  if (qTypes.length > 0) {
-    prompt += (isHe ? `\n\n✏️ סוגי שאלות: ` : isEn ? `\n\n✏️ Question types: ` : `\n\n✏️ أنواع الأسئلة: `) + qTypes.join(', ');
-  }
-
-  if (extras.length > 0) {
-    prompt += (isHe ? `\n\n🔠 מרכיבים נוספים: ` : isEn ? `\n\n🔠 Additional components: ` : `\n\n🔠 مكونات إضافية: `) + extras.join(', ');
-  }
-
-  if (readData.length > 0) {
-    const lbl = isHe ? 'קטעי הבנת הנקרא' : isEn ? 'Reading Comprehension Texts' : 'نصوص الفهم القرائي';
-    prompt += `\n\n📄 ${lbl} (${readData.length}):`;
-    readData.forEach(r => {
-      prompt += `\n\n  #${r.num}:`;
-      if (r.topic) prompt += `\n  • ${isHe ? 'נושא' : isEn ? 'Topic' : 'الموضوع'}: ${r.topic}`;
-      if (r.lines) prompt += `\n  • ${isHe ? 'אורך' : isEn ? 'Length' : 'الطول'}: ~${r.lines} ${isHe ? 'שורות' : isEn ? 'lines' : 'سطراً'}`;
-      if (r.q) prompt += `\n  • ${isHe ? 'שאלות' : isEn ? 'Questions' : 'الأسئلة'}: ${r.q}`;
-      if (r.pts) prompt += `\n  • ${isHe ? 'ניקוד' : isEn ? 'Points' : 'الدرجات'}: ${r.pts}`;
-      if (r.text) prompt += `\n  • ${isHe ? 'הטקסט' : isEn ? 'Text' : 'النص'}:\n---\n${r.text}\n---`;
-      else prompt += `\n  • ⚠️ ${isHe ? 'טקסט לא צורף – צרי קטע מתאים' : isEn ? 'No text attached – generate appropriate passage' : 'لم يُرفق نص – اكتب قطعة مناسبة'}`;
-    });
-  }
-
-  if (listenData.length > 0) {
-    const lbl = isHe ? 'קטעי הבנת הנשמע' : isEn ? 'Listening Comprehension Texts' : 'نصوص الفهم الاستماعي';
-    prompt += `\n\n🎧 ${lbl} (${listenData.length}):`;
-    listenData.forEach(l => {
-      prompt += `\n\n  #${l.num}:`;
-      if (l.topic) prompt += `\n  • ${isHe ? 'נושא' : isEn ? 'Topic' : 'الموضوع'}: ${l.topic}`;
-      if (l.lines) prompt += `\n  • ~${l.lines} ${isHe ? 'שורות' : isEn ? 'lines' : 'سطراً'}`;
-      if (l.q) prompt += `\n  • ${l.q} ${isHe ? 'שאלות' : isEn ? 'questions' : 'أسئلة'}`;
-      if (l.pts) prompt += `\n  • ${l.pts} ${isHe ? 'נקודות' : isEn ? 'points' : 'درجة'}`;
-      prompt += `\n  • 📢 TTSMaker.com (≤3000 ${isHe ? 'תווים' : isEn ? 'chars' : 'حرف'})`;
-    });
-  }
-
-  if (notes) {
-    prompt += (isHe ? `\n\n📝 הערות: ` : isEn ? `\n\n📝 Notes: ` : `\n\n📝 ملاحظات: `) + notes;
-  }
-
-  // Design instructions
-  if (isHe) {
-    prompt += `\n\n📌 הנחיות עיצוב חובה:\n• שפה: עברית תקנית ומדויקת\n• כיוון: RTL – מימין לשמאל בכל הדף\n• גופן: David בלבד, גודל 14\n• כותרת ראשית: David Bold גודל 16\n• יישור: ימין\n• כותרת, שם המורה, כיתה, תאריך בראש הדף\n• חלוקה לחלקים ברורים עם הוראות\n• ניקוד בצד כל שאלה\n• לוח ניקוד מסכם בסוף\n\n📁 הפק שני קבצים:\nקובץ 1 – ${toolName} לתלמיד (student.docx): ללא תשובות וללא טקסטי שמיעה\nקובץ 2 – מחוון למורה (teacher_guide.docx): עמוד 1: טקסטי שמיעה | עמוד 2: מחוון בטבלה: | חלק | מס' שאלה | תשובה נכונה | ניקוד | מיומנות |`;
-  } else if (isEn) {
-    prompt += `\n\n📌 Mandatory formatting instructions:\n• Language: Correct formal English\n• Font: Arial or Times New Roman, size 12\n• Title: Bold, size 14\n• Align: left\n• Header: title, teacher name, grade, date\n• Clear sections with instructions\n• Points beside each question\n• Summary score table at end\n\n📁 Produce two Word files:\nFile 1 – Student ${toolName} (student.docx): no answers, no listening texts\nFile 2 – Teacher Guide (teacher_guide.docx): p.1: listening texts | p.2: answer key table: | Section | Q# | Answer | Points | Skill |`;
+  out.push('\n## مبنى الأداة (من الأسهل إلى الأصعب داخل كل قسم)');
+  if (structure === 'min') {
+    out.push(minPrompt(+total || 100));
+    if (listens.length && subjectLang === 'en' && minSpec().G >= 9) out.push('- يوجد نص استماعي: أضف قسم Spoken Reception بوزن 10% مأخوذ من Written Reception 1.');
+  } else if (structure === 'std') {
+    out.push(STD_PROMPT);
+    if (listens.length) out.push('- يوجد نص استماعي: يحلّ قسم «فهم المسموع» محل السؤالين 7 و10 (15 علامة)، ويُوضع في بداية الأداة، مع الحفاظ على المجموع.');
+    if (writes.length) out.push('- السؤال 11 حسب مهمة الكتابة المفصّلة أدناه (بـ 25 علامة في مبنى المنصة).');
+    if (total !== '100') out.push(`حافظ على النسب نفسها (40% / 35% / 25%) وعدّل العلامات لتصبح العلامة الكلية ${total} بالضبط.`);
+    else out.push('المجموع 100 بالضبط.');
   } else {
-    prompt += `\n\n📌 تعليمات التنسيق الإلزامية:\n• اللغة: العربية الفصحى الصحيحة\n• الاتجاه: RTL – من اليمين إلى اليسار في كل الصفحة\n• الخط: Traditional Arabic أو Simplified Arabic، حجم 14\n• العنوان الرئيسي: Bold حجم 16\n• المحاذاة: يميناً\n• اكتب في رأس الصفحة: العنوان، اسم المعلم، الصف، التاريخ\n• قسّم الأداة إلى أقسام واضحة مع تعليمات\n• اذكر الدرجة بجانب كل سؤال\n• أضف جدول درجات ختامياً\n\n📁 أنتج ملفَّين:\nملف 1 – ${toolName} للطالب (student.docx): بدون إجابات وبدون نصوص الاستماع\nملف 2 – دليل المعلم (teacher_guide.docx): صفحة 1: نصوص الاستماع | صفحة 2: جدول إجابات: | القسم | رقم السؤال | الإجابة الصحيحة | الدرجة | المهارة |`;
+    const rows = [...document.querySelectorAll('.section-row')].map((r) => ({ t: r.querySelector('.sec-topic').value.trim(), q: r.querySelector('.sec-q').value, p: r.querySelector('.sec-pts').value })).filter((r) => r.t || r.q || r.p);
+    rows.forEach((r, i) => out.push(`- القسم ${i + 1}: ${r.t || '(يحدده المحرك)'} – ${r.q || '?'} أسئلة، ${r.p || '?'} علامة`));
+    out.push(`- المجموع ${total} علامة. رتّب الأسئلة من الأسهل إلى الأصعب، ونوّع مستويات بلوم ومستويات الفهم، واذكر العلامة بجانب كل سؤال وبند.`);
   }
 
-  showResult(prompt);
+  if (reads.length) {
+    out.push('\n## نصوص الفهم القرائي');
+    reads.forEach((r, i) => {
+      out.push(`\nالنص ${i + 1}:`);
+      if (r.topic) out.push(`- الموضوع: ${r.topic}`);
+      if (r.genre) out.push(`- نوع النص: ${r.genre}`);
+      const lenTxt = r.words ? `${r.words} كلمة تقريبًا` : structure === 'min' ? 'حسب المهمة المقابلة في المبنى' : 'مناسب للصف والمدة';
+      out.push(`- الطول: ${lenTxt}، بأسطر مرقّمة (كل 5 أسطر)، وعنوان${r.genre && r.genre.includes('قصيدة') ? '، وأبيات مرقّمة' : ''}.`);
+      if (r.q) out.push(`- عدد الأسئلة: ${r.q}`);
+      if (r.pts) out.push(`- العلامات: ${r.pts}`);
+      if (r.src === 'book') out.push(`- النص اختاره المعلم وهو مرفق كصورة${r.img ? ` (${r.img})` : ''}: انسخه كما هو بدقة (مع ترقيم الأسطر) واذكر المصدر، وابنِ الأسئلة على هذا النص تحديدًا، أسئلة جديدة لا تكرّر أسئلة الكتاب.`);
+      else if (r.text) out.push(`- النص اختاره المعلم، فابنِ الأسئلة عليه تحديدًا واستعمله كما هو (صحّح فقط أخطاء النسخ الواضحة إن وُجدت):\n---\n${r.text}\n---`);
+      else out.push('- لم يُرفق نص: اكتب نصًا جديدًا وغير مألوف للطلاب، بمستوى لغوي مناسب، مبنيًا على ما دُرّس فقط.');
+    });
+    out.push('- أسئلة كل نص متدرّجة: استخراج مباشر (مع رقم السطر) ← فهم وتفسير ومعنى من السياق ← الفكرة المركزية والهدف ← استنتاج ← تقييم ورأي مع تعليل.');
+  }
+
+  const minHasListen = structure === 'min' && minSpec().rows.some((r) => /Spoken|הנשמע|المسموع/.test(r[0]));
+  const needScript = listens.length || minHasListen;
+  if (!listens.length && minHasListen) {
+    out.push('\n## نص الاستماع\n- المبنى يشمل فهم المسموع ولم يُرفق نص: اكتب نص استماع طبيعيًا (أو وحدتين قصيرتين: إعلان/رسالة + حوار) بلغة محكية واضحة، مبنيًا على ما دُرّس فقط.');
+  }
+  if (needScript && !listens.length) {
+    out.push(`- نص الاستماع لا يظهر في ملف الطالب؛ يُكتب كاملًا في الصفحة الأولى من دليل المعلم، مقسّمًا إلى مقاطع لا يتجاوز كل منها 3,000 حرف (لتحويله إلى MP3 عبر TTSMaker.com)، مع تعليمات: يُسمع النص مرتين. اكتب كل وحدة منفصلة تحت عنوان، وفي الحوار اسم المتحدث ثم نقطتين قبل كل جملة، واذكر جنس كل متحدث (لاختيار الصوت). سيُحوَّل النص إلى ملف MP3 بنمط الوزارة في استوديو الاستماع بالمنصة.
+- أسئلة الاستماع قصيرة وسهلة التصحيح (اختيار، صح/خطأ، كلمة أو رقم)، وتُرتَّب حسب ترتيب ورود المعلومات في النص.`);
+  }
+  if (listens.length) {
+    out.push('\n## نصوص الفهم الاستماعي');
+    listens.forEach((l, i) => {
+      out.push(`\nنص الاستماع ${i + 1}:`);
+      if (l.topic) out.push(`- الموضوع: ${l.topic}`);
+      if (l.genre) out.push(`- النوع: ${l.genre}`);
+      out.push(`- الطول: ${l.words || '150–250'} كلمة تقريبًا.`);
+      if (l.q) out.push(`- عدد الأسئلة: ${l.q}`);
+      if (l.pts) out.push(`- العلامات: ${l.pts}`);
+      if (l.text) out.push(`- نص الاستماع (استعمله كما هو):\n---\n${l.text}\n---`);
+      else out.push('- لم يُرفق نص: اكتب نص استماع طبيعيًا (لغة محكية واضحة، أسماء المتحدثين إن كان حوارًا)، مبنيًا على ما دُرّس فقط.');
+    });
+    out.push(`- نص الاستماع لا يظهر في ملف الطالب؛ يُكتب كاملًا في الصفحة الأولى من دليل المعلم، مقسّمًا إلى مقاطع لا يتجاوز كل منها 3,000 حرف (لتحويله إلى MP3 عبر TTSMaker.com)، مع تعليمات: يُسمع النص مرتين. اكتب كل وحدة منفصلة تحت عنوان، وفي الحوار اسم المتحدث ثم نقطتين قبل كل جملة، واذكر جنس كل متحدث (لاختيار الصوت). سيُحوَّل النص إلى ملف MP3 بنمط الوزارة في استوديو الاستماع بالمنصة.
+- أسئلة الاستماع قصيرة وسهلة التصحيح (اختيار، صح/خطأ، كلمة أو رقم)، وتُرتَّب حسب ترتيب ورود المعلومات في النص.`);
+  }
+
+  if (writes.length) {
+    out.push('\n## مهام الكتابة');
+    writes.forEach((w, i) => {
+      out.push(`\nالمهمة ${i + 1}: ${w.genre || 'نوع نص مما دُرّس'} – ${w.words || 'عدد كلمات مناسب للصف'} كلمة${w.pts ? `، ${w.pts} علامة` : ''}.`);
+      if (w.prompt) out.push(`- الموضوع/التوجيه: ${w.prompt}`);
+    });
+    out.push('- اكتب للطالب: الموقف (لمن يكتب ولماذا)، عدد الكلمات، و3–4 نقاط إرشادية، ومساحة كافية للكتابة.');
+  }
+
+  if (qts.length) out.push('\n## أنواع الأسئلة المفضلة\n' + qts.map((q) => `- ${q}`).join('\n'));
+
+  out.push(`\n## معايير عامة لأنواع الأسئلة
+- صح/خطأ: عبارات عن مضمون النص (وليست حرفية منه)، نصفها صحيح ونصفها خاطئ، ويذكر الطالب رقم السطر الدال؛ لا تستعمل "دائمًا" أو "أبدًا" كتلميح.
+- اختيار من متعدد: إجابة صحيحة واحدة، وبدائل خاطئة معقولة مبنية على فهم خاطئ شائع أو على كلمات من النص في غير موضعها؛ وزّع موقع الإجابة الصحيحة بشكل متوازن.
+- بنك الكلمات: فيه كلمات زائدة، وكل كلمة تُستعمل مرة واحدة.
+- أسئلة القواعد والمفردات في سياق مرتبط بموضوع الأداة، وليست جملًا معزولة.
+- كل بند يذكر علامته، والمطلوب واضح (كلمة، جملة، رقم سطر، تعليل...).`);
+  if (comp.includes('easy')) out.push('- سهولة التصحيح: معظم الأداة (خارج مهمة الكتابة) إجاباته حرف أو إشارة أو كلمة أو جملة قصيرة؛ استعمل جداول للتعبئة ودوائر حول الخيار و✓ في خانات.');
+  if (comp.includes('layout')) out.push('- التنسيق: النص بأسطر مرقّمة، وأسئلته تليه مباشرة (أو في الصفحة المقابلة)، ولا يُقسم سؤال بين صفحتين.');
+  const imgP = imgPrompt();
+  if (imgP) out.push(imgP);
+
+  out.push('\n## ملحق اللغة\n' + MODULES[subjectLang]);
+
+  out.push(`\n## المخرجات: ملفا Word (.docx)
+### الملف الأول: ${tool}_[الموضوع]_[الصف].docx (للطالب)
+- ${L.fmt}
+- النص المختلط (كلمات بلغة أخرى، أرقام، علامات ترقيم) يظهر بالترتيب الصحيح (علامات الاتجاه LRM/RLM عند الحاجة).
+- ${att.some((a) => a.id === 'hdr') ? 'أعلى الصفحة: صورة ترويسة المدرسة المرفقة، ثم إطار فيه' : 'أعلى الصفحة: إطار فيه'}: المادة، الصف، الوحدة، المدة، العلامة الكلية، التاريخ.
+- حقول الطالب: الاسم، الصف/الشعبة، العلامة النهائية.
+- تعليمات عامة قصيرة تتضمن ما يُسمح باستعماله.
+- عنوان لكل قسم، والعلامة بجانب كل سؤال وبند، وأسطر كافية للإجابة.
+- بدون إجابات وبدون نصوص الاستماع.
+- ترقيم الصفحات، وجدول علامات ختامي (القسم، العلامة القصوى، علامة الطالب)، وفي النهاية عبارة ختام وتمنيات بالتوفيق.`);
+  if (comp.includes('answerSheet')) out.push('- أضف ورقة إجابة منفصلة للجزء الموضوعي (✓/✗، أ/ب/ج/د، أرقام الأسطر).');
+  out.push(`### الملف الثاني: دليل_المعلم_[الموضوع]_[الصف].docx
+- نفس الترويسة مع شريط "دليل المعلم – مفتاح الإجابات".`);
+  if (needScript) out.push('- الصفحة الأولى: نصوص الاستماع كاملة، مقسّمة إلى مقاطع ≤ 3,000 حرف، مع عدد الأحرف لكل مقطع.');
+  if (comp.includes('key')) out.push('- لكل سؤال: مستوى بلوم، والإجابة النموذجية، وجدول توزيع العلامات: | القسم | رقم السؤال | الإجابة الصحيحة | العلامة | المهارة | إجابات بديلة مقبولة |. ملاحظة عامة عن قبول الصياغات البديلة وعن الخصم على الأخطاء اللغوية.');
+  else out.push('- الإجابة الصحيحة لكل سؤال وبند مع علامته.');
+  if (comp.includes('rubric') && (structure !== 'custom' || writes.length)) out.push('- روبريك تحليلي لمهمة الكتابة: جدول بالمعايير (المضمون، المبنى والتنظيم، اللغة) × 4 مستويات أداء، مع وصف كل مستوى وعلاماته، ونموذج إجابة قصير.');
+  if (comp.includes('spec')) out.push('- جدول المواصفات (السؤال، النوع، المهارة، مستوى بلوم، العلامة) وتوزيع العلامات حسب مستويات بلوم مع النسب.');
+  if (comp.includes('modelB')) out.push('\n## نموذج ب\nأنشئ أيضًا نموذجًا ثانيًا مكافئًا بنفس المبنى والنص (أو نص مكافئ)، بأسئلة وجمل مختلفة، مع مفتاحه.');
+  if (comp.includes('adapted')) out.push('\n## نسخة مكيّفة\nأنشئ ملفًا ثالثًا: نسخة مكيّفة لطلاب ذوي صعوبات بنفس المضمون والمهارات: خط أكبر (16)، تعليمات مبسطة ومقسّمة، بنوك كلمات، 3 بدائل بدل 4، ومهمة كتابة بنقاط إرشادية أكثر وعدد كلمات أقل.');
+
+  if (gv('notes')) out.push('\n## ملاحظات إضافية من المعلم\n' + gv('notes'));
+
+  out.push(`\n## قبل التسليم
+1. حلّ كل الأسئلة فعليًا وتأكد من صحة الإجابات، وأن لكل سؤال اختيار إجابة واحدة صحيحة، وأن المجموع ${total} والتوزيع صحيح.
+2. تأكد أن أرقام الأسطر المذكورة في الأسئلة والمفتاح تطابق ترقيم الأسطر في النص فعلًا.
+3. افتح الملفات بصريًا (حوّلها إلى صور) وتأكد من اتجاه النص واللغة الصحيحة، ووضوح الصور ومطابقتها لما تقصده الأسئلة، وعدم وجود صفحات فارغة.
+4. تأكد أن المفتاح يطابق الأداة بندًا بندًا${comp.includes('noreveal') ? '، وأن لا سؤال يكشف إجابة سؤال آخر' : ''}${needScript ? '، وأن كل مقطع استماع ≤ 3,000 حرف' : ''}.
+ثم سلّم الملفات، واكتب ملخصًا من سطرين عن توزيع الأسئلة، وقائمة قصيرة بالافتراضات التي اتخذتها.`);
+
+  const rem = att.map((a) => L3(a.l));
+  if (imgMode === 'own' || imgMode === 'mix') document.querySelectorAll('#img-gallery .img-card').forEach((c) => rem.push('🖼️ ' + c.getAttribute('data-name')));
+  reads.filter((r) => r.src === 'book').forEach((r) => rem.push(r.img ? '🖼️ ' + r.img : T[uiLang].rem_book_text));
+  showResult(out.join('\n'), rem.length ? T[uiLang].reminder + rem.join('، ') : '');
 }
 
 // ══════════════════════════════════════════
 //  GENERATE IMPROVE PROMPT
 // ══════════════════════════════════════════
 function generateImprove() {
-  const subject = gv('improve-subject');
-  const grade = gv('improve-grade');
-  const level = gv('improve-level');
-  const notes = gv('improve-notes');
-  const isHe = subjectLang === 'he';
-  const isEn = subjectLang === 'en';
-  const toolName = TOOL_TYPE_NAMES[uiLang === 'he' ? 'he' : uiLang === 'en' ? 'en' : 'ar'][toolType];
+  const sk = gv('improve-subject') || subjectLang;
+  const S = SLANGS[sk];
+  const tool = TOOL_NAMES[toolType];
+  const items = picked('im-check', IMPROVE);
+  const att = picked('ia-check', IMPROVE_ATT);
+  const out = [];
+  out.push(`أنت ${S.role} خبير في القياس والتقويم وفق تصنيف بلوم ومستويات الفهم القرائي، وخبير في إعداد ملفات Word احترافية.`);
+  const DEF = { quiz: 'الاختبار القصير', task: 'المهمة', worksheet: 'ورقة العمل', exam: 'الامتحان' };
+  out.push(`\n⚡ المهمة: حسِّن ووسِّع وكيِّف ${DEF[toolType]} ${['task', 'worksheet'].includes(toolType) ? 'المرفقة' : 'المرفق'}${gv('improve-notes') ? ' وفق الطلبات التالية' : ''}. لغة الأداة: ${S.target} (هذا الأمر مكتوب بالعربية للتوضيح فقط).`);
+  out.push(`\n## التفاصيل\n- المعلم/ة: ${teacherName}\n- المادة: ${S.subjAr}\n- الصف: ${gradeAr('improve-grade')}\n- المستوى/المسار: ${levelAr('improve-level')}`);
+  if (att.length) out.push('\n## مواد جديدة مرفقة مع الأداة\n' + att.map((a) => `- ${a.p}`).join('\n'));
+  if (items.length) out.push('\n## المطلوب تحسينه\n' + items.map((i, n) => `${n + 1}. ${i.p}`).join('\n'));
+  if (gv('improve-notes')) out.push('\n## طلبات محددة من المعلم\n' + gv('improve-notes'));
+  out.push(`\n## قواعد العمل
+- اعمل على الملف المرفق نفسه وبنفس صيغته (Word)، وحافظ على كل تعديلات المعلم فيه: الترويسة، الصور، النصوص والصياغات التي غيّرها.
+- إذا أُرفقت مواد جديدة (صور لوح، نصوص أو تمارين من الكتاب، قائمة مفردات)، اعتمد عليها وعدّل الأسئلة لتناسبها.
+- حافظ على المبنى (عدد الأسئلة والعلامات والنسب) ما لم يُطلب تغييره، وتأكد أن المجموع صحيح.
+- لا يوجد سؤال يكشف إجابة سؤال آخر، وبدائل الاختيار من متعدد معقولة، وأسئلة اللغة في سياق.
+- أرقام الأسطر في الأسئلة تطابق ترقيم النص، واتجاه النص صحيح، ولا صفحات فارغة.
+- حدّث دليل المعلم: مفتاح الإجابات، جدول المواصفات، روبريك الكتابة، ونصوص الاستماع (مقاطع ≤ 3,000 حرف).
+${MODULES[sk].split('\n').slice(1, 4).join('\n')}
 
-  let prompt = isHe
-    ? `אתה מומחה בהערכה ומדידה בשפה העברית.\n\n⚡ משימה: שפר, הרחב והתאם את ה${toolName} המצורף.\n\n📝 פרטים:\n• מקצוע: ${subject}\n• כיתה: ${grade || 'לא צוין'}\n• רמה: ${level || 'לא צוין'}`
-    : isEn
-    ? `You are an expert in language assessment.\n\n⚡ Task: Improve, expand, and adapt the attached ${toolName}.\n\nDetails:\n• Subject: ${subject}\n• Grade: ${grade || 'Not specified'}\n• Level: ${level || 'Not specified'}`
-    : `أنت خبير في التقييم والقياس في مادة اللغة.\n\n⚡ المهمة: حسِّن ووسِّع وكيِّف ال${toolName} المرفق.\n\n📝 التفاصيل:\n• المادة: ${subject}\n• الصف: ${grade || 'غير محدد'}\n• المستوى: ${level || 'غير محدد'}`;
+## قبل التسليم
+- حلّ الأسئلة المعدّلة وتأكد من صحة الإجابات، وافتح الملفات بصريًا للتحقق من التنسيق.
+- سلّم الملف المعدّل ودليل المعلم، واكتب قائمة قصيرة بما تغيّر.
 
-  if (notes) {
-    prompt += (isHe ? `\n\n🔧 בקשות שיפור:\n${notes}` : isEn ? `\n\n🔧 Improvement requests:\n${notes}` : `\n\n🔧 طلبات التحسين:\n${notes}`);
-  }
-
-  prompt += isHe
-    ? `\n\n📌 קריטריונים לשיפור:\n• ניסוח שאלות ברור ומדויק בעברית תקנית\n• מגוון סוגי שאלות\n• חלוקת ניקוד מאוזנת\n• הוראות ברורות בכל חלק\n• שאלות חשיבה ביקורתית\n\n📌 הנחיות עיצוב:\n• שפה: עברית תקנית | RTL | גופן David 14 | יישור ימין\n\n📁 שני קבצי Word:\nקובץ 1 – student.docx | קובץ 2 – teacher_guide.docx עם מחוון בטבלה\n\n📎 צרף את הכלי הקיים:`
-    : isEn
-    ? `\n\n📌 Improvement criteria:\n• Clear and precise question phrasing\n• Variety of question types\n• Balanced point distribution\n• Clear instructions in each section\n• Critical thinking questions\n\n📁 Two Word files:\nFile 1 – student.docx | File 2 – teacher_guide.docx with answer table\n\n📎 Attach the existing tool:`
-    : `\n\n📌 معايير التحسين:\n• صياغة واضحة ودقيقة\n• تنوع في أنواع الأسئلة\n• توزيع درجات متوازن\n• تعليمات واضحة في كل قسم\n• أسئلة تفكير ناقد\n\n📌 تعليمات التنسيق:\n• اللغة: العربية الفصحى | RTL | Traditional Arabic 14 | محاذاة يمين\n\n📁 ملفَّان:\nملف 1 – student.docx | ملف 2 – teacher_guide.docx مع جدول إجابات\n\n📎 أرفق الأداة الموجودة:`;
-
-  showResult(prompt);
+📎 الأداة المرفقة:`);
+  const extra = att.length ? '، ' + att.map((a) => L3(a.l)).join('، ') : '';
+  showResult(out.join('\n'), T[uiLang].reminder_improve + extra + '.');
 }
 
 // ══════════════════════════════════════════
 //  RESULT / COPY
 // ══════════════════════════════════════════
-function showResult(prompt) {
+function showResult(prompt, reminder) {
   const box = document.getElementById('result-box');
   document.getElementById('result-prompt').textContent = prompt;
-  document.querySelector('.result-header span').textContent = T[uiLang].result_ready;
+  const r = document.getElementById('reminder');
+  r.textContent = reminder || ''; r.style.display = reminder ? 'block' : 'none';
+  document.getElementById('result-ready').textContent = T[uiLang].result_ready;
   document.querySelector('.copy-btn').textContent = T[uiLang].copy_btn;
   box.style.display = 'block';
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-
 function copyPrompt() {
   const text = document.getElementById('result-prompt').textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showCopySuccess()).catch(() => fallbackCopy(text));
-  } else { fallbackCopy(text); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(showCopySuccess).catch(() => fallbackCopy(text));
+  else fallbackCopy(text);
 }
-
 function fallbackCopy(text) {
   const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
-  document.body.appendChild(ta);
-  ta.focus(); ta.select();
-  try { document.execCommand('copy'); showCopySuccess(); } catch(e) { alert('Please copy manually (Ctrl+C)'); }
+  ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); showCopySuccess(); } catch (e) { alert('Please copy manually (Ctrl+C)'); }
   document.body.removeChild(ta);
 }
-
 function showCopySuccess() {
   const btn = document.querySelector('.copy-btn');
   btn.textContent = T[uiLang].copy_success;
-  setTimeout(() => btn.textContent = T[uiLang].copy_btn, 2000);
+  setTimeout(() => { btn.textContent = T[uiLang].copy_btn; }, 2000);
 }
 
 // ══════════════════════════════════════════
 //  INIT
 // ══════════════════════════════════════════
-(function init() {
-  setUILang('ar');
-})();
+document.getElementById('teacher-name-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') startPlatform(); });
+setUILang('ar');
 </script>
 </body>
 </html>
