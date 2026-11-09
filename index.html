@@ -650,6 +650,15 @@
   .std-table td.l { text-align: start; }
   .min-dir-ltr { direction:ltr; }
   #panel-audio { display: none; }
+  .dropzone { display:block; border:2.5px dashed var(--blue-light, #4a7fc1); border-radius:var(--radius); background:var(--blue-pale, #eef4fb); padding:26px 16px; text-align:center; cursor:pointer; transition:all .2s; }
+  .dropzone:hover, .dropzone.over { background:#dde9f7; border-color:var(--blue); }
+  .dropzone .big { font-size:34px; display:block; margin-bottom:6px; }
+  .dropzone .t1 { font-weight:700; color:var(--blue); font-size:15px; }
+  .dropzone .t2 { font-size:12px; color:var(--text-muted); margin-top:4px; }
+  .drop-list { margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+  .drop-item { display:flex; align-items:center; gap:10px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 12px; font-size:13px; }
+  .drop-item img { height:40px; border-radius:4px; }
+  .drop-item a { color:var(--gold); font-weight:700; cursor:pointer; margin-inline-start:auto; text-decoration:none; }
   .clip { margin-top:10px; }
   .clip-btns { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
   .clip-btns .btn-add { padding:6px 12px; font-size:12px; }
@@ -810,6 +819,21 @@
             <label><span data-t="excluded_label">ما لم يُدرَّس أو غير مطلوب</span> <span style="font-weight:400; color:var(--text-muted)" data-t="optional_short">(اختياري)</span></label>
             <textarea id="excluded" style="min-height:70px"></textarea>
           </div>
+        </div>
+      </div>
+
+      <!-- MY TEXTS (upload) -->
+      <div class="panel">
+        <div class="panel-header" data-t="drop_header">📄 نص من اختيارك (Word / صورة / نص)</div>
+        <div class="panel-body">
+          <div class="hint" data-t="drop_hint">💡 اخترتِ نصًا وتريدين بناء الامتحان عليه؟ ارفعيه هنا: ملف Word، أو صورة لصفحة من الكتاب، أو ملف نص. كل ملف يصبح نصًا قرائيًا في الامتحان والأسئلة تُبنى عليه. من Word يُستخرج النص تلقائيًا؛ ومن الصورة يمكنك استخراج النص أو إرفاق الصورة نفسها مع الأمر.</div>
+          <label class="dropzone" id="dropzone">
+            <span class="big">📤</span>
+            <div class="t1" data-t="drop_t1">اسحبي الملفات إلى هنا أو اضغطي للاختيار</div>
+            <div class="t2" data-t="drop_t2">Word (.docx) · صورة (JPG / PNG) · نص (.txt) – يمكن اختيار عدة ملفات</div>
+            <input type="file" id="drop-input" accept=".docx,.doc,.txt,image/*,.pdf" multiple style="display:none" onchange="dropFiles(this.files); this.value=''">
+          </label>
+          <div class="drop-list" id="drop-list"></div>
         </div>
       </div>
 
@@ -1097,6 +1121,12 @@ const T = {
     greeting: (n) => `مرحباً، <span>${n}</span>! 👋 ماذا تريد أن تفعل اليوم؟`,
     footer: 'ومضات ذكية · نسخة اللغات',
     std_cols: ['السؤال', 'النوع', 'بلوم', 'العلامة'],
+    drop_header: '📄 نص من اختيارك (Word / صورة / نص)',
+    drop_hint: '💡 اخترتِ نصًا وتريدين بناء الامتحان عليه؟ ارفعيه هنا: ملف Word، أو صورة لصفحة من الكتاب، أو ملف نص. كل ملف يصبح نصًا قرائيًا في الامتحان والأسئلة تُبنى عليه. من Word يُستخرج النص تلقائيًا؛ ومن الصورة يمكنك استخراج النص أو إرفاق الصورة نفسها مع الأمر.',
+    drop_t1: 'اسحبي الملفات إلى هنا أو اضغطي للاختيار', drop_t2: 'Word (.docx) · صورة (JPG / PNG) · نص (.txt) – يمكن اختيار عدة ملفات',
+    drop_to: 'النص القرائي', drop_goto: 'عرض وتعديل ↓',
+    up_doc: '❌ ملف Word قديم (.doc): افتحيه في Word واحفظيه بصيغة .docx ثم ارفعيه.',
+    au_upload_text: '📄 رفع النص (Word / نص)',
     mode_audio: 'استوديو الاستماع (MP3)', mode_audio_desc: 'ملف استماع بنمط امتحانات الوزارة: تعليمات، وقت للقراءة، سماع مرتين',
     au_header: '🎧 استوديو الاستماع – إنشاء ملف MP3',
     au_hint: '💡 ثلاث خطوات: (1) الصقي نص كل وحدة استماع من دليل المعلم. (2) لكل وحدة: سجّلي بصوتك (أو بصوت زميل/ة) مباشرة هنا، أو انسخي النص إلى TTSMaker وارفعي الملف الناتج. (3) اضغطي «أنشئ ملف MP3» – المنصة تبني التسجيل كاملًا بنمط امتحانات الوزارة: تعليمات، وقت لقراءة الأسئلة، إشارة صوتية، سماع النص مرتين، ووقت للإجابة. عند التسجيل لا تقرئي أسماء المتحدثين في الحوار. للحوار بصوتين في TTSMaker: حوّلي جمل كل متحدث بصوت مختلف، سمّي الملفات بالترتيب (01، 02، 03...) وارفعيها معًا للوحدة نفسها.',
@@ -1196,6 +1226,12 @@ const T = {
     greeting: (n) => `ברוכים הבאים, <span>${n}</span>! 👋 מה תרצו לעשות היום?`,
     footer: 'הבזקים חכמים · גרסת השפות',
     std_cols: ['שאלה', 'סוג', 'בלום', 'ניקוד'],
+    drop_header: '📄 טקסט לבחירתכם (Word / תמונה / טקסט)',
+    drop_hint: '💡 בחרתם טקסט ורוצים לבנות עליו את המבחן? העלו אותו כאן: קובץ Word, תמונה של עמוד מהספר או קובץ טקסט. כל קובץ הופך לקטע קריאה במבחן.',
+    drop_t1: 'גררו קבצים לכאן או לחצו לבחירה', drop_t2: 'Word (.docx) · תמונה (JPG / PNG) · טקסט (.txt) – אפשר כמה קבצים',
+    drop_to: 'קטע קריאה', drop_goto: 'צפייה ועריכה ↓',
+    up_doc: '❌ קובץ Word ישן (.doc): שמרו אותו כ-.docx והעלו שוב.',
+    au_upload_text: '📄 העלאת טקסט (Word / טקסט)',
     mode_audio: 'אולפן שמיעה (MP3)', mode_audio_desc: 'קובץ שמיעה בסגנון מבחני המשרד: הוראות, זמן קריאה, השמעה פעמיים',
     au_header: '🎧 אולפן הבנת הנשמע – יצירת קובץ MP3',
     au_hint: '💡 שלושה שלבים: (1) הדביקו את טקסט השמיעה מהמדריך למורה. (2) לכל יחידה: הקליטו בקולכם כאן, או העתיקו ל-TTSMaker והעלו את הקובץ. (3) לחצו "צרו קובץ MP3" – ההקלטה נבנית בסגנון מבחני המשרד: הוראות, זמן לקריאת השאלות, צפצוף, השמעה פעמיים וזמן לתשובה. בהקלטה אל תקראו את שמות הדוברים.',
@@ -1295,6 +1331,12 @@ const T = {
     greeting: (n) => `Welcome, <span>${n}</span>! 👋 What would you like to do today?`,
     footer: 'Smart Flashes · Languages edition',
     std_cols: ['Q', 'Type', 'Bloom', 'Points'],
+    drop_header: '📄 Your own text (Word / image / text)',
+    drop_hint: '💡 Chose a text and want the exam built on it? Upload it here: a Word file, a photo of a book page, or a text file. Each file becomes a reading text in the exam.',
+    drop_t1: 'Drag files here or click to choose', drop_t2: 'Word (.docx) · image (JPG / PNG) · text (.txt) – several files allowed',
+    drop_to: 'Reading text', drop_goto: 'View & edit ↓',
+    up_doc: '❌ Old Word file (.doc): save it as .docx and upload again.',
+    au_upload_text: '📄 Upload text (Word / text)',
     mode_audio: 'Listening studio (MP3)', mode_audio_desc: 'Ministry-style listening file: instructions, reading time, played twice',
     au_header: '🎧 Listening studio – create an MP3',
     au_hint: '💡 Three steps: (1) Paste each listening script from the teacher guide. (2) For each unit, record your voice here, or copy the text to TTSMaker and upload the file. (3) Click "Create MP3" – the full recording is built Ministry-style: instructions, time to read the questions, a beep, the text played twice, and answering time. Do not read speaker names aloud.',
@@ -1928,6 +1970,7 @@ function startPlatform() {
   renderAll();
   setStructure(toolType === 'exam' ? 'min' : 'custom');
   if (!document.querySelector('#read-texts-container > div')) addReadText();
+  initDropzone();
 }
 function switchMode(mode) {
   currentMode = mode;
@@ -2101,7 +2144,7 @@ function setStatus(box, key, cls) {
 function uploadRow(kind) {
   return `<div class="upload-row">
       <label class="btn-add" style="cursor:pointer"><span data-bt="up_btn">${esc(T[uiLang].up_btn)}</span>
-        <input type="file" accept=".docx,.txt,image/*,.pdf" style="display:none" onchange="handleUpload(this, '${kind}')"></label>
+        <input type="file" accept=".docx,.doc,.txt,image/*,.pdf" style="display:none" onchange="handleUpload(this, '${kind}')"></label>
       <button type="button" class="btn-add up-ocr" style="display:none" onclick="runOCR(this)" data-bt="up_ocr">${esc(T[uiLang].up_ocr)}</button>
       <img class="upload-thumb" alt="">
       <span class="upload-status"></span>
@@ -2110,7 +2153,18 @@ function uploadRow(kind) {
 async function handleUpload(input, kind) {
   const file = input.files && input.files[0];
   if (!file) return;
-  const box = input.closest('.text-box');
+  await processFile(input.closest('.text-box'), file);
+  input.value = '';
+}
+async function readTextFile(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.docx')) {
+    await loadLib('mammoth');
+    return (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value;
+  }
+  return file.text();
+}
+async function processFile(box, file) {
   const ta = box.querySelector('textarea');
   const src = box.querySelector('.rt-src');
   const thumb = box.querySelector('.upload-thumb');
@@ -2119,7 +2173,8 @@ async function handleUpload(input, kind) {
   box.removeAttribute('data-imgname');
   const name = file.name.toLowerCase();
   try {
-    if (name.endsWith('.pdf')) { setStatus(box, 'up_pdf', 'err'); return; }
+    if (name.endsWith('.pdf')) { setStatus(box, 'up_pdf', 'err'); return false; }
+    if (name.endsWith('.doc')) { setStatus(box, 'up_doc', 'err'); return false; }
     if (file.type.startsWith('image/')) {
       box._image = file;
       box.setAttribute('data-imgname', file.name);
@@ -2127,27 +2182,48 @@ async function handleUpload(input, kind) {
       ocrBtn.style.display = 'inline-block';
       if (src) src.value = 'book';
       setStatus(box, 'up_img_ok', 'ok');
-      return;
+      return true;
     }
     setStatus(box, 'up_loading');
-    let text = '';
-    if (name.endsWith('.docx')) {
-      await loadLib('mammoth');
-      const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
-      text = r.value;
-    } else {
-      text = await file.text();
-    }
+    let text = await readTextFile(file);
     text = text.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
     if (!text) throw new Error('empty');
     ta.value = text;
     if (src) src.value = 'paste';
     setStatus(box, 'up_docx_ok', 'ok');
+    return true;
   } catch (e) {
     console.warn(e);
     setStatus(box, 'up_err', 'err');
+    return false;
   }
-  input.value = '';
+}
+
+// big drop zone: each file → its own reading-text box
+async function dropFiles(files) {
+  const list = document.getElementById('drop-list');
+  for (const file of [...files]) {
+    // reuse an empty reading box if there is one
+    let box = [...document.querySelectorAll('#read-texts-container > .text-box')].find((b) => !b.querySelector('.rt-text').value.trim() && !b.getAttribute('data-imgname'));
+    if (!box) { addReadText(); box = document.querySelector('#read-texts-container > .text-box:last-child'); }
+    const idx = [...document.querySelectorAll('#read-texts-container > .text-box')].indexOf(box) + 1;
+    const ok = await processFile(box, file);
+    const st = box.querySelector('.upload-status');
+    const item = document.createElement('div');
+    item.className = 'drop-item';
+    const isImg = file.type.startsWith('image/');
+    item.innerHTML = `${isImg ? `<img src="${URL.createObjectURL(file)}" alt="">` : '<span style="font-size:22px">📄</span>'}
+      <div><b>${esc(file.name)}</b> → <span data-bt="drop_to">${esc(T[uiLang].drop_to)}</span> ${idx}<br><span class="upload-status ${ok ? 'ok' : 'err'}">${esc(st.textContent)}</span></div>
+      <a onclick="document.getElementById('${box.id}').scrollIntoView({behavior:'smooth', block:'center'})" data-bt="drop_goto">${esc(T[uiLang].drop_goto)}</a>`;
+    list.appendChild(item);
+  }
+}
+function initDropzone() {
+  const dz = document.getElementById('dropzone');
+  if (!dz || dz._init) return; dz._init = true;
+  ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files.length) dropFiles(e.dataTransfer.files); });
 }
 async function runOCR(btn) {
   const box = btn.closest('.text-box');
@@ -2244,6 +2320,7 @@ function renderStudio() {
       <label>${esc(t.au_title)}</label>
       <input type="text" value="${esc(u.title)}" dir="${dir}" oninput="AUDIO.units[${i}].title=this.value" style="width:100%; margin-bottom:8px" placeholder="${esc(t.au_title_ph)}">
       <label>${esc(t.au_script)} <span class="field-note au-count" style="display:inline">${countTxt(len)}</span></label>
+      <label class="btn-add" style="cursor:pointer; padding:5px 12px; font-size:12px; margin-bottom:6px; display:inline-block">${esc(t.au_upload_text)}<input type="file" accept=".docx,.txt" style="display:none" onchange="studioText(${i}, this)"></label>
       <textarea dir="${dir}" style="min-height:90px" placeholder="${esc(t.au_script_ph)}" oninput="AUDIO.units[${i}].script=this.value; this.parentNode.querySelector('.au-count').textContent=countTxt(stripSpeakers(this.value).length)">${esc(u.script)}</textarea>
       ${clipWidget(u.id, u.script)}
     </div>`;
@@ -2263,6 +2340,12 @@ function renderStudio() {
   }
 }
 
+async function studioText(i, input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  try { AUDIO.units[i].script = (await readTextFile(f)).replace(/\r/g, '').trim(); } catch (e) { alert(T[uiLang].up_err); }
+  renderStudio();
+}
 function copyClipText(key) {
   const u = AUDIO.units.find((x) => x.id === key);
   const text = u ? stripSpeakers(u.script) : (AUDIO.annText || {})[key] || '';
