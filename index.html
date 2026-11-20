@@ -646,6 +646,21 @@
   .upload-status.ok { color: var(--success); font-weight:600; }
   .upload-status.err { color: #dc2626; font-weight:600; }
   .upload-thumb { max-height:70px; max-width:110px; border-radius:6px; border:1px solid var(--border); display:none; }
+  .bal-box { margin-top: 20px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; background: var(--bg-card); }
+  .bal-title { font-weight: 700; font-size: 14px; color: var(--blue); margin-bottom: 10px; }
+  .bal-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; }
+  .bal-grid input[type="number"] { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; background: #fff; }
+  .bal-grid input[type="number"]:disabled { background: #f5f5f5; color: var(--text-muted); }
+  .bal-grid input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .bal-bar { display: flex; height: 30px; border-radius: 8px; overflow: hidden; margin: 8px 0 6px; font-size: 12px; font-weight: 700; }
+  .bal-bar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; transition: width 0.2s; }
+  .bal-low { background: var(--blue-pale); color: var(--blue); }
+  .bal-high { background: var(--gold-pale); color: #6b4c00; }
+  .bal-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .bal-legend b { color: var(--text); }
+  .bal-reset { background: none; border: 1px dashed var(--blue-light); color: var(--blue); border-radius: 14px; padding: 2px 10px; font-size: 12px; cursor: pointer; font-family: var(--font-main); }
+  .bal-warn { font-size: 12px; color: #9a3412; margin-top: 6px; }
+  @media (max-width: 640px) { .bal-grid, .bal-legend { grid-template-columns: 1fr; } }
   .min-badge { display:inline-block; background:var(--gold); color:#1a1a1a; border-radius:20px; padding:2px 10px; font-size:11px; font-weight:700; margin-inline-start:6px; }
   .std-table td.l { text-align: start; }
   .min-dir-ltr { direction:ltr; }
@@ -784,12 +799,12 @@
         <div class="panel-header" data-t="panel_details">📋 تفاصيل الأداة</div>
         <div class="panel-body">
           <div class="form-row">
-            <div class="form-group" style="margin-bottom:0"><label data-t="grade_label">الصف</label><select id="grade" onchange="renderMin()"></select></div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="grade_label">الصف</label><select id="grade" onchange="renderMin(); renderBalance()"></select></div>
             <div class="form-group" style="margin-bottom:0"><label data-t="level_label">المستوى / المسار</label><select id="level" onchange="renderMin()"></select></div>
           </div>
           <div class="form-row" style="margin-top:16px; margin-bottom:0">
-            <div class="form-group" style="margin-bottom:0"><label data-t="duration_label">مدة الأداة</label><select id="duration"></select></div>
-            <div class="form-group" style="margin-bottom:0"><label data-t="total_label">العلامة الكلية</label><select id="total-mark"><option>100</option><option>50</option><option>40</option><option>30</option><option>20</option></select></div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="duration_label">مدة الأداة</label><select id="duration" onchange="renderBalance()"></select></div>
+            <div class="form-group" style="margin-bottom:0"><label data-t="total_label">العلامة الكلية</label><select id="total-mark" onchange="renderBalance()"><option>100</option><option>50</option><option>40</option><option>30</option><option>20</option></select></div>
           </div>
           <div class="form-group" style="margin-top:16px; margin-bottom:0">
             <label data-t="unit_label">الوحدة / الموضوع العام</label>
@@ -842,6 +857,7 @@
         <div class="panel-header" data-t="attach_header">📎 المرفقات التي سترفقها مع الأمر</div>
         <div class="panel-body">
           <div class="hint" data-t="attach_hint">💡 صوّر اللوح وصفحات الكتاب بإضاءة جيدة ومن الأمام، وارفع فقط ما يخص هذه الأداة. صورة لدرس آخر قد تُدخل أسئلة لم تقصدها. المنصة تذكّرك في النهاية بما عليك إرفاقه.</div>
+          <div style="margin-bottom:12px"><button type="button" class="btn-add" onclick="downloadLogo()" data-t="logo_btn">⬇️ تنزيل شعار المنصة (لإرفاقه مع الأمر)</button></div>
           <div class="checkbox-grid" id="attach-grid"></div>
         </div>
       </div>
@@ -882,12 +898,43 @@
             </div>
           </div>
 
+          <!-- QUESTION COUNT & THINKING-LEVEL BALANCE -->
+          <div class="bal-box">
+            <div class="bal-title" data-t="bal_title">⚖️ عدد الأسئلة وتوزيع العلامات على مستويات التفكير</div>
+            <div class="bal-grid">
+              <div>
+                <label style="font-size:13px; font-weight:600" data-t="bal_q_label">عدد الأسئلة</label>
+                <input type="number" id="q-count" min="3" max="60" oninput="qTouched = true; renderBalance()" />
+                <div class="field-note" id="q-note"></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+                  <label style="font-size:13px; font-weight:600" for="low-pct"><span data-t="bal_low_label">نسبة علامات المهارات الدنيا</span>: <span id="low-pct-val">60</span>%</label>
+                  <button type="button" class="bal-reset" onclick="resetBalance()" data-t="bal_reset">↺ المقترح 60/40</button>
+                </div>
+                <input type="range" id="low-pct" min="30" max="90" step="5" value="60" oninput="lowPct = +this.value; renderBalance()" />
+                <div class="bal-bar"><div class="bal-low" id="bal-low"></div><div class="bal-high" id="bal-high"></div></div>
+                <div id="bal-warn" class="bal-warn" style="display:none"></div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px">
+              <label style="font-size:13px; font-weight:600" for="exp-pct" data-t="bal_exp_label">نسبة الأسئلة الصريحة المباشرة من علامات فهم المقروء (%)</label>
+              <input type="number" id="exp-pct" min="0" max="60" step="5" value="35" style="width:80px; padding:6px 8px; border:1.5px solid var(--border); border-radius:var(--radius-sm)" oninput="explicitPct = Math.max(0, Math.min(60, +this.value || 0))" />
+              <span class="field-note" style="margin:0" data-t="bal_exp_note">علامات «في متناول الطالب» في بداية أسئلة كل نص. المقترح: 30–40%.</span>
+            </div>
+            <div class="bal-legend" style="margin-top:8px">
+              <div><b data-t="bal_low_name">المهارات الدنيا</b> – <span data-t="bal_low_desc">استخراج مباشر وتذكّر، فهم ومعنى من السياق، تطبيق مباشر لقاعدة لغوية</span></div>
+              <div><b data-t="bal_high_name">المهارات العليا</b> – <span data-t="bal_high_desc">استنتاج وربط، تحليل ومقارنة، تقييم ورأي معلَّل، إنتاج كتابي وإبداع</span></div>
+            </div>
+          </div>
+
           <!-- READING TEXTS -->
           <div class="block-sep">
             <div class="block-head">
               <label data-t="reading_label">📄 نصوص الفهم القرائي</label>
               <button class="btn-add" onclick="addReadText()" data-t="add_reading">+ إضافة نص قرائي</button>
             </div>
+            <div class="field-note" id="read-len-note" style="margin:-6px 0 10px; font-weight:600; color:var(--blue)"></div>
             <div class="hint" data-t="reading_hint">💡 الصق نصًا من اختيارك، أو اختر «مرفق كصورة من الكتاب» وارفع صورة الصفحة، أو اترك الحقل فارغًا ليكتب المحرك نصًا جديدًا مبنيًا على ما دُرّس فقط. الأسطر تُرقَّم تلقائيًا.</div>
             <div id="read-texts-container"></div>
           </div>
@@ -1053,6 +1100,9 @@ let uiLang = 'ar';
 let subjectLang = 'he';   // the language being assessed (= language of the tool)
 let toolType = 'exam';
 let structure = 'min';
+let lowPct = 60;        // % of points for lower-order skills (suggested 60)
+let qTouched = false;   // teacher typed a question count
+let explicitPct = 35;   // % of reading points for explicit/direct questions
 
 // ══════════════════════════════════════════
 //  TRANSLATIONS (interface)
@@ -1115,6 +1165,21 @@ const T = {
     improve_notes_placeholder: 'مثال: استبدل النص بنص من الكتاب المرفق، أضف سؤالين عن أدوات الربط، اجعل مهمة الكتابة رسالة رسمية...',
     improve_btn: '✨ أنشئ أمر التحسين ←',
     result_ready: '✅ الأمر جاهز! انسخه والصقه في Claude أو ChatGPT', copy_btn: '📋 انسخ الأمر', copy_success: '✅ تم النسخ!',
+    logo_btn: '⬇️ تنزيل شعار المنصة (لإرفاقه مع الأمر)',
+    bal_title: '⚖️ عدد الأسئلة وتوزيع العلامات على مستويات التفكير',
+    bal_q_label: 'عدد الأسئلة', bal_low_label: 'نسبة علامات المهارات الدنيا', bal_reset: '↺ المقترح 60/40',
+    bal_low_name: 'المهارات الدنيا', bal_low_desc: 'استخراج مباشر وتذكّر، فهم ومعنى من السياق، تطبيق مباشر لقاعدة لغوية',
+    bal_high_name: 'المهارات العليا', bal_high_desc: 'استنتاج وربط، تحليل ومقارنة، تقييم ورأي معلَّل، إنتاج كتابي وإبداع',
+    bal_low_short: 'دنيا', bal_high_short: 'عليا', bal_marks: 'علامة',
+    q_note_std: 'ثابت في مبنى المنصة (11). لتغييره اختر «مبنى مخصص».',
+    q_note_min: 'المقترح حسب مدة الأداة (امتحانات الوزارة: نحو 30 سؤالًا في 90 دقيقة).',
+    q_note_custom_sum: 'محسوب من مجموع أسئلة الأقسام أعلاه.',
+    q_note_free: 'المقترح حسب مدة الأداة. يمكنك تغييره.',
+    q_warn_many: '⚠️ عدد كبير نسبيًا لمدة {d} دقيقة.',
+    bal_warn_low: '⚠️ نسبة عالية للمهارات الدنيا – مناسبة لاختبار قصير أو مستوى داعم، وأقل لامتحان نهاية وحدة.',
+    bal_warn_high: '⚠️ نسبة عالية للمهارات العليا – تأكد أنها تناسب مستوى الصف وأن الطلاب تدرّبوا على هذا النوع من الأسئلة.',
+    bal_exp_label: 'نسبة الأسئلة الصريحة المباشرة من علامات فهم المقروء (%)', bal_exp_note: 'علامات «في متناول الطالب» في بداية أسئلة كل نص. المقترح: 30–40%.',
+    len_note: '📏 المقترح حسب تعليمات الوزارة لهذا الصف: نحو {w} كلمة لكل نص{pg}، ونحو {q} سؤالًا وبندًا لكل نص. هذه الأرقام تُستعمل في الأمر إذا تركت الحقول فارغة.', len_pages: ' (صفحتان إلى ثلاث)',
     reminder: '📎 لا تنسَ أن ترفق مع الأمر: ', reminder_improve: '📎 لا تنسَ أن ترفق مع الأمر آخر نسخة من الأداة (ملف Word)',
     rem_book_text: 'صورة صفحة النص من الكتاب',
     need_topics: 'الرجاء كتابة المهارات والمواضيع التي دُرّست أولًا.',
@@ -1220,6 +1285,21 @@ const T = {
     improve_notes_placeholder: 'לדוגמה: החליפו את הקטע בקטע מהספר המצורף...',
     improve_btn: '✨ צרו פקודה לשיפור ←',
     result_ready: '✅ הפקודה מוכנה! העתיקו אותה ל-Claude או ChatGPT', copy_btn: '📋 העתיקו את הפקודה', copy_success: '✅ הועתק!',
+    logo_btn: '⬇️ הורדת לוגו הפלטפורמה (לצירוף לפקודה)',
+    bal_title: '⚖️ מספר שאלות וחלוקת ניקוד לפי רמות חשיבה',
+    bal_q_label: 'מספר שאלות', bal_low_label: 'אחוז ניקוד לחשיבה מסדר נמוך', bal_reset: '↺ מומלץ 60/40',
+    bal_low_name: 'חשיבה מסדר נמוך', bal_low_desc: 'איתור מידע וזכירה, הבנה ומשמעות מההקשר, יישום ישיר של כלל לשוני',
+    bal_high_name: 'חשיבה מסדר גבוה', bal_high_desc: 'הסקה וקישור, ניתוח והשוואה, הערכה ודעה מנומקת, הבעה בכתב ויצירה',
+    bal_low_short: 'נמוך', bal_high_short: 'גבוה', bal_marks: 'נק\'',
+    q_note_std: 'קבוע במבנה הפלטפורמה (11). לשינוי בחרו «מבנה מותאם».',
+    q_note_min: 'מומלץ לפי משך הכלי (מבחני המשרד: כ-30 שאלות ב-90 דקות).',
+    q_note_custom_sum: 'מחושב מסכום השאלות בפרקים למעלה.',
+    q_note_free: 'מומלץ לפי משך הכלי. אפשר לשנות.',
+    q_warn_many: '⚠️ מספר גבוה יחסית ל-{d} דקות.',
+    bal_warn_low: '⚠️ אחוז גבוה לחשיבה מסדר נמוך – מתאים לבוחן קצר או לרמה תומכת, פחות למבחן סוף יחידה.',
+    bal_warn_high: '⚠️ אחוז גבוה לחשיבה מסדר גבוה – ודאו שהוא מתאים לרמת הכיתה ושהתלמידים תרגלו שאלות כאלה.',
+    bal_exp_label: 'אחוז שאלות איתור מידע גלוי מניקוד הבנת הנקרא (%)', bal_exp_note: 'נקודות «בהישג יד» בתחילת השאלות על כל טקסט. מומלץ: 30–40%.',
+    len_note: '📏 מומלץ לפי הנחיות המשרד לכיתה זו: כ-{w} מילים לטקסט{pg}, וכ-{q} שאלות וסעיפים לכל טקסט. המספרים משמשים בפקודה אם השדות נשארים ריקים.', len_pages: ' (שניים עד שלושה עמודים)',
     reminder: '📎 אל תשכחו לצרף לפקודה: ', reminder_improve: '📎 אל תשכחו לצרף את הגרסה האחרונה של הכלי (קובץ Word)',
     rem_book_text: 'צילום עמוד הקטע מהספר',
     need_topics: 'נא לכתוב קודם את המיומנויות והנושאים שנלמדו.',
@@ -1325,6 +1405,21 @@ const T = {
     improve_notes_placeholder: 'e.g. Replace the passage with the attached book text...',
     improve_btn: '✨ Generate Improvement Prompt →',
     result_ready: '✅ Prompt ready! Copy and paste it into Claude or ChatGPT', copy_btn: '📋 Copy Prompt', copy_success: '✅ Copied!',
+    logo_btn: '⬇️ Download the platform logo (to attach to the prompt)',
+    bal_title: '⚖️ Number of questions & points by thinking level',
+    bal_q_label: 'Number of questions', bal_low_label: 'Points for lower-order skills', bal_reset: '↺ Suggested 60/40',
+    bal_low_name: 'Lower-order skills', bal_low_desc: 'Locating & recalling information, understanding & meaning from context, direct application of a language rule',
+    bal_high_name: 'Higher-order skills', bal_high_desc: 'Inference & linking ideas, analysis & comparison, evaluation & justified opinion, writing & creating',
+    bal_low_short: 'Lower', bal_high_short: 'Higher', bal_marks: 'pts',
+    q_note_std: 'Fixed in the platform structure (11). Choose "Custom structure" to change it.',
+    q_note_min: 'Suggested from the duration (Ministry exams: about 30 questions in 90 minutes).',
+    q_note_custom_sum: 'Calculated from the section question counts above.',
+    q_note_free: 'Suggested from the duration. You can change it.',
+    q_warn_many: '⚠️ Quite a lot for {d} minutes.',
+    bal_warn_low: '⚠️ High share of lower-order skills – fine for a short quiz or support level, less so for an end-of-unit exam.',
+    bal_warn_high: '⚠️ High share of higher-order skills – make sure it suits the class level and students have practised such questions.',
+    bal_exp_label: 'Share of explicit (locate-the-information) questions in reading points (%)', bal_exp_note: 'Accessible points at the start of each text\'s questions. Suggested: 30–40%.',
+    len_note: '📏 Suggested by Ministry guidelines for this grade: about {w} words per text{pg}, and about {q} questions/items per text. Used in the prompt when the fields are left empty.', len_pages: ' (two to three pages)',
     reminder: '📎 Remember to attach: ', reminder_improve: '📎 Remember to attach the latest version of the tool (Word file)',
     rem_book_text: 'photo of the book page with the text',
     need_topics: 'Please enter the skills and topics that were taught first.',
@@ -1478,6 +1573,8 @@ const ATTACH = [
     p: 'نص استماع جاهز مكتوب: ابنِ عليه أسئلة الفهم الاستماعي' },
   { id: 'hdr', on: true, l: ['صورة ترويسة المدرسة', 'תמונת כותרת בית הספר', 'School letterhead image'],
     p: 'صورة ترويسة المدرسة: تُوضع كما هي في أعلى الأداة والمفتاح' },
+  { id: 'logo', on: true, l: ['شعار منصة ومضات ذكية (زر التنزيل أعلاه)', 'לוגו פלטפורמת ומדאת ד\'כיה (כפתור ההורדה למעלה)', 'Wamadat platform logo (download button above)'],
+    p: 'شعار منصة ومضات ذكية (ملف صورة): للعلامة المائية في ملف المعلم وللسطر في أسفل الصفحة الأولى من ورقة الطالب' },
 ];
 const IMPROVE_ATT = ATTACH.filter((a) => ['board', 'booktext', 'bookq', 'vocab', 'rubric', 'hdr'].includes(a.id)).map((a) => ({ ...a, on: false }));
 
@@ -1539,8 +1636,8 @@ const QT_SUBJ = {
     { id: 'family', l: ['عائلة الكلمة من نفس الجذر', 'משפחת מילים', 'Word family'] },
   ],
   ar: [
-    { id: 'irab', on: true, l: ['أعرب ما تحته خط', 'ניתוח תחבירי (إعراب)', 'Parse underlined words (i\'rab)'] },
-    { id: 'istikhraj', on: true, l: ['استخرج من النص (فعلًا، اسم فاعل، خبرًا...)', 'הוצא מהטקסט (פועל, שם...)', 'Extract from text (verb, noun...)'] },
+    { id: 'irab', on: false, l: ['أعرب ما تحته خط', 'ניתוח תחבירי (إعراب)', 'Parse underlined words (i\'rab)'] },
+    { id: 'istikhraj', on: false, l: ['استخرج من النص (فعلًا، اسم فاعل، خبرًا...)', 'הוצא מהטקסט (פועל, שם...)', 'Extract from text (verb, noun...)'] },
     { id: 'imla', l: ['الإملاء (الهمزات، التاء، الألف)', 'כתיב (همزة, תاء...)', 'Spelling rules'] },
     { id: 'balagha', l: ['صورة فنية وتذوّق أدبي', 'דימוי וטעם ספרותי', 'Imagery & literary appreciation'] },
     { id: 'muajam', l: ['الجذر والمعجم والاشتقاق', 'שורש, מילון וגזירה', 'Root, dictionary & derivation'] },
@@ -1563,6 +1660,7 @@ const COMP = [
   { id: 'modelB', l: ['نموذج ب مكافئ', 'נוסח ב\' מקביל', 'Equivalent version B'] },
   { id: 'adapted', l: ['نسخة مكيّفة لطلاب ذوي صعوبات', 'גרסה מותאמת לתלמידים מתקשים', 'Adapted version for struggling learners'] },
   { id: 'answerSheet', l: ['ورقة إجابة منفصلة للجزء الموضوعي', 'דף תשובות נפרד', 'Separate answer sheet'] },
+  { id: 'brand', on: true, l: ['سطر «أُعدّ بمساعدة منصة ومضات ذكية» أسفل الصفحة الأولى للطالب', 'שורת «ומדאת ד\'כיה» בתחתית העמוד הראשון של התלמיד', '"Prepared with Wamadat" line at the bottom of the student\'s first page'] },
 ];
 
 const IMG_USES = [
@@ -1666,7 +1764,7 @@ const MODULES = {
 - عربية فصحى سليمة، مضبوطة بالشكل عند اللبس، والتعليمات قصيرة وواضحة.
 - النصوص: أدبية أو معلوماتية أو وظيفية حسب ما دُرّس، بأسطر مرقّمة، مع شرح موجز للمفردات الصعبة.
 - أسئلة الفهم متدرّجة في مستويات: الفهم المباشر (الحرفي) ← الفهم الاستنتاجي ← الفهم النقدي ← الفهم التذوّقي (للنص الأدبي: صورة فنية، عاطفة، أسلوب).
-- القواعد والصرف في سياق النص: «استخرج من النص...»، «أعرب ما تحته خط»، «حوّل الجملة...»، ويُكتب المطلوب بوضوح (مع ضبط الكلمات الملتبسة).
+- القواعد والصرف في سياق النص، وفقط ما ذُكر في المواضيع المطلوبة: مثل «استخرج من النص...»، «حوّل الجملة...»، و«أعرب ما تحته خط» فقط إذا كان الإعراب مطلوبًا؛ ويُكتب المطلوب بوضوح (مع ضبط الكلمات الملتبسة).
 - الإملاء: كلمات ضمن جمل، وفق القاعدة التي دُرّست فقط.
 - التعبير: موضوع محدد، عدد كلمات، ونقاط إرشادية؛ الروبريك: الأفكار والمضمون، البناء والتنظيم (مقدمة، عرض، خاتمة، أدوات ربط)، سلامة اللغة والإملاء والترقيم.
 - المفتاح: الإجابة النموذجية، والإعراب الكامل حيث يُطلب، وقبول الصياغات البديلة الصحيحة في أسئلة الفهم.`,
@@ -1762,6 +1860,7 @@ function renderAll() {
   document.getElementById('sec-topics-list').innerHTML = SEC_TOPICS[subjectLang].map((x) => `<option value="${esc(x)}">`).join('');
   renderStd();
   renderMin();
+  renderBalance();
   if (currentMode === 'audio') renderStudio();
   document.querySelectorAll('.sec-topic').forEach((el) => { el.placeholder = t.sec_topic_ph; el.dir = subjectLang === 'en' ? 'ltr' : 'rtl'; });
   document.querySelectorAll('.sec-q').forEach((el) => { el.placeholder = t.sec_q_ph; });
@@ -1853,6 +1952,8 @@ function setStructure(s) {
   document.getElementById('std-structure').style.display = s === 'std' ? 'block' : 'none';
   document.getElementById('custom-structure').style.display = s === 'custom' ? 'block' : 'none';
   if (s === 'custom' && !document.querySelector('.section-row')) addSection();
+  qTouched = false;
+  renderBalance();
 }
 
 // sections
@@ -1877,6 +1978,7 @@ function updateTotals() {
   document.querySelectorAll('.sec-pts').forEach((el) => { p += parseInt(el.value, 10) || 0; });
   document.getElementById('total-q').textContent = q;
   document.getElementById('total-pts').textContent = p;
+  if (typeof renderBalance === 'function') renderBalance();
 }
 
 // ── text / task boxes ──
@@ -1895,8 +1997,8 @@ function addReadText() {
       <button class="btn-remove btn-x" onclick="removeEl('${id}')">✕</button></div>
     <div class="grid4">
       <div>${lbl('f_topic')}<input type="text" class="rt-topic" placeholder="..." dir="${dirAttr()}" /></div>
-      <div>${lbl('f_words')}<input type="number" class="rt-words" placeholder="300" min="30" /></div>
-      <div>${lbl('f_q')}<input type="number" class="rt-q" placeholder="8" min="1" /></div>
+      <div>${lbl('f_words')}<input type="number" class="rt-words" placeholder="${readSuggest().w}" min="30" /></div>
+      <div>${lbl('f_q')}<input type="number" class="rt-q" placeholder="${readSuggest().q}" min="1" /></div>
       <div>${lbl('f_pts')}<input type="number" class="rt-pts" placeholder="40" min="1" /></div>
     </div>
     <div class="grid3" style="grid-template-columns:1fr 1fr">
@@ -1956,6 +2058,119 @@ function relabelBoxes() {
   document.querySelectorAll('[data-genres]').forEach((el) => { const v = el.value; el.innerHTML = genreOptions(lists[el.getAttribute('data-genres')]); el.value = v; });
   document.querySelectorAll('[data-src]').forEach((el) => { const v = el.value; el.innerHTML = srcOptions(v); });
   document.querySelectorAll('[data-st]').forEach((el) => { el.textContent = t[el.getAttribute('data-st')]; });
+}
+
+
+// ══════════════════════════════════════════
+//  PLATFORM BRANDING (logo watermark + footer line)
+// ══════════════════════════════════════════
+const LOGO_URL = 'logo.png'; // stored next to index.html in the repo
+const LOGO_URL_FALLBACK = 'https://i.postimg.cc/SNgVgv8L/my-new-icon.png';
+const BRAND_LINE = 'أُعدّ بمساعدة منصة ومضات ذكية – منى مصطفى';
+async function downloadLogo() {
+  try {
+    let r = await fetch(LOGO_URL).catch(() => null);
+    if (!r || !r.ok) r = await fetch(LOGO_URL_FALLBACK, { mode: 'cors' });
+    if (!r.ok) throw new Error(r.status);
+    const url = URL.createObjectURL(await r.blob());
+    const a = document.createElement('a');
+    a.href = url; a.download = 'wamadat-logo.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  } catch (e) {
+    window.open(LOGO_URL, '_blank', 'noopener'); // fallback: open the image so it can be saved
+  }
+}
+function brandPrompt(hasLogo, footer, teacherFile) {
+  const out = ['\n## شعار المنصة وسطر «ومضات ذكية»'];
+  if (hasLogo) {
+    out.push(`- ${teacherFile}: ضع شعار منصة ومضات ذكية المرفق علامةً مائية في وسط كل صفحة: عرضه نحو 12 سم، باهت جدًا (فتّح الصورة نفسها قبل إدراجها بدمجها مع الأبيض حتى تبقى نحو 8–10% فقط من شدتها، لأن خلفية الشعار داكنة)، خلف النص (behind text) بلا التفاف (wrap none)، مثبّت في رأس الصفحة حتى يتكرر في كل الصفحات، ومُوسَّط بالنسبة إلى الهوامش (margin) لا إلى الصفحة (page)، لأن التوسيط بالنسبة إلى الصفحة يدفع المحتوى إلى الصفحة التالية في بعض البرامج. يجب أن يبقى كل النص والجداول مقروءًا تمامًا فوقه.`);
+  } else {
+    out.push('- لم يُرفق الشعار: لا ترسم شعارًا بديلًا ولا تبحث عنه، ولا تضع علامة مائية.');
+    out.push(`- ${teacherFile}: اكتب في أسفل صفحته الأولى سطرًا صغيرًا رماديًا: «${BRAND_LINE}».`);
+  }
+  if (footer) {
+    out.push(`- ملف الطالب: في أسفل الصفحة الأولى فقط (فعّل «تذييل مختلف للصفحة الأولى» Different first page)، سطر واحد صغير وسطَه: ${hasLogo ? 'الشعار المرفق بارتفاع نحو 1 سم، وبجانبه ' : ''}النص «${BRAND_LINE}» بخط رمادي حجم 8–9، بالعربية ومن اليمين إلى اليسار حتى لو كانت الأداة بلغة أخرى. لا يظهر في بقية الصفحات، ولا يأخذ مكان ترقيم الصفحات.`);
+    out.push('- إذا أنشأت نسخًا إضافية للطالب (نموذج ب أو نسخة مكيّفة) فضع السطر نفسه في أسفل صفحتها الأولى.');
+  } else {
+    out.push('- ملف الطالب: بلا شعار وبلا سطر المنصة.');
+  }
+  out.push('- لا علامة مائية في ملف الطالب، حتى يبقى واضحًا عند التصوير والطباعة.');
+  out.push(`- عند الفحص البصري قبل التسليم: تأكد ${hasLogo ? 'أن العلامة المائية باهتة ولا تعيق القراءة، و' : ''}أن السطر في الصفحة الأولى فقط ولا يتداخل مع النص.`);
+  return out.join('\n');
+}
+
+
+// ══════════════════════════════════════════
+//  QUESTION COUNT & LOWER/HIGHER-ORDER BALANCE
+// ══════════════════════════════════════════
+const suggestQ = () => { const d = +gv('duration') || 90; return Math.max(6, Math.min(30, Math.round(d / 3))); };
+const customQSum = () => [...document.querySelectorAll('.sec-q')].reduce((a, el) => a + (parseInt(el.value, 10) || 0), 0);
+function questionCount() {
+  if (structure === 'std') return 11;
+  if (structure === 'custom' && customQSum() > 0) return customQSum();
+  const v = parseInt(gv('q-count'), 10);
+  return qTouched && v > 0 ? v : suggestQ();
+}
+function renderBalance() {
+  const inp = document.getElementById('q-count');
+  if (!inp) return;
+  const t = T[uiLang];
+  const total = +gv('total-mark') || 100;
+  const fromSections = structure === 'custom' && customQSum() > 0;
+  const locked = structure === 'std' || fromSections;
+  inp.disabled = locked;
+  if (locked || !qTouched) inp.value = questionCount();
+  const n = questionCount();
+  let note = structure === 'std' ? t.q_note_std : fromSections ? t.q_note_custom_sum : structure === 'min' ? t.q_note_min : t.q_note_free;
+  const d = +gv('duration') || 90;
+  if (!locked && n > d / 2.5) note += ' ' + t.q_warn_many.replace('{d}', d);
+  document.getElementById('q-note').textContent = note;
+  document.getElementById('low-pct').value = lowPct;
+  document.getElementById('low-pct-val').textContent = lowPct;
+  const lowPts = Math.round(total * lowPct / 100);
+  const lo = document.getElementById('bal-low'), hi = document.getElementById('bal-high');
+  lo.style.width = lowPct + '%'; hi.style.width = (100 - lowPct) + '%';
+  const loFull = `${t.bal_low_short} ${lowPct}% · ${lowPts} ${t.bal_marks}`;
+  const hiFull = `${t.bal_high_short} ${100 - lowPct}% · ${total - lowPts} ${t.bal_marks}`;
+  lo.textContent = lowPct < 30 ? `${lowPct}%` : loFull; lo.title = loFull;
+  hi.textContent = 100 - lowPct < 30 ? `${100 - lowPct}%` : hiFull; hi.title = hiFull;
+  const w = document.getElementById('bal-warn');
+  const msg = lowPct >= 80 ? t.bal_warn_low : lowPct <= 40 ? t.bal_warn_high : '';
+  w.textContent = msg; w.style.display = msg ? 'block' : 'none';
+  renderReadNote();
+}
+function resetBalance() { lowPct = 60; renderBalance(); }
+// suggested reading-text length and questions per text, from Ministry guidance for the language and grade
+function readSuggest() {
+  const g = typeof gradeNum === 'function' ? gradeNum() : null;
+  const G = g || (subjectLang === 'en' ? 7 : 9);
+  if (subjectLang === 'ar') return G <= 6 ? { w: '400–500', q: '10–12', pages: false } : G <= 8 ? { w: '600–800', q: '12–15', pages: true } : { w: '700–1000', q: '12–15', pages: true };
+  if (subjectLang === 'he') return G <= 6 ? { w: '200–250', q: '8–10', pages: false } : G <= 8 ? { w: '350–400', q: '10–12', pages: false } : { w: '450–500', q: '10–12', pages: false };
+  return G <= 6 ? { w: '120–180', q: '8–10', pages: false } : G <= 7 ? { w: '150–230', q: '8–10', pages: false } : G === 8 ? { w: '200–300', q: '8–10', pages: false } : { w: '350–400', q: '10–12', pages: false };
+}
+function renderReadNote() {
+  const el = document.getElementById('read-len-note');
+  if (!el) return;
+  const r = readSuggest(), t = T[uiLang];
+  el.textContent = t.len_note.replace('{w}', r.w).replace('{q}', r.q).replace('{pg}', r.pages ? t.len_pages : '');
+  document.querySelectorAll('.rt-words').forEach((x) => { x.placeholder = r.w; });
+  document.querySelectorAll('.rt-q').forEach((x) => { x.placeholder = r.q; });
+}
+
+function balancePrompt(total) {
+  const n = questionCount();
+  const lowPts = Math.round(total * lowPct / 100);
+  const out = ['\n## عدد الأسئلة وتوزيع العلامات على مستويات التفكير'];
+  if (structure === 'std') out.push('- عدد الأسئلة: 11 كما في مبنى المنصة.');
+  else out.push(`- عدد الأسئلة: ${n} سؤالًا رئيسيًا بالضبط (يجوز أن يكون لبعضها بنود فرعية أ، ب، ج، ولا تُحسب البنود الفرعية أسئلة منفصلة).`);
+  out.push(`- المهارات الدنيا (استخراج مباشر وتذكّر، فهم ومعنى من السياق، تطبيق مباشر لقاعدة لغوية): ${lowPct}% = ${lowPts} علامة.`);
+  out.push(`- المهارات العليا (استنتاج وربط بين الأفكار، تحليل ومقارنة وتصنيف، تقييم ورأي معلَّل، إنتاج كتابي وإبداع): ${100 - lowPct}% = ${total - lowPts} علامة.`);
+  if (structure === 'std') out.push(`- مبنى المنصة قريب من 63/37: حافظ على أنواع الأسئلة الـ11، وعدّل العلامات داخل القسمين الأول والثاني حتى يصبح التوزيع ${lowPct}/${100 - lowPct} بالضبط.`);
+  if (structure === 'min') out.push('- مواصفات الوزارة لا تحدد نسبًا لمستويات التفكير؛ طبّق هذا التوزيع داخل الأقسام، بحيث يكون في أسئلة كل نص بنود دنيا وبنود عليا.');
+  out.push('- مهمة الكتابة (إن وُجدت) تُحسب من المهارات العليا. السؤال الذي يجمع بين مستويين: صنّف كل بند فرعي منه حسب مستواه.');
+  out.push('- في جدول المواصفات أضف عمود «المستوى: دنيا/عليا»، وفي آخره سطرًا يجمع علامات كل مستوى ونسبته، وتحقّق أنه يطابق التوزيع أعلاه.');
+  return out.join('\n');
 }
 
 // ══════════════════════════════════════════
@@ -2535,8 +2750,9 @@ function generateBuild() {
   const L = LANG_SPEC[subjectLang];
   const out = [];
 
+  const hasListenEarly = listens.length || (structure === 'min' && minSpec().rows.some((r) => /Spoken|הנשמע|المسموع/.test(r[0])));
   out.push(`أنت ${S.role} خبير في بناء أدوات التقييم وفق تصنيف بلوم ومستويات الفهم القرائي، وخبير في إعداد ملفات Word احترافية.`);
-  out.push(`\n⚡ المهمة: ابنِ ${TOOL_ACC[toolType]} في ${S.subjAr}، منظمًا وكاملًا وفق المعطيات التالية، ثم أنتج ملفَّي Word (.docx): الأداة للطالب، ودليل المعلم (نصوص الاستماع + مفتاح الإجابات).`);
+  out.push(`\n⚡ المهمة: ابنِ ${TOOL_ACC[toolType]} في ${S.subjAr}، منظمًا وكاملًا وفق المعطيات التالية، ثم أنتج ملفَّي Word (.docx): الأداة للطالب، ودليل المعلم (${hasListenEarly ? 'نصوص الاستماع + ' : ''}مفتاح الإجابات).`);
   out.push(`\n🌐 لغة الأداة: اكتب كل محتوى الأداة (العنوان، التعليمات، النصوص، الأسئلة، البدائل) ومفتاح الإجابات باللغة ${S.target}${conv.some((c) => c.includes('ترجمتها الكاملة')) ? '، مع ترجمة التعليمات فقط إلى العربية كما هو مذكور في التوجيهات' : conv.some((c) => c.includes('الكلمات الصعبة أو غير المألوفة')) ? '، مع ترجمة الكلمات الصعبة فقط إلى العربية كما هو مذكور في التوجيهات' : ''}. هذا الأمر مكتوب بالعربية للتوضيح فقط.`);
 
   out.push('\n## المدخلات');
@@ -2555,6 +2771,7 @@ function generateBuild() {
   if (att.length) {
     out.push('\n## المرفقات (مرفقة مع هذا الأمر)');
     att.forEach((a) => out.push(`- ${a.p}`));
+    out.push('- إذا لم تجد أحد هذه المرفقات فعلًا مع الأمر فتجاهله ولا تخمّن محتواه؛ وإذا لم تُرفق ترويسة المدرسة فضع بدلها إطارًا بمعلومات الأداة. اذكر في الملخص ما لم تجده.');
   }
   if (conv.length) {
     out.push('\n## التوجيهات اللغوية واصطلاحات الصف');
@@ -2584,6 +2801,7 @@ function generateBuild() {
     rows.forEach((r, i) => out.push(`- القسم ${i + 1}: ${r.t || '(يحدده المحرك)'} – ${r.q || '?'} أسئلة، ${r.p || '?'} علامة`));
     out.push(`- المجموع ${total} علامة. رتّب الأسئلة من الأسهل إلى الأصعب، ونوّع مستويات بلوم ومستويات الفهم، واذكر العلامة بجانب كل سؤال وبند.`);
   }
+  out.push(balancePrompt(+total || 100));
 
   if (reads.length) {
     out.push('\n## نصوص الفهم القرائي');
@@ -2591,14 +2809,17 @@ function generateBuild() {
       out.push(`\nالنص ${i + 1}:`);
       if (r.topic) out.push(`- الموضوع: ${r.topic}`);
       if (r.genre) out.push(`- نوع النص: ${r.genre}`);
-      const lenTxt = r.words ? `${r.words} كلمة تقريبًا` : structure === 'min' ? 'حسب المهمة المقابلة في المبنى' : 'مناسب للصف والمدة';
+      const RS = readSuggest();
+      const lenTxt = r.words ? `${r.words} كلمة تقريبًا` : `نحو ${RS.w} كلمة (حسب تعليمات الوزارة لهذا الصف${RS.pages ? '، صفحتان إلى ثلاث' : ''})`;
       out.push(`- الطول: ${lenTxt}، بأسطر مرقّمة (كل 5 أسطر)، وعنوان${r.genre && r.genre.includes('قصيدة') ? '، وأبيات مرقّمة' : ''}.`);
-      if (r.q) out.push(`- عدد الأسئلة: ${r.q}`);
+      out.push(`- عدد الأسئلة والبنود: ${r.q || `نحو ${RS.q} (أسئلة رئيسية مع بنودها الفرعية)`}`);
       if (r.pts) out.push(`- العلامات: ${r.pts}`);
       if (r.src === 'book') out.push(`- النص اختاره المعلم وهو مرفق كصورة${r.img ? ` (${r.img})` : ''}: انسخه كما هو بدقة (مع ترقيم الأسطر) واذكر المصدر، وابنِ الأسئلة على هذا النص تحديدًا، أسئلة جديدة لا تكرّر أسئلة الكتاب.`);
       else if (r.text) out.push(`- النص اختاره المعلم، فابنِ الأسئلة عليه تحديدًا واستعمله كما هو (صحّح فقط أخطاء النسخ الواضحة إن وُجدت):\n---\n${r.text}\n---`);
       else out.push('- لم يُرفق نص: اكتب نصًا جديدًا وغير مألوف للطلاب، بمستوى لغوي مناسب، مبنيًا على ما دُرّس فقط.');
     });
+    out.push(`- الأسئلة الصريحة المباشرة (معلومة واردة في النص يستخرجها الطالب، مع رقم السطر؛ صح/خطأ مع رقم السطر؛ أكمل الناقص من النص) تشكّل نحو ${explicitPct}% من علامات فهم المقروء، وتأتي أولًا في أسئلة كل نص، ببنود متعددة، لتمنح الطالب علامات في متناوله. ثم تتنوّع بقية الأسئلة.`);
+    out.push('- المهارات المذكورة في «ما دُرّس» قائمة بما يُفحص، وليست سؤالًا واحدًا لكل مهارة: افحص المهارات المهمة ببنود متعددة، ووزّع البنود حسب أهمية المهارة، ولا تختصر الامتحان إلى سؤال لكل مهارة.');
     out.push('- أسئلة كل نص متدرّجة: استخراج مباشر (مع رقم السطر) ← فهم وتفسير ومعنى من السياق ← الفكرة المركزية والهدف ← استنتاج ← تقييم ورأي مع تعليل.');
   }
 
@@ -2636,7 +2857,7 @@ function generateBuild() {
     out.push('- اكتب للطالب: الموقف (لمن يكتب ولماذا)، عدد الكلمات، و3–4 نقاط إرشادية، ومساحة كافية للكتابة.');
   }
 
-  if (qts.length) out.push('\n## أنواع الأسئلة المفضلة\n' + qts.map((q) => `- ${q}`).join('\n'));
+  if (qts.length) out.push('\n## أنواع الأسئلة المفضلة\n' + qts.map((q) => `- ${q}`).join('\n') + '\n- استعمل من هذه الأنواع فقط ما يناسب المواضيع المطلوبة أعلاه، ولا تضف سؤالًا يفحص قاعدة أو مهارة غير مذكورة فيها (مثلًا: لا إعراب إذا لم يُذكر الإعراب).');
 
   out.push(`\n## معايير عامة لأنواع الأسئلة
 - صح/خطأ: عبارات عن مضمون النص (وليست حرفية منه)، نصفها صحيح ونصفها خاطئ، ويذكر الطالب رقم السطر الدال؛ لا تستعمل "دائمًا" أو "أبدًا" كتلميح.
@@ -2654,7 +2875,7 @@ function generateBuild() {
   out.push(`\n## المخرجات: ملفا Word (.docx)
 ### الملف الأول: ${tool}_[الموضوع]_[الصف].docx (للطالب)
 - ${L.fmt}
-- النص المختلط (كلمات بلغة أخرى، أرقام، علامات ترقيم) يظهر بالترتيب الصحيح (علامات الاتجاه LRM/RLM عند الحاجة).
+- النص المختلط (كلمات بلغة أخرى، أرقام، علامات ترقيم) يظهر بالترتيب الصحيح (علامات الاتجاه LRM/RLM عند الحاجة). افحص بصريًا الأرقام مع الرموز (%، °، الأعداد السالبة) حتى لا تنقلب.
 - ${att.some((a) => a.id === 'hdr') ? 'أعلى الصفحة: صورة ترويسة المدرسة المرفقة، ثم إطار فيه' : 'أعلى الصفحة: إطار فيه'}: المادة، الصف، الوحدة، المدة، العلامة الكلية، التاريخ.
 - حقول الطالب: الاسم، الصف/الشعبة، العلامة النهائية.
 - تعليمات عامة قصيرة تتضمن ما يُسمح باستعماله.
@@ -2672,6 +2893,7 @@ function generateBuild() {
   if (comp.includes('modelB')) out.push('\n## نموذج ب\nأنشئ أيضًا نموذجًا ثانيًا مكافئًا بنفس المبنى والنص (أو نص مكافئ)، بأسئلة وجمل مختلفة، مع مفتاحه.');
   if (comp.includes('adapted')) out.push('\n## نسخة مكيّفة\nأنشئ ملفًا ثالثًا: نسخة مكيّفة لطلاب ذوي صعوبات بنفس المضمون والمهارات: خط أكبر (16)، تعليمات مبسطة ومقسّمة، بنوك كلمات، 3 بدائل بدل 4، ومهمة كتابة بنقاط إرشادية أكثر وعدد كلمات أقل.');
 
+  out.push(brandPrompt(att.some((a) => a.id === 'logo'), comp.includes('brand'), 'دليل المعلم'));
   if (gv('notes')) out.push('\n## ملاحظات إضافية من المعلم\n' + gv('notes'));
 
   out.push(`\n## قبل التسليم
