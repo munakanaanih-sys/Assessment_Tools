@@ -53,6 +53,11 @@
     font-size: 12px;
     margin-left: 4px;
   }
+  .home-lang-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 22px; font-size:0.92rem; }
+  .home-lang-row b { font-weight:700; }
+  .hl-btn { border:1.5px solid #cbd5e1; background:#fff; border-radius:20px; padding:5px 16px; cursor:pointer; font:inherit; }
+  .hl-btn.active { background:var(--gold); border-color:var(--gold); color:#1a1a1a; font-weight:700; }
+  .home-lang-row small { color:#64748b; flex-basis:100%; }
   .lang-btn {
     background: rgba(255,255,255,0.12);
     color: rgba(255,255,255,0.85);
@@ -758,7 +763,8 @@
 
     <!-- SUBJECT LANGUAGE -->
     <div class="config-section-title" data-t="subject_title">📚 اللغة المُقيَّمة (المادة)</div>
-    <div class="config-selection" id="slang-cards" style="margin-bottom:20px;"></div>
+    <div class="config-selection" id="slang-cards" style="margin-bottom:12px;"></div>
+    <div class="home-lang-row" id="home-lang-row"></div>
 
     <!-- TOOL TYPE -->
     <div class="config-section-title" data-t="tool_type_title">🛠️ نوع الأداة</div>
@@ -1097,7 +1103,9 @@
 let teacherName = '';
 let currentMode = 'build';
 let uiLang = 'ar';
-let subjectLang = 'he';   // the language being assessed (= language of the tool)
+let subjectLang = 'he';
+let homeLang = 'ar';          // students' home language: target of translations and glossaries
+let homeLangTouched = false;   // the language being assessed (= language of the tool)
 let toolType = 'exam';
 let structure = 'min';
 let lowPct = 60;        // % of points for lower-order skills (suggested 60)
@@ -1110,6 +1118,7 @@ let explicitPct = 35;   // % of reading points for explicit/direct questions
 const T = {
   ar: {
     ui_lang: 'لغة الواجهة:',
+    home_lang: 'لغة الطلاب الأم (للترجمة):', home_same: 'لغة المادة هي لغة الطلاب الأم، فلا ترجمة في الأداة.',
     badge: '✨ لغات · المنصة الذكية لبناء أدوات التقييم',
     brand: 'ومضات ذكية', tagline: 'مع منى مصطفى',
     subtitle: 'المنصة الذكية لبناء أدوات التقييم في اللغات',
@@ -1232,6 +1241,7 @@ const T = {
   },
   he: {
     ui_lang: 'שפת ממשק:',
+    home_lang: 'שפת האם של התלמידים (לתרגום):', home_same: 'שפת המקצוע היא שפת האם של התלמידים, ולכן אין תרגום בכלי.',
     badge: '✨ שפות · פלטפורמה חכמה לבניית כלי הערכה',
     brand: 'הבזקים חכמים', tagline: 'עם מונא מוסטפא',
     subtitle: 'הפלטפורמה החכמה לבניית כלי הערכה בשפות',
@@ -1352,6 +1362,7 @@ const T = {
   },
   en: {
     ui_lang: 'Interface language:',
+    home_lang: "Students' home language (for translations):", home_same: "The subject language is the students' home language, so the tool has no translations.",
     badge: '✨ Languages · Smart Assessment Tool Builder',
     brand: 'Smart Flashes', tagline: 'with Mona Mustafa',
     subtitle: 'Smart Platform for Building Language Assessments',
@@ -1586,10 +1597,7 @@ const CONV = {
     { id: 'quote', l: ['السماح بالاقتباس من النص في الإجابات', 'מותר לצטט מהטקסט', 'Quoting from the text is allowed'], p: 'يُسمح بالاقتباس من النص في الإجابات إلا إذا طُلب «بكلماتك»' },
   ],
   he: [
-    { id: 'hardAr', on: true, l: ['ترجمة عربية للكلمات الصعبة فقط في التعليمات والأسئلة', 'תרגום לערבית רק למילים קשות בהוראות ובשאלות', 'Arabic translation of difficult words only'], p: 'لا تترجم التعليمات كاملة. ترجم إلى العربية فقط الكلمات الصعبة أو غير المألوفة في التعليمات والأسئلة (مثل: הקיפו، נמקו، היגד، מיותרת)، بخط صغير بين قوسين مباشرة بعد الكلمة. الكلمات المألوفة للطلاب لا تُترجم.' },
-    { id: 'instrAr', l: ['ترجمة كل التعليمات إلى العربية', 'תרגום כל ההוראות לערבית', 'Translate all instructions to Arabic'], p: 'تعليمات كل سؤال بالعبرية، وتحتها ترجمتها الكاملة إلى العربية بخط أصغر (الأسئلة والنصوص بالعبرية فقط)' },
     { id: 'nikud', on: true, l: ['تنقيط (ניקוד) الكلمات الصعبة والملتبسة', 'ניקוד מילים קשות', 'Vowel marks (nikud) on difficult words'], p: 'تنقيط (ניקוד) جزئي للكلمات الصعبة أو الملتبسة في النصوص والأسئلة' },
-    { id: 'gloss', on: true, l: ['مسرد كلمات صعبة مع ترجمة عربية', 'מילון מונחים עם תרגום לערבית', 'Glossary with Arabic translation'], p: 'تحت كل نص: مسرد قصير (מילון) للكلمات خارج مستوى الطلاب مع ترجمتها إلى العربية' },
     { id: 'ktiv', on: true, l: ['كتابة كاملة (כתיב מלא)', 'כתיב מלא', 'Full spelling (ktiv male)'], p: 'الكتابة بالכתיב המלא وفق قواعد الأكاديمية' },
     { id: 'heOnly', l: ['الإجابات بالعبرية فقط', 'תשובות בעברית בלבד', 'Answers in Hebrew only'], p: 'الإجابات بالعبرية فقط' },
   ],
@@ -1600,14 +1608,38 @@ const CONV = {
     { id: 'irab', l: ['الإعراب الكامل مطلوب في المفتاح', 'ניתוח תחבירי מלא במחוון', 'Full i\'rab in the key'], p: 'في مفتاح الإجابات: الإعراب الكامل لكل كلمة مطلوبة مع علامة إعرابها' },
   ],
   en: [
-    { id: 'hardAr', l: ['ترجمة عربية للكلمات الصعبة فقط في التعليمات والأسئلة', 'תרגום לערבית רק למילים קשות בהוראות ובשאלות', 'Arabic translation of difficult words only'], p: 'لا تترجم التعليمات كاملة. ترجم إلى العربية فقط الكلمات الصعبة أو غير المألوفة في التعليمات والأسئلة (مثل: circle, justify, statement, extra)، بخط صغير بين قوسين مباشرة بعد الكلمة. الكلمات المألوفة للطلاب لا تُترجم.' },
-    { id: 'instrAr', l: ['التعليمات بالإنجليزية مع ترجمة عربية', 'הוראות באנגלית עם תרגום לערבית', 'English instructions with Arabic translation'], p: 'تعليمات كل سؤال بالإنجليزية، وتحتها ترجمتها إلى العربية بخط أصغر (الأسئلة والنصوص بالإنجليزية فقط)' },
-    { id: 'gloss', on: true, l: ['مسرد كلمات صعبة (Glossary)', 'מילון מונחים (Glossary)', 'Glossary of difficult words'], p: 'تحت كل نص: Glossary قصير للكلمات خارج مستوى الطلاب (بالإنجليزية البسيطة أو مع ترجمة عربية)' },
     { id: 'us', l: ['التهجئة الأمريكية', 'איות אמריקאי', 'American spelling'], p: 'استعمال التهجئة الأمريكية (color, center)' },
     { id: 'uk', l: ['التهجئة البريطانية', 'איות בריטי', 'British spelling'], p: 'استعمال التهجئة البريطانية (colour, centre)' },
     { id: 'full', l: ['الإجابات بجمل كاملة حيث يُطلب', 'תשובות במשפטים מלאים', 'Full-sentence answers where required'], p: 'أسئلة الفهم المفتوحة تُجاب بجمل كاملة، وتُذكر ذلك في التعليمات' },
   ],
 };
+
+// translation items follow the students' home language (Arabic or Hebrew), not a fixed Arabic
+const HOME = { ar: { p: 'العربية', l: ['العربية', 'ערבית', 'Arabic'] }, he: { p: 'العبرية', l: ['العبرية', 'עברית', 'Hebrew'] } };
+function convItems() {
+  const S = SLANGS[subjectLang], H = HOME[homeLang];
+  const tr = homeLang !== subjectLang;
+  const ex = { he: 'הקיפו، נמקו، היגד، מיותרת', en: 'circle, justify, statement, extra', ar: 'ضع دائرة، علّل، العبارة، الدخيلة' }[subjectLang];
+  const out = [];
+  if (tr) {
+    out.push({ id: 'hardTr', on: subjectLang === 'he', l: ['ترجمة إلى ' + H.l[0] + ' للكلمات الصعبة فقط في التعليمات والأسئلة', 'תרגום ל' + H.l[1] + ' רק למילים קשות בהוראות ובשאלות', H.l[2] + ' translation of difficult words only'],
+      p: 'لا تترجم التعليمات كاملة. ترجم إلى ' + H.p + ' فقط الكلمات الصعبة أو غير المألوفة في التعليمات والأسئلة (مثل: ' + ex + ')، بخط صغير بين قوسين مباشرة بعد الكلمة. الكلمات المألوفة للطلاب لا تُترجم.' });
+    out.push({ id: 'instrTr', l: ['ترجمة كل التعليمات إلى ' + H.l[0], 'תרגום כל ההוראות ל' + H.l[1], 'Translate all instructions to ' + H.l[2]],
+      p: 'تعليمات كل سؤال ب' + S.target + '، وتحتها ترجمتها الكاملة إلى ' + H.p + ' بخط أصغر (الأسئلة والنصوص ب' + S.target + ' فقط)' });
+  }
+  const rest = (CONV[subjectLang] || []).slice();
+  if (subjectLang !== 'ar') {
+    rest.splice(subjectLang === 'he' ? 1 : 0, 0, tr
+      ? { id: 'gloss', on: true, l: ['مسرد كلمات صعبة مع ترجمة إلى ' + H.l[0], 'מילון מונחים עם תרגום ל' + H.l[1], 'Glossary with ' + H.l[2] + ' translation'], p: 'تحت كل نص: مسرد قصير للكلمات خارج مستوى الطلاب مع ترجمتها إلى ' + H.p }
+      : { id: 'gloss', on: true, l: ['مسرد كلمات صعبة', 'מילון מונחים', 'Glossary of difficult words'], p: 'تحت كل نص: مسرد قصير للكلمات خارج مستوى الطلاب مع شرحها ب' + S.target + ' بسيطة' });
+  }
+  return [...out, ...rest];
+}
+function setHomeLang(l, auto) {
+  homeLang = l;
+  if (!auto) homeLangTouched = true;
+  renderAll();
+}
 
 const QT_COMMON = [
   { id: 'mcq', on: true, l: ['اختيار من متعدد', 'בחירה מרובה', 'Multiple choice'] },
@@ -1790,6 +1822,7 @@ const LANG_SPEC = {
 // ══════════════════════════════════════════
 function setUILang(lang, btn) {
   uiLang = lang;
+  if (!homeLangTouched) homeLang = lang === 'he' ? 'he' : 'ar';
   document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn || (!btn && b.getAttribute('onclick').includes("'" + lang + "'"))));
   const ltr = lang === 'en';
   document.body.classList.toggle('ltr', ltr);
@@ -1847,7 +1880,8 @@ function renderAll() {
   // grids
   checks('attach-grid', 'att-check', ATTACH);
   checks('improve-att-grid', 'ia-check', IMPROVE_ATT);
-  checks('conv-grid', 'cv-check', [...(CONV[subjectLang] || []), ...CONV.common]);
+  checks('conv-grid', 'cv-check', [...convItems(), ...CONV.common]);
+  document.getElementById('home-lang-row').innerHTML = `<b>${esc(t.home_lang)}</b>` + Object.keys(HOME).map((k) => `<button type="button" class="hl-btn ${k === homeLang ? 'active' : ''}" onclick="setHomeLang('${k}')">${esc(L3(HOME[k].l))}</button>`).join('') + (homeLang === subjectLang ? `<small>${esc(t.home_same)}</small>` : '');
   checks('qtypes-grid', 'qt-check', [...QT_COMMON, ...(QT_SUBJ[subjectLang] || [])]);
   checks('comp-grid', 'cp-check', COMP);
   renderImg();
@@ -2741,8 +2775,7 @@ function generateBuild() {
   const tool = TOOL_NAMES[toolType];
   const total = gv('total-mark') || '100';
   const att = picked('att-check', ATTACH);
-  const allConv = [...CONV.common, ...CONV.he, ...CONV.ar, ...CONV.en];
-  const conv = [...document.querySelectorAll('.cv-check:checked')].map((el) => allConv.find((c) => c.id === el.value && (CONV[subjectLang].includes(c) || CONV.common.includes(c)))).filter(Boolean).map((c) => c.p || c.l[0]);
+  const conv = picked('cv-check', [...convItems(), ...CONV.common]).map((c) => c.p || c.l[0]);
   if (gv('conv-notes')) conv.push(gv('conv-notes'));
   const qts = picked('qt-check', [...QT_COMMON, ...(QT_SUBJ[subjectLang] || [])]).map((q) => q.l[0]);
   const comp = picked('cp-check', COMP).map((c) => c.id);
@@ -2753,7 +2786,7 @@ function generateBuild() {
   const hasListenEarly = listens.length || (structure === 'min' && minSpec().rows.some((r) => /Spoken|הנשמע|المسموع/.test(r[0])));
   out.push(`أنت ${S.role} خبير في بناء أدوات التقييم وفق تصنيف بلوم ومستويات الفهم القرائي، وخبير في إعداد ملفات Word احترافية.`);
   out.push(`\n⚡ المهمة: ابنِ ${TOOL_ACC[toolType]} في ${S.subjAr}، منظمًا وكاملًا وفق المعطيات التالية، ثم أنتج ملفَّي Word (.docx): الأداة للطالب، ودليل المعلم (${hasListenEarly ? 'نصوص الاستماع + ' : ''}مفتاح الإجابات).`);
-  out.push(`\n🌐 لغة الأداة: اكتب كل محتوى الأداة (العنوان، التعليمات، النصوص، الأسئلة، البدائل) ومفتاح الإجابات باللغة ${S.target}${conv.some((c) => c.includes('ترجمتها الكاملة')) ? '، مع ترجمة التعليمات فقط إلى العربية كما هو مذكور في التوجيهات' : conv.some((c) => c.includes('الكلمات الصعبة أو غير المألوفة')) ? '، مع ترجمة الكلمات الصعبة فقط إلى العربية كما هو مذكور في التوجيهات' : ''}. ويشمل ذلك الترويسة وأسماء الحقول (الاسم، الصف، العلامة...) واسم المادة والصف وأسماء الأقسام وأنواع الأسئلة وعبارة النهاية. هذا الأمر مكتوب بالعربية للتوضيح فقط: كل عبارة مقتبسة بالعربية فيه هي وصف لما يجب كتابته، فاكتبها في الملفين باللغة ${S.target} ولا تنسخها بالعربية (إلا ما طُلب ترجمته إلى العربية أعلاه).`);
+  out.push(`\n🌐 لغة الأداة: اكتب كل محتوى الأداة (العنوان، التعليمات، النصوص، الأسئلة، البدائل) ومفتاح الإجابات باللغة ${S.target}${conv.some((c) => c.includes('ترجمتها الكاملة')) ? '، مع ترجمة التعليمات فقط إلى ' + HOME[homeLang].p + ' كما هو مذكور في التوجيهات' : conv.some((c) => c.includes('الكلمات الصعبة أو غير المألوفة')) ? '، مع ترجمة الكلمات الصعبة فقط إلى ' + HOME[homeLang].p + ' كما هو مذكور في التوجيهات' : ''}. ويشمل ذلك الترويسة وأسماء الحقول (الاسم، الصف، العلامة...) واسم المادة والصف وأسماء الأقسام وأنواع الأسئلة وعبارة النهاية. هذا الأمر مكتوب بالعربية للتوضيح فقط: كل عبارة مقتبسة بالعربية فيه هي وصف لما يجب كتابته، فاكتبها في الملفين باللغة ${S.target} ولا تنسخها بالعربية (إلا الترجمات المطلوبة أعلاه).`);
 
   out.push('\n## المدخلات');
   out.push(`- المعلم/ة: ${teacherName}`);
